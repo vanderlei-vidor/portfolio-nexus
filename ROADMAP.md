@@ -74,7 +74,10 @@
   - [x] Correção da camada `@layer components` no CSS global e remoção do CTA sobreposto no header mobile dos cases (`ProjectCaseChrome.tsx`), validado em `360px` e `390px`.
   - [x] Correção de `<main>` único (remoção de `<main>` aninhado em `app/(site)/layout.tsx`), `<h1>` único por rota nos 4 cases, contadores acessíveis (`.sr-only` em `Numbers.tsx`) e barra final em `app/robots.ts`.
   - [x] Auditoria de paridade `EN / PT / ES` automatizada no Vitest, migração para rotas estáticas `/[lang]` (`/en`, `/pt`, `/es`) com `hreflang` + `sitemap.xml` multilíngue e correção de strings/ortografia em `Hero.tsx` e `messages/es.json`.
-  - [ ] Auditoria manual/automatizada restante: navegação completa por teclado em páginas longas, contraste WCAG AA+ e smoke test cross-browser (Firefox / WebKit / Safari).
+  - [x] Auditoria automatizada Axe-core WCAG 2.2 A/AA (incluindo contraste) nas rotas home, contato, processo e case Portfolio Nexus; sem violações.
+  - [x] Jornada de teclado no case longo: link de salto, ordem de Tab, foco visível, travessia sem armadilha e ativação por Enter.
+  - [x] Smoke tests em Chromium, Firefox, WebKit (motor do Safari) e emulação mobile Safari/iPhone 14 nas rotas localizadas.
+  - [ ] Conferência manual final em Safari/iOS real e revisão de teclado/contraste em dispositivos e estados interativos não cobertos pelo smoke test.
 - [ ] **Sprint 7 — Production Release Gate & Post-release Validation:**
   - Execução integral do pipeline obrigatório, conferência final de claims, Lighthouse em build/URL de produção e validação em dispositivos móveis reais.
 

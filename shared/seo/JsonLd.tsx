@@ -40,7 +40,6 @@ export function getPersonJsonLd(baseUrl: string) {
     email: "vanderleividor1@gmail.com",
     sameAs: [
       "https://github.com/vanderlei-vidor",
-      "https://www.linkedin.com/in/vanderlei-vidor-979593410",
     ],
     description:
       "Full Stack / Product Engineer building cross-platform applications and high-quality digital experiences across frontend, backend, AI-enabled systems, and modern web platforms.",
@@ -134,7 +133,7 @@ export function getProjectJsonLd(baseUrl: string, project: StructuredProject) {
     author: {
       "@type": "Person",
       name: "Vanderlei Vidor",
-      url: "https://www.linkedin.com/in/vanderlei-vidor-979593410",
+      url: baseUrl,
     },
     creator: {
       "@type": "Person",

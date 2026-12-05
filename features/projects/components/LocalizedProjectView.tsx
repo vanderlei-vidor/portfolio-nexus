@@ -57,7 +57,7 @@ export default async function LocalizedProjectView({
     author: {
       "@type": "Person",
       name: "Vanderlei Vidor",
-      url: "https://linkedin.com/in/vanderlei-vidor-979593410",
+      url: siteUrl,
     },
   };
 

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import { ArrowLeft, Check, Copy, GitBranch, Lightbulb, LinkIcon, Mail } from "lucide-react";
+import { ArrowLeft, Check, Copy, GitBranch, Lightbulb, Mail } from "lucide-react";
 import Link from "next/link";
 import { useTranslation } from "@/shared/i18n/useTranslation";
 import DirectContactForm from "./DirectContactForm";
@@ -126,22 +126,7 @@ export default function ContactPage() {
               </div>
             </section>
 
-            <div className="grid grid-cols-1 gap-4">
-              <a
-                href="https://linkedin.com/in/vanderlei-vidor-979593410"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="contact-item group flex items-center gap-4 rounded-lg border border-white/10 bg-white/[0.03] p-6 transition-colors duration-300 hover:border-blue-400/30 hover:bg-white/[0.05]"
-              >
-                <div className="rounded-lg border border-blue-400/20 bg-blue-400/10 p-3 text-blue-300 transition-transform duration-300 group-hover:scale-105" aria-hidden="true">
-                  <LinkIcon size={22} />
-                </div>
-                <div>
-                  <p className="mb-0.5 font-mono text-xs uppercase tracking-widest text-zinc-400">{t("contact.professionalNetwork")}</p>
-                  <p className="text-lg font-medium text-zinc-100">{t("contact.linkedinProfile")}</p>
-                </div>
-              </a>
-
+            <div>
               <a
                 href="https://github.com/vanderlei-vidor"
                 target="_blank"

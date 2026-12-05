@@ -119,7 +119,6 @@ const Terminal = memo(function Terminal() {
         responses.push(
           t("terminal.contactTitle"),
           "  - Email: vanderleividor1@gmail.com",
-          "  - LinkedIn: /in/vanderlei-vidor",
           "  - GitHub: /vanderlei-vidor"
         );
         break;
