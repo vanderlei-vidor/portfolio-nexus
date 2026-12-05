@@ -1,8 +1,15 @@
 import React from "react";
+import type { Locale } from "@/shared/i18n/routing";
 
 interface JsonLdProps {
   data: Record<string, unknown>;
 }
+
+const localizedSiteDescriptions: Record<Locale, string> = {
+  en: "Portfolio by Vanderlei Vidor, presenting digital products, case studies and engineering stories across web, mobile, AI and data-driven systems.",
+  pt: "Portfólio de Vanderlei Vidor, apresentando produtos digitais, estudos de caso e histórias de engenharia entre web, mobile, IA e sistemas orientados a dados.",
+  es: "Portafolio de Vanderlei Vidor, presentando productos digitales, casos de estudio e historias de ingeniería entre web, mobile, IA y sistemas orientados a datos.",
+};
 
 /**
  * Componente seguro para injeção de dados estruturados JSON-LD (Schema.org)
@@ -27,13 +34,14 @@ export function getPersonJsonLd(baseUrl: string) {
     "@type": "Person",
     "@id": `${baseUrl}/#person`,
     name: "Vanderlei Vidor",
-    jobTitle: "Software Engineer",
+    jobTitle: "Full Stack / Product Engineer",
     url: baseUrl,
     sameAs: [
+      "https://github.com/vanderlei-vidor",
       "https://linkedin.com/in/vanderlei-vidor-979593410",
     ],
     description:
-      "Software Engineer building cross-platform applications, AI-powered products, and modern digital experiences with Next.js, TypeScript, Flutter, and Tailwind CSS.",
+      "Full Stack / Product Engineer building cross-platform applications, AI-powered products, and modern digital experiences with Next.js, TypeScript, Flutter, and Java/Spring.",
     knowsAbout: [
       "Next.js",
       "React",
@@ -51,14 +59,14 @@ export function getPersonJsonLd(baseUrl: string) {
 /**
  * Schema JSON-LD do WebSite / Portfolio
  */
-export function getWebSiteJsonLd(baseUrl: string) {
+export function getWebSiteJsonLd(baseUrl: string, locale: Locale = "en") {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${baseUrl}/#website`,
-    url: baseUrl,
+    url: `${baseUrl}/${locale}/`,
     name: "Portfolio Nexus",
-    description: "Premium digital experiences, high-performance web applications & intelligent software systems.",
+    description: localizedSiteDescriptions[locale],
     inLanguage: ["en", "pt-BR", "es"],
     author: {
       "@id": `${baseUrl}/#person`,

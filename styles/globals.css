@@ -67,7 +67,8 @@ button {
   -webkit-appearance: none;
   appearance: none;
 }
-/* Premium interaction system: shared behavior for key links, buttons, and cards. */
+/* Premium interaction system: layered under components so Tailwind display utilities (e.g. hidden) remain authoritative. */
+@layer components {
 .premium-button,
 .premium-surface,
 .premium-card,
@@ -225,6 +226,7 @@ button {
 .premium-card-link:focus-visible .premium-card {
   border-color: rgba(147, 197, 253, 0.55);
   box-shadow: 0 0 0 1px rgba(147, 197, 253, 0.32), 0 24px 60px rgba(37, 99, 235, 0.12);
+}
 }
 
 :where(a, button, input, textarea, select, summary, [tabindex]):focus {

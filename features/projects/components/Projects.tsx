@@ -8,7 +8,7 @@ import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { tokens } from "@/shared/design-system/tokens";
 
 export default function Projects() {
-  const { t } = useTranslation();
+  const { t, localizeHref } = useTranslation();
   const shouldReduceMotion = useReducedMotion();
   const containerVariants = shouldReduceMotion
     ? { hidden: { opacity: 1 }, visible: { opacity: 1 } }
@@ -54,7 +54,7 @@ export default function Projects() {
             <ProjectCard
               title={project.title}
               desc={t(`projects.items.${project.slug}.cardDescription`)}
-              slug={project.slug}
+              href={localizeHref(`/projects/${project.slug}`)}
               imageUrl={project.imageUrl}
               ctaLabel={t("projects.exploreCase")}
             />

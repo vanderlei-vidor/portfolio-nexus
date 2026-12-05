@@ -17,6 +17,9 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  experimental: {
+    globalNotFound: true,
+  },
   turbopack: {
     root: process.cwd(),
   },

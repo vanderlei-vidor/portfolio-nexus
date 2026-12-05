@@ -6,35 +6,29 @@ Este arquivo registra comandos usados para validar o Portfolio Nexus em ambiente
 
 ## Última Execução Local
 
-Data local: 2026-10-10
+Data local: 2026-12-05
 
 | Comando | Estado | Observação |
 |---|---|---|
 | `npx tsc --noEmit` | Passed | Tipagem TypeScript validada. |
 | `npm run lint` | Passed | ESLint sem erros. |
-| `npm run test` | Passed | 3 arquivos de teste, 8 testes passando. |
-| `npm run build` | Passed | Next gerou 14 páginas estáticas. |
-| `npm run test:e2e` | Passed | 6 fluxos E2E passando em Chromium no mesmo modo usado pelo CI do GitHub Pages. |
+| `npm run test` | Passed | 3 arquivos de teste, 12 testes passando (paridade EN/PT/ES, hidratação localizada e helpers de rota). |
+| `npm run build` | Passed | Next gerou 35 páginas estáticas (`(default)` + `/en`, `/pt`, `/es`). |
+| `npm run test:e2e` | Passed | 9 fluxos E2E passando em Chromium (desktop, mobile `360px`/`390px` e rotas `/[lang]` com `hreflang`). |
 
 ## Evidência de Build
 
-O build de produção reportou 14 rotas geradas:
+O build de produção reportou 35 rotas geradas:
 
-- `/`
-- `/_not-found`
-- `/contact`
+- `/` e `/en`, `/pt`, `/es`
+- `/contact` e `/en/contact`, `/pt/contact`, `/es/contact`
 - `/contact_page`
-- `/icon-12o0cb.ico`
-- `/icon-12o0cb.png`
-- `/process`
-- `/projects/music-player`
-- `/projects/saas-data-control`
-- `/projects/english-tutor`
-- `/projects/portfolio-nexus`
-- `/robots.txt`
-- `/sitemap.xml`
+- `/process` e `/en/process`, `/pt/process`, `/es/process`
+- `/projects/[slug]` (4 cases) e `/[lang]/projects/[slug]` (12 rotas localizadas em `en`, `pt`, `es`)
+- `/_not-found` (`global-not-found.tsx` -> `404.html`)
+- `/icon.ico`, `/icon.png`, `/robots.txt`, `/sitemap.xml`
 
-A rota `/projects/[slug]` usa SSG com `generateStaticParams`.
+As rotas `/projects/[slug]` e `/[lang]/projects/[slug]` usam SSG com `generateStaticParams`.
 
 ## Evidência de Testes
 
@@ -51,7 +45,10 @@ Fluxos E2E atuais:
 - navegação da home para o case Music Player;
 - presença dos sete campos do TL;DR nos quatro cases publicados;
 - conexão dos quatro cases com fluxo de arquitetura, trade-offs e próximos passos;
-- preview, download localizado e feedback visual do Resume.
+- preview, download localizado e feedback visual do Resume;
+- ausência de sobreposição no header mobile e de overflow horizontal em `360px` e `390px` nas 7 rotas públicas;
+- `<main>` único, `<h1>` único por rota e valores `.sr-only` nos contadores da seção `Numbers`;
+- carregamento direto de `/pt`, `/es`, `/en` com `canonical`, `hreflang` e navegação preservada no idioma ativo.
 
 ## Evidência da Sprint 5 — Design Tokens
 

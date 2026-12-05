@@ -5,14 +5,14 @@ import Link from "next/link";
 import { AlertTriangle, ArrowLeft, RefreshCw } from "lucide-react";
 import { useTranslation } from "@/shared/i18n/useTranslation";
 
-export default function Error({
+export default function RouteErrorView({
   error,
   reset,
 }: {
   error: Error & { digest?: string };
   reset: () => void;
 }) {
-  const { t } = useTranslation();
+  const { t, localizeHref } = useTranslation();
 
   useEffect(() => {
     console.error("Uncaught Route Error:", error);
@@ -51,7 +51,7 @@ export default function Error({
           </button>
 
           <Link
-            href="/"
+            href={localizeHref("/")}
             className="premium-button premium-button--ghost px-8 py-4 font-semibold"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />

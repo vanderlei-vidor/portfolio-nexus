@@ -13,12 +13,17 @@
 <br />
 
 <div align="center">
-  <img src="https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js&logoColor=white" />
-  <img src="https://img.shields.io/badge/TypeScript-5.0-blue?style=for-the-badge&logo=typescript&logoColor=white" />
-  <img src="https://img.shields.io/badge/Tailwind-CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" />
-  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" />
-  <img src="https://img.shields.io/badge/Status-Em_Desenvolvimento-yellow?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Licença-MIT-green?style=for-the-badge" />
+  <a href="https://github.com/vanderlei-vidor/portfolio-aaa/actions/workflows/ci.yml">
+    <img src="https://github.com/vanderlei-vidor/portfolio-aaa/actions/workflows/ci.yml/badge.svg" alt="CI - Quality, Build & Deploy" />
+  </a>
+  <img src="https://img.shields.io/badge/Next.js-16.2-black?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js 16.2" />
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-5-blue?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS 4" />
+  <img src="https://img.shields.io/badge/Vitest-12_Unit_Tests-6E9F18?style=for-the-badge&logo=vitest&logoColor=white" alt="Vitest 12 Unit Tests" />
+  <img src="https://img.shields.io/badge/Playwright-9_E2E_Flows-2EAD33?style=for-the-badge&logo=playwright&logoColor=white" alt="Playwright 9 E2E Flows" />
+  <img src="https://img.shields.io/badge/Fase-Sprint_6_(QA_%26_a11y)-7c3aed?style=for-the-badge" alt="Sprint 6 Active" />
+  <img src="https://img.shields.io/badge/Licença-MIT-green?style=for-the-badge" alt="Licença MIT" />
 </div>
 
 <br />
@@ -105,8 +110,8 @@ A estética foi desenvolvida para reforçar a percepção de maturidade, técnic
 
 ### Pré-requisitos
 
-- Node.js 18 ou superior
-- npm ou pnpm
+- Node.js 24.x (definido em `package.json` e `.github/workflows/ci.yml`)
+- npm (ou gerenciador compatível)
 
 ### Instalação
 
@@ -144,6 +149,15 @@ npm run start
 - npm run test: executa os testes unitários com Vitest;
 - npm run test:e2e: executa as jornadas críticas com Playwright;
 - npm run profile:motion: mede CLS, tarefas longas e movimento reduzido nos quatro cases usando o export estático em `out`.
+
+## Qualidade, Evidências & Roadmap
+
+O projeto mantém governança técnica explícita para garantir que nenhuma afirmação pública ultrapasse o que é verificável:
+
+- **Roadmap de Produção (Fonte Principal):** [`docs/PORTFOLIO_NEXUS_ROADMAP_PRODUCTION.md`](./docs/PORTFOLIO_NEXUS_ROADMAP_PRODUCTION.md) — Sprints 0 a 5 concluídas; **Sprint 6 (QA, Accessibility, Responsive & i18n)** ativa antes do Release Gate (Sprint 7).
+- **Roadmap Estratégico (Visão Geral):** [`ROADMAP.md`](./ROADMAP.md) — consolidado com as fases já entregues e evolução pós-release (Fase 3).
+- **Registro de Claims & Evidências:** [`docs/CLAIMS_REGISTER.md`](./docs/CLAIMS_REGISTER.md), [`docs/adr/`](./docs/adr/) e [`docs/evidence/`](./docs/evidence/).
+- **Telemetria em Produção:** `@vercel/analytics` e `@vercel/speed-insights` integrados ao runtime estático.
 
 ## Qualidade de código
 

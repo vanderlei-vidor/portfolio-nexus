@@ -5,14 +5,14 @@ import Link from "next/link";
 interface ProjectCardProps {
   title: string;
   desc: string;
-  slug: string;
+  href: string;
   imageUrl: string;
   ctaLabel: string;
 }
 
-export default function ProjectCard({ title, desc, slug, imageUrl, ctaLabel }: ProjectCardProps) {
+export default function ProjectCard({ title, desc, href, imageUrl, ctaLabel }: ProjectCardProps) {
   return (
-    <Link href={`/projects/${slug}`} aria-label={`${ctaLabel}: ${title}`} className="premium-card-link group block focus-visible:outline-none">
+    <Link href={href} aria-label={`${ctaLabel}: ${title}`} className="premium-card-link group block focus-visible:outline-none">
       <article className="premium-card rounded-2xl">
         <div className="relative h-48 overflow-hidden">
           <Image

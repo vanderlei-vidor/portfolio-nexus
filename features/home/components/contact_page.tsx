@@ -10,7 +10,7 @@ import DirectContactForm from "./DirectContactForm";
 export default function ContactPage() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
-  const { t } = useTranslation();
+  const { t, localizeHref } = useTranslation();
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const email = "vanderleividor1@gmail.com";
@@ -61,7 +61,7 @@ export default function ContactPage() {
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/20 to-transparent" />
 
       <div className="relative z-10 w-full max-w-6xl">
-        <Link href="/" className="contact-item group mb-10 inline-flex items-center gap-2 font-mono text-sm uppercase tracking-wider text-zinc-400 transition-colors hover:text-white">
+        <Link href={localizeHref("/")} className="contact-item group mb-10 inline-flex items-center gap-2 font-mono text-sm uppercase tracking-wider text-zinc-400 transition-colors hover:text-white">
           <ArrowLeft size={14} className="transition-transform group-hover:-translate-x-1" aria-hidden="true" />
           {t("contact.backToHome")}
         </Link>

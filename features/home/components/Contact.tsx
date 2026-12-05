@@ -6,7 +6,7 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import { useTranslation } from "@/shared/i18n/useTranslation";
 
 export default function Contact() {
-  const { t } = useTranslation();
+  const { t, localizeHref } = useTranslation();
 
   return (
     <section className="relative overflow-hidden border-t border-white/10 px-6 py-32">
@@ -57,7 +57,7 @@ export default function Contact() {
           className="flex flex-col items-center justify-center gap-4 sm:flex-row"
         >
           <Link
-            href="/contact"
+            href={localizeHref("/contact")}
             className="group inline-flex w-full items-center justify-center gap-3 rounded-lg bg-white px-8 py-4 font-bold text-black shadow-[0_0_35px_rgba(255,255,255,0.12)] transition-colors duration-300 hover:bg-blue-400 sm:w-auto"
           >
             <span>{t("contact.startProject")}</span>

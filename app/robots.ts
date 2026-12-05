@@ -8,7 +8,9 @@ const basePath =
   process.env.NEXT_PUBLIC_BASE_PATH ??
   (process.env.GITHUB_PAGES === "true" && repositoryName && !isUserOrOrgPage ? `/${repositoryName}` : "");
 const owner = process.env.GITHUB_REPOSITORY?.split("/")[0] ?? "vanderlei-vidor";
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${owner}.github.io${basePath}/`;
+const baseUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? `https://${owner}.github.io${basePath}`
+).replace(/\/$/, "");
 
 export default function robots(): MetadataRoute.Robots {
 

@@ -38,7 +38,7 @@
   box-shadow: 0 0 10px #60a5fa;
 }
 
-.ecosystem-section h1 {
+.ecosystem-section .ecosystem-hero-title {
   color: white;
   font-size: clamp(3rem, 10vw, 8rem);
   line-height: 0.9;

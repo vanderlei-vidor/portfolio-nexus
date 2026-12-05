@@ -31,7 +31,7 @@ export function ProjectVisionSection() {
   const [wantsAutoplay, setWantsAutoplay] = useState(true);
   const isPlaying = wantsAutoplay && !shouldReduceMotion;
   const { locale } = useLanguage();
-  const { t } = useTranslation();
+  const { t, localizeHref } = useTranslation();
   const router = useRouter();
   const content = englishTutorContent[locale].vision;
   const slides = useMemo(
@@ -130,7 +130,7 @@ export function ProjectVisionSection() {
         <div className="flex flex-wrap items-center justify-center gap-4">
           <button
             type="button"
-            onClick={() => router.push("/contact")}
+            onClick={() => router.push(localizeHref("/contact"))}
             className="group relative overflow-hidden rounded-full bg-white px-12 py-5 text-sm font-bold text-black shadow-[0_0_40px_rgba(255,255,255,0.1)] transition-all duration-500 hover:scale-105 active:scale-95"
           >
             <span className="relative z-10">{t("contact.startProject")}</span>
@@ -157,7 +157,7 @@ export function ProjectVisionSection() {
 
       <button
         type="button"
-        onClick={() => router.push("/")}
+        onClick={() => router.push(localizeHref("/"))}
         className="mt-16 font-mono text-xs tracking-tight text-zinc-700 transition-colors hover:text-zinc-400"
       >
         [ {t("projects.backToHome")} ]

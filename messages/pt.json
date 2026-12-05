@@ -23,8 +23,10 @@
     "exploreWork": "Explorar Cases",
     "contactMe": "Falar Comigo",
     "resume": "Currículo (PDF)",
+    "resumeOpenNewTab": "Abrir em nova aba",
     "resumeDownload": "Baixar PDF",
     "resumeToast": "Download do currículo iniciado",
+    "profilesLabel": "Perfis profissionais e contato",
     "email": "Email",
     "viewProcess": "Ver Processo"
   },

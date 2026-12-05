@@ -1,12 +1,17 @@
 "use client";
 
+import Link from "next/link";
 import { Globe } from "lucide-react";
 import { localeLabels, type Locale } from "@/shared/i18n/LanguageContext";
 import { useTranslation } from "@/shared/i18n/useTranslation";
 
 const supportedLocales = Object.keys(localeLabels) as Locale[];
 
-export default function LanguageSwitcher() {
+interface LanguageSwitcherProps {
+  getLocaleHref?: (locale: Locale) => string;
+}
+
+export default function LanguageSwitcher({ getLocaleHref }: LanguageSwitcherProps) {
   const { locale, setLocale, t } = useTranslation();
 
   return (
@@ -25,27 +30,41 @@ export default function LanguageSwitcher() {
         const accessibleLabel = isActive
           ? `${t("language.current")}: ${label.nativeName}`
           : `${t("language.changeTo")} ${label.nativeName}`;
+        const itemClassName = `inline-flex min-h-9 min-w-10 items-center justify-center rounded-full px-3 font-bold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+          isActive
+            ? "bg-white text-black shadow-[0_0_18px_rgba(255,255,255,0.28)]"
+            : "text-zinc-300 hover:bg-white/10 hover:text-white"
+        }`;
 
         return (
           <div key={supportedLocale} className="flex items-center">
-            {/* Separador entre os botões */}
             {index > 0 && (
               <span className="h-4 w-px bg-white/10 mx-0.5" aria-hidden="true" />
             )}
-            <button
-              type="button"
-              onClick={() => setLocale(supportedLocale)}
-              className={`min-h-9 min-w-10 rounded-full px-3 font-bold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
-                isActive
-                  ? "bg-white text-black shadow-[0_0_18px_rgba(255,255,255,0.28)]"
-                  : "text-zinc-300 hover:bg-white/10 hover:text-white"
-              }`}
-              aria-label={accessibleLabel}
-              aria-pressed={isActive}
-              lang={label.htmlLang}
-            >
-              {label.short}
-            </button>
+            {getLocaleHref ? (
+              <Link
+                href={getLocaleHref(supportedLocale)}
+                onClick={() => setLocale(supportedLocale)}
+                className={itemClassName}
+                aria-label={accessibleLabel}
+                aria-current={isActive ? "page" : undefined}
+                hrefLang={label.hrefLang}
+                lang={label.htmlLang}
+              >
+                {label.short}
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setLocale(supportedLocale)}
+                className={itemClassName}
+                aria-label={accessibleLabel}
+                aria-pressed={isActive}
+                lang={label.htmlLang}
+              >
+                {label.short}
+              </button>
+            )}
           </div>
         );
       })}

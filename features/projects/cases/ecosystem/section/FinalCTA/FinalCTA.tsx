@@ -18,7 +18,7 @@ export default function FinalCTA() {
   const orbRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { locale } = useLanguage();
-  const { t } = useTranslation();
+  const { t, localizeHref } = useTranslation();
   const content = ecosystemContent[locale].final;
 
   useEffect(() => {
@@ -107,7 +107,7 @@ export default function FinalCTA() {
           {content.titleLines.map((line) => <div key={line} className="final-cta__title-line"><span>{line}</span></div>)}
         </h2>
         <p className="final-cta__description">{content.descriptionLine1}<br />{content.descriptionLine2}</p>
-        <div className="final-cta__actions"><Link href="/contact" className="final-cta__button final-cta__button--primary">{t("contact.startProject")}</Link></div>
+        <div className="final-cta__actions"><Link href={localizeHref("/contact")} className="final-cta__button final-cta__button--primary">{t("contact.startProject")}</Link></div>
         <div className="final-cta__status"><span className="final-cta__status-dot" aria-hidden="true" />{content.status}</div>
         <div className="final-cta__pillars">{content.pillars.map((pillar) => <span key={pillar} className="final-cta__pillar">{pillar}</span>)}</div>
       </div>

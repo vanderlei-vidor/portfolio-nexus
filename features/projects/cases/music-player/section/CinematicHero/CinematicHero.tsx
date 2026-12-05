@@ -34,7 +34,7 @@ export default function CinematicHero() {
         </div>
 
         {/* 🔥 HEADLINE AAA: Tipografia fluida matemática com clamp() e quebras seguras */}
-        <h1
+        <h2
           className="max-w-5xl font-bold text-white leading-[0.95] md:leading-[0.9] tracking-tighter wrap-break-word"
           style={{
             fontSize: "clamp(2.25rem, 8vw + 0.5rem, 9.5rem)"
@@ -46,7 +46,7 @@ export default function CinematicHero() {
           {content.titleLine2}
           <br />
           {content.titleLine3}
-        </h1>
+        </h2>
 
         {/* Description */}
         <p className="mt-8 max-w-xl text-xs sm:text-sm md:text-base font-light leading-relaxed text-zinc-500">

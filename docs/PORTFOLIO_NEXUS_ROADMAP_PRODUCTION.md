@@ -6,7 +6,7 @@
 >
 > **Regra de posicionamento:** o termo AAA pode continuar sendo usado internamente como meta de qualidade, mas não deve aparecer como autoavaliação pública.
 >
-> **Status atual (2026-10-10):** Sprint 5 — Motion & Premium UI Polish concluída. Sprint 6 — QA, Accessibility, Responsive & i18n é a fase ativa.
+> **Status atual (2026-12-05):** Sprint 0 fechada integralmente; Sprints 1 a 5 concluídas. **Sprint 6 — QA, Accessibility, Responsive & i18n** é a fase ativa.
 
 ---
 
@@ -289,9 +289,23 @@ No topo de cada case:
 - [x] Remover tarefas marcadas como concluídas que ainda aparecem em “próximos passos”.
 - [x] Consolidar status de cada sprint.
 - [x] Registrar data do baseline atual.
-- [ ] Confirmar stack pública de cada projeto.
-- [ ] Confirmar números atualmente publicados.
+- [x] Confirmar stack pública de cada projeto (auditada em 2026-12-05 entre `case-study-summaries.ts`, `cases/*/content.ts`, `package.json` e `CLAIMS_REGISTER.md`).
+- [x] Confirmar números atualmente publicados (auditados em 2026-12-05 em `cases/ecosystem/content.ts`, `cases/*/content.ts` e `CLAIMS_REGISTER.md`, sem métricas não verificadas).
 - [x] Rodar pipeline local completo (2026-10-10: lint, TypeScript, 8/8 testes unitários, build de 14 páginas e 6/6 fluxos E2E aprovados).
+
+### Registro da Auditoria da Sprint 0 (2026-12-05)
+
+#### Stack pública confirmada por projeto
+| Projeto | Stack pública confirmada | Origem verificada no código |
+| :--- | :--- | :--- |
+| **Music Player** | `Flutter`, `Dart`, `SQLite`, Native Media APIs | `features/projects/case-study-summaries.ts`, `features/projects/cases/music-player/content.ts` |
+| **SaaS Data Control** | `Java 17`, `Spring Boot 3`, `Spring Security`, `PostgreSQL`, `JPA / Hibernate`, `Thymeleaf`, `Vite`, `SASS`, `Chart.js`, `Apache POI`, `OpenPDF` | `features/projects/case-study-summaries.ts`, `features/projects/cases/saas-data-control/content.ts` |
+| **English Tutor** | `Flutter`, `Dart`, `FastAPI`, `Python`, `Local LLM` (com memória estruturada em SQL) | `features/projects/case-study-summaries.ts`, `features/projects/cases/english-tutor/content.ts` |
+| **Portfolio Nexus** | `Next.js 16` (`16.2.6`), `React 19`, `TypeScript`, `Tailwind CSS 4`, `GSAP`, `Framer Motion`, `Lenis`, `Vitest`, `Playwright`, `@vercel/analytics`, `@vercel/speed-insights` | `features/projects/case-study-summaries.ts`, `features/projects/cases/ecosystem/content.ts`, `package.json` |
+
+#### Números atualmente publicados confirmados
+- **Portfolio Nexus (`features/projects/cases/ecosystem/content.ts`):** `4` cases públicos no registry, `14` rotas estáticas geradas pelo build, `3` idiomas (`PT`, `EN`, `ES`), `8` testes unitários (3 arquivos Vitest), `6` fluxos E2E (Playwright) e `1` caminho de deploy estático (GitHub Pages).
+- **Music Player, SaaS Data Control e English Tutor:** zero métricas numéricas não verificadas publicadas na interface; os cartões de status e métricas usam descritores arquiteturais e qualitativos (`CI`, `SQLite`, `Lifecycle`, `Profiling`, `JWT`, `PostgreSQL`, `Scoped`, `PDF/XLSX`, `CEFR`, `SQL`, `Rules`, `Local`, `XP`, `Missions`), em conformidade com `docs/CLAIMS_REGISTER.md`.
 
 ### Pipeline
 ```bash
@@ -802,7 +816,8 @@ Antes de adicionar qualquer biblioteca, shader, animação ou abstração nova, 
 2. **Production Release Gate (Sprint 7):** executar e registrar o checklist completo antes do deploy final.
 
 ### Pendência documental paralela
-- Fechar os dois itens ainda abertos da Sprint 0: confirmar stack pública e confirmar números publicados.
+- Nenhuma pendência restante da Sprint 0 (stack pública dos quatro projetos e números publicados confirmados em 2026-12-05).
+- Documento estratégico [`ROADMAP.md`](../../ROADMAP.md) e [`README.md`](../../README.md) sincronizados com o status real do repositório.
 
 ---
 

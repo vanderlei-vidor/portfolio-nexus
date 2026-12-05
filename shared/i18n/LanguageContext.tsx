@@ -1,11 +1,19 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useSyncExternalStore } from "react";
 import enMessages from "@/messages/en.json";
 import ptMessages from "@/messages/pt.json";
 import esMessages from "@/messages/es.json";
+import {
+  defaultLocale,
+  isLocale,
+  localeLabels,
+  localizePath,
+  type Locale,
+  type RoutePrefixMode,
+} from "./routing";
 
-export type Locale = "en" | "pt" | "es";
+export { defaultLocale, isLocale, localeLabels, type Locale, type RoutePrefixMode };
 
 type Messages = typeof enMessages;
 
@@ -14,6 +22,7 @@ interface LanguageContextType {
   setLocale: (locale: Locale) => void;
   messages: Messages;
   t: (keyPath: string) => string;
+  localizeHref: (path: string) => string;
 }
 
 const dictionaries: Record<Locale, Messages> = {
@@ -24,41 +33,60 @@ const dictionaries: Record<Locale, Messages> = {
 
 const localeStorageKey = "nexus_locale";
 
-export const defaultLocale: Locale = "en";
+const localeSubscribers = new Set<() => void>();
 
-export const localeLabels: Record<Locale, { short: string; nativeName: string; htmlLang: string }> = {
-  en: { short: "EN", nativeName: "English", htmlLang: "en" },
-  pt: { short: "PT", nativeName: "Português", htmlLang: "pt-BR" },
-  es: { short: "ES", nativeName: "Español", htmlLang: "es" },
-};
+function subscribeToLocale(onStoreChange: () => void) {
+  localeSubscribers.add(onStoreChange);
+  window.addEventListener("storage", onStoreChange);
 
-function isLocale(value: string | null): value is Locale {
-  return value === "en" || value === "pt" || value === "es";
+  return () => {
+    localeSubscribers.delete(onStoreChange);
+    window.removeEventListener("storage", onStoreChange);
+  };
 }
 
-export function getInitialLocale(): Locale {
-  if (typeof window === "undefined") return defaultLocale;
-
+function getStoredLocale(): Locale {
   const savedLocale = localStorage.getItem(localeStorageKey);
-  if (isLocale(savedLocale)) return savedLocale;
+  return isLocale(savedLocale) ? savedLocale : defaultLocale;
+}
 
+function getServerLocale(): Locale {
   return defaultLocale;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(() => getInitialLocale());
+interface LanguageProviderProps {
+  children: React.ReactNode;
+  initialLocale?: Locale;
+  routePrefixMode?: RoutePrefixMode;
+  onNavigateLocale?: (locale: Locale) => void;
+}
 
-  const setLocale = useCallback((newLocale: Locale) => {
-    setLocaleState(newLocale);
+export function LanguageProvider({
+  children,
+  initialLocale,
+  routePrefixMode = "unprefixed",
+  onNavigateLocale,
+}: LanguageProviderProps) {
+  const storedLocale = useSyncExternalStore(subscribeToLocale, getStoredLocale, getServerLocale);
+  const locale = initialLocale ?? storedLocale;
 
-    if (typeof window !== "undefined") {
-      localStorage.setItem(localeStorageKey, newLocale);
-      document.documentElement.lang = localeLabels[newLocale].htmlLang;
-    }
-  }, []);
+  const setLocale = useCallback(
+    (newLocale: Locale) => {
+      if (typeof window !== "undefined") {
+        localStorage.setItem(localeStorageKey, newLocale);
+      }
 
+      if (onNavigateLocale) {
+        onNavigateLocale(newLocale);
+        return;
+      }
+
+      localeSubscribers.forEach((notify) => notify());
+    },
+    [onNavigateLocale]
+  );
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -68,41 +96,48 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   const messages = dictionaries[locale] || dictionaries.en;
 
-  const t = useCallback((keyPath: string): string => {
-    const keys = keyPath.split(".");
-    let current: unknown = messages;
+  const t = useCallback(
+    (keyPath: string): string => {
+      const keys = keyPath.split(".");
+      let current: unknown = messages;
 
-    for (const key of keys) {
-      if (current && typeof current === "object" && key in current) {
-        current = (current as Record<string, unknown>)[key];
-      } else {
-        let fallback: unknown = dictionaries.en;
+      for (const key of keys) {
+        if (current && typeof current === "object" && key in current) {
+          current = (current as Record<string, unknown>)[key];
+        } else {
+          let fallback: unknown = dictionaries.en;
 
-        for (const fallbackKey of keys) {
-          if (fallback && typeof fallback === "object" && fallbackKey in fallback) {
-            fallback = (fallback as Record<string, unknown>)[fallbackKey];
-          } else {
-            return keyPath;
+          for (const fallbackKey of keys) {
+            if (fallback && typeof fallback === "object" && fallbackKey in fallback) {
+              fallback = (fallback as Record<string, unknown>)[fallbackKey];
+            } else {
+              return keyPath;
+            }
           }
+
+          return typeof fallback === "string" ? fallback : keyPath;
         }
-
-        return typeof fallback === "string" ? fallback : keyPath;
       }
-    }
 
-    return typeof current === "string" ? current : keyPath;
-  }, [messages]);
+      return typeof current === "string" ? current : keyPath;
+    },
+    [messages]
+  );
+
+  const localizeHref = useCallback(
+    (path: string) =>
+      localizePath(path, locale, {
+        prefixDefaultLocale: routePrefixMode === "prefixed",
+      }),
+    [locale, routePrefixMode]
+  );
 
   const contextValue = useMemo(
-    () => ({ locale, setLocale, messages, t }),
-    [locale, setLocale, messages, t]
+    () => ({ locale, setLocale, messages, t, localizeHref }),
+    [locale, setLocale, messages, t, localizeHref]
   );
 
-  return (
-    <LanguageContext.Provider value={contextValue}>
-      {children}
-    </LanguageContext.Provider>
-  );
+  return <LanguageContext.Provider value={contextValue}>{children}</LanguageContext.Provider>;
 }
 
 export function useLanguage() {

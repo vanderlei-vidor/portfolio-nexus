@@ -143,7 +143,7 @@ export const caseStudyTechnicalProofs = {
       ],
       tradeOffs: [
         { decision: "Use a complete static export.", benefit: "Hosting stays portable, fast and inexpensive.", cost: "Server-only features require a separate service." },
-        { decision: "Keep language switching client-side.", benefit: "The active experience changes without navigation.", cost: "Localized URLs and server metadata are limited." },
+        { decision: "Generate static localized /[lang] routes.", benefit: "Each language gets dedicated URLs, metadata and hreflang.", cost: "The static build multiplies pages across supported locales." },
         { decision: "Defer non-critical visual effects.", benefit: "The first viewport protects LCP and interaction readiness.", cost: "Late sections need careful loading and visual continuity." },
       ],
       nextSteps: [
@@ -261,7 +261,7 @@ export const caseStudyTechnicalProofs = {
       ],
       tradeOffs: [
         { decision: "Usar exportação totalmente estática.", benefit: "A hospedagem permanece portátil, rápida e econômica.", cost: "Recursos exclusivos de servidor exigem outro serviço." },
-        { decision: "Manter a troca de idioma no cliente.", benefit: "A experiência muda sem nova navegação.", cost: "URLs localizadas e metadata de servidor ficam limitadas." },
+        { decision: "Gerar rotas estáticas localizadas /[lang].", benefit: "Cada idioma ganha URL, metadata e hreflang próprios.", cost: "O build estático multiplica páginas entre os idiomas suportados." },
         { decision: "Adiar efeitos visuais não críticos.", benefit: "A primeira viewport protege LCP e interação.", cost: "Seções tardias exigem cuidado com loading e continuidade visual." },
       ],
       nextSteps: [
@@ -379,7 +379,7 @@ export const caseStudyTechnicalProofs = {
       ],
       tradeOffs: [
         { decision: "Usar exportación totalmente estática.", benefit: "El hosting sigue portátil, rápido y económico.", cost: "Funciones exclusivas de servidor requieren otro servicio." },
-        { decision: "Mantener el cambio de idioma en el cliente.", benefit: "La experiencia cambia sin nueva navegación.", cost: "URLs localizadas y metadata de servidor quedan limitadas." },
+        { decision: "Generar rutas estáticas localizadas /[lang].", benefit: "Cada idioma obtiene URL, metadata y hreflang propios.", cost: "El build estático multiplica páginas entre los idiomas soportados." },
         { decision: "Diferir efectos visuales no críticos.", benefit: "La primera viewport protege LCP e interacción.", cost: "Las secciones tardías exigen cuidado con loading y continuidad visual." },
       ],
       nextSteps: [

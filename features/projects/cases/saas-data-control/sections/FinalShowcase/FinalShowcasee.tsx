@@ -10,7 +10,7 @@ const consoleMetricIcons = [Cpu, HardDrive, Terminal] as const;
 
 export function FinalShowcase() {
   const { locale } = useLanguage();
-  const { t } = useTranslation();
+  const { t, localizeHref } = useTranslation();
   const content = saasDataControlContent[locale].final;
 
   return (
@@ -62,7 +62,7 @@ export function FinalShowcase() {
               </div>
 
               <Link
-                href="/contact"
+                href={localizeHref("/contact")}
                 className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-[0.9375rem] font-semibold text-[#060913] transition-all duration-300 ease-in-out hover:-translate-y-0.5 hover:bg-[#2563eb] hover:text-white hover:shadow-[0_12px_30px_rgba(37,99,235,0.3)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:w-auto"
               >
                 {t("contact.startProject")}

@@ -13,7 +13,7 @@ interface ProjectCaseChromeProps {
 }
 
 export default function ProjectCaseChrome({ slug, title, children }: ProjectCaseChromeProps) {
-  const { t } = useTranslation();
+  const { t, localizeHref } = useTranslation();
   const description = t(`projects.items.${slug}.description`);
 
   return (
@@ -35,8 +35,8 @@ export default function ProjectCaseChrome({ slug, title, children }: ProjectCase
           aria-label={`${title} ${t("projects.caseStudy")}`}
         >
           <Link
-            href="/#selected-projects"
-            className="premium-button premium-button--ghost px-4 text-xs font-bold uppercase tracking-wider"
+            href={localizeHref("/#selected-projects")}
+            className="premium-button premium-button--ghost min-w-11 px-3 text-xs font-bold uppercase tracking-wider sm:px-4"
             aria-label={t("projects.backToProjects")}
           >
             <ArrowLeft size={15} aria-hidden="true" />
@@ -44,8 +44,8 @@ export default function ProjectCaseChrome({ slug, title, children }: ProjectCase
           </Link>
 
           <Link
-            href="/contact"
-            className="premium-button premium-button--primary hidden px-4 text-xs font-bold uppercase tracking-wider sm:inline-flex"
+            href={localizeHref("/contact")}
+            className="premium-button premium-button--primary hidden px-4 text-xs font-bold uppercase tracking-wider md:inline-flex"
           >
             <span>{t("contact.startProject")}</span>
             <ArrowUpRight size={15} aria-hidden="true" />

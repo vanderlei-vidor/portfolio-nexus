@@ -3,9 +3,9 @@
 import { useLanguage } from "./LanguageContext";
 
 /**
- * Custom hook to easily access translation strings and locale switcher state.
+ * Custom hook to easily access translation strings, locale switcher state and localized links.
  */
 export function useTranslation() {
-  const { locale, setLocale, t } = useLanguage();
-  return { locale, setLocale, t };
+  const { locale, setLocale, t, localizeHref } = useLanguage();
+  return { locale, setLocale, t, localizeHref };
 }

@@ -23,10 +23,10 @@ export function Hero() {
               {content.badge}
             </span>
 
-            <h1 id="saas-data-control-hero-title" className="hero-title">
+            <h2 id="saas-data-control-hero-title" className="hero-title">
               {content.title}
               <span className="hero-title-accent"> {content.titleAccent}</span>
-            </h1>
+            </h2>
 
             <p className="hero-description">{content.description}</p>
 

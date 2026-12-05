@@ -23,8 +23,10 @@
     "exploreWork": "Explore Cases",
     "contactMe": "Contact Me",
     "resume": "Resume (PDF)",
+    "resumeOpenNewTab": "Open in new tab",
     "resumeDownload": "Download PDF",
     "resumeToast": "Resume download started",
+    "profilesLabel": "Professional profiles and contact",
     "email": "Email",
     "viewProcess": "View Process"
   },

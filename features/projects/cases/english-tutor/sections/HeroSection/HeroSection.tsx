@@ -85,11 +85,11 @@ export function HeroSection() {
           {content.eyebrow}
         </span>
 
-        <h1 id="english-tutor-hero-title" className={styles.title}>
+        <h2 id="english-tutor-hero-title" className={styles.title}>
           <span className={`${styles.line1} hero-line`}>{content.titleLine1}</span>
           <span className={`${styles.line2} hero-line`}>{content.titleLine2}</span>
           <span className={`${styles.line3} hero-line`}>{content.titleLine3}</span>
-        </h1>
+        </h2>
 
         <p className={`${styles.subtitle} ${styles.subtitleReveal} hero-subtitle`}>
           {content.subtitle}

@@ -31,4 +31,11 @@ Implementar um ecossistema de internacionalização desacoplado composto por:
 - **Acessibilidade Aprimorada:** Atualização dinâmica do atributo `document.documentElement.lang` conforme o idioma selecionado.
 
 ### Negativas / Trade-offs
-- Se o usuário selecionar um idioma alternativo, os textos dos Client Components atualizam suavemente logo após a renderização inicial, gerando uma breve transição visual em vez de uma renderização já no idioma alternativo vinda do servidor.
+- Na versão inicial (`v1`), o usuário que selecionasse um idioma alternativo tinha os textos atualizados após a hidratação, sem URL dedicada (`/pt`, `/es`) nem `hreflang` específico por rota.
+
+## 4. Atualização (2026-12-05) — Evolução para Rotas Estáticas `/[lang]` + SSG
+Para eliminar o flash pós-hidratação em links compartilhados e habilitar `hreflang` / `metadata` localizados por idioma mantendo `output: "export"`, o roteamento foi evoluído para múltiplos root layouts:
+1. **`app/[lang]/` (`generateStaticParams` para `en`, `pt`, `es`):** gera páginas 100% estáticas em `/en/...`, `/pt/...` e `/es/...` com `<html lang>`, `<title>`, `description`, `openGraph.locale`, `canonical` e `alternates.languages` (`en`, `pt-BR`, `es`, `x-default`) por rota, além de `<xhtml:link rel="alternate" hreflang="...">` no `sitemap.xml`.
+2. **`app/(default)/` preservado:** mantém `/`, `/contact`, `/process` e `/projects/[slug]` sem redirect em JavaScript para preservar o LCP e compatibilidade com links existentes (com `canonical` apontando para `/en/...`).
+3. **Hidratação Determinística + Links Nativos:** `AppRuntime` injeta `initialLocale` vindo do layout estático (zero flash, zero CLS) e `LanguageSwitcher` renderiza `<Link href={...}>` localizados preservando a rota ativa e funcionando mesmo antes da hidratação.
+4. **404 Global Estático:** `experimental.globalNotFound` + `app/global-not-found.tsx` garantem `404.html` consistente entre os múltiplos root layouts (`35` rotas estáticas no build).

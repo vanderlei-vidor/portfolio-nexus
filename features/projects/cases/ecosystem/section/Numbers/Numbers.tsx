@@ -61,13 +61,13 @@ export default function Numbers() {
     <section className="numbers" ref={sectionRef} aria-labelledby="portfolio-nexus-numbers-title">
       <div className="numbers__background" aria-hidden="true" />
       <div className="numbers__ambient-glow" aria-hidden="true" />
-      <div className="numbers__giant-overlay" aria-hidden="true"><div className="bg-giant-num num-1">04</div><div className="bg-giant-num num-2">14</div><div className="bg-giant-num num-3">03</div></div>
+      <div className="numbers__giant-overlay" aria-hidden="true"><div className="bg-giant-num num-1">04</div><div className="bg-giant-num num-2">35</div><div className="bg-giant-num num-3">03</div></div>
 
       <div className="numbers__container">
         <span className="numbers__label">{content.label}</span>
         <h2 id="portfolio-nexus-numbers-title" className="numbers__title">{content.titleLine1}<br /><span className="title-gradient">{content.titleLine2}</span></h2>
         <p className="numbers__description">{content.description}</p>
-        <div className="numbers__grid" ref={gridRef}>{content.stats.map((stat) => <article key={stat.label} className="numbers-card"><div className="card-laser-line" aria-hidden="true" /><span className="numbers-card__value"><span className="numbers-card__value-num" data-target={stat.value}>0</span><span className="numbers-card__value-suffix">{stat.suffix}</span></span><h3>{stat.label}</h3><p>{stat.description}</p></article>)}</div>
+        <div className="numbers__grid" ref={gridRef}>{content.stats.map((stat) => <article key={stat.label} className="numbers-card"><div className="card-laser-line" aria-hidden="true" /><span className="numbers-card__value"><span className="sr-only">{formatter.format(stat.value)}{stat.suffix}</span><span aria-hidden="true" className="inline-flex items-baseline"><span className="numbers-card__value-num" data-target={stat.value}>0</span><span className="numbers-card__value-suffix">{stat.suffix}</span></span></span><h3>{stat.label}</h3><p>{stat.description}</p></article>)}</div>
         <div className="numbers__manifesto">{content.manifestoLine1}<strong>{content.manifestoLine2}</strong></div>
       </div>
     </section>

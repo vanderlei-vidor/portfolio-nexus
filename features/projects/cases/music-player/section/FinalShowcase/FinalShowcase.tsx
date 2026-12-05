@@ -36,7 +36,7 @@ export default function FinalShowcase() {
   const shouldReduceMotion = useReducedMotion();
   const isPlaying = wantsAutoplay && !shouldReduceMotion;
   const { locale } = useLanguage();
-  const { t } = useTranslation();
+  const { t, localizeHref } = useTranslation();
   const content = musicPlayerContent[locale].final;
   const slides = content.slides;
 
@@ -178,7 +178,7 @@ export default function FinalShowcase() {
           <div className="flex w-full max-w-md flex-col items-center justify-center gap-4 sm:max-w-none sm:flex-row sm:gap-6">
             <button
               type="button"
-              onClick={() => router.push("/contact")}
+              onClick={() => router.push(localizeHref("/contact"))}
               className="group relative w-full overflow-hidden rounded-full bg-white px-10 py-4 text-xs font-bold text-black shadow-[0_0_40px_rgba(255,255,255,0.1)] transition-all duration-500 hover:scale-105 active:scale-95 sm:w-auto sm:px-12 sm:py-5 sm:text-sm"
             >
               <span className="relative z-10">{t("contact.startProject")}</span>
@@ -212,7 +212,7 @@ export default function FinalShowcase() {
 
           <button
             type="button"
-            onClick={() => router.push("/")}
+            onClick={() => router.push(localizeHref("/"))}
             className="mt-12 font-mono text-[10px] tracking-tighter text-zinc-700 transition-colors hover:text-zinc-400 sm:mt-16 sm:text-xs"
             aria-label={t("projects.backToHome")}
           >

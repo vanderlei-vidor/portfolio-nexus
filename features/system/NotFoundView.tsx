@@ -4,8 +4,8 @@ import Link from "next/link";
 import { ArrowLeft, Compass } from "lucide-react";
 import { useTranslation } from "@/shared/i18n/useTranslation";
 
-export default function NotFound() {
-  const { t } = useTranslation();
+export default function NotFoundView() {
+  const { t, localizeHref } = useTranslation();
 
   return (
     <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#030303] px-6 text-white">
@@ -31,7 +31,7 @@ export default function NotFound() {
         </p>
 
         <Link
-          href="/"
+          href={localizeHref("/")}
           className="premium-button premium-button--primary px-8 py-4 font-semibold"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />

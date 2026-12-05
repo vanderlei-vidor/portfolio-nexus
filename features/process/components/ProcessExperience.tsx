@@ -22,7 +22,7 @@ const sectionColors = [
 
 export default function ProcessExperience() {
   const lenis = useLenis();
-  const { t } = useTranslation();
+  const { t, localizeHref } = useTranslation();
   const shouldReduceMotion = useReducedMotion();
   const mainContainerRef = useRef<HTMLDivElement>(null);
   const stickyStageRef = useRef<HTMLDivElement>(null);
@@ -288,7 +288,7 @@ export default function ProcessExperience() {
                 {t("process.finalTitleLine1")} <br /> {t("process.finalTitleLine2")}
               </motion.h2>
 
-              <Link href="/contact" className="premium-button premium-button--primary px-12 py-5 font-bold">
+              <Link href={localizeHref("/contact")} className="premium-button premium-button--primary px-12 py-5 font-bold">
                 <span className="relative z-10 text-sm uppercase tracking-widest">{t("process.finalCta")}</span>
               </Link>
             </section>

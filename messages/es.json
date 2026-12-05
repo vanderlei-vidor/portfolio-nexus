@@ -12,7 +12,7 @@
   },
   "hero": {
     "badge": "DISPONIBLE PARA PRODUCTOS DIGITALES E INGENIERÍA DE SOFTWARE",
-    "eyebrow": "Seccion principal",
+    "eyebrow": "Sección principal",
     "name": "VANDERLEI VIDOR",
     "role": "Full Stack / Product Engineer",
     "titleLine1": "CONSTRUYENDO",
@@ -23,16 +23,18 @@
     "exploreWork": "Explorar Casos",
     "contactMe": "Contactar",
     "resume": "Currículum (PDF)",
+    "resumeOpenNewTab": "Abrir en nueva pestaña",
     "resumeDownload": "Descargar PDF",
     "resumeToast": "Descarga del currículum iniciada",
+    "profilesLabel": "Perfiles profesionales y contacto",
     "email": "Email",
     "viewProcess": "Ver Proceso"
   },
   "about": {
-    "badge": "SOBRE MI",
-    "title": "Diseño y desarrollo productos digitales integrando narrativa, interfaz e ingeniería, Transformando problemas complejos en experiencias claras, confiables y preparadas para evolucionar.as claras, confiables y memorables.",
+    "badge": "SOBRE MÍ",
+    "title": "Diseño y desarrollo productos digitales integrando narrativa, interfaz e ingeniería, transformando problemas complejos en experiencias claras, confiables y preparadas para evolucionar.",
     "p1": "Trabajo entre frontend moderno, arquitectura de aplicaciones, productos mobile, sistemas con IA y plataformas orientadas a datos.",
-    "p2": "Mi foco es crear software pulido al usar, facil de entender y sostenible para evolucionar.",
+    "p2": "Mi foco es crear software pulido al usar, fácil de entender y sostenible para evolucionar.",
     "author": "Vanderlei Vidor"
   },
   "projects": {
@@ -61,15 +63,15 @@
       },
       "saas-data-control": {
         "cardDescription": "Plataforma de tareas Java/Spring con sesiones seguras, datos por usuario y reportes.",
-        "description": "Explora el caso SaaS Data Control: una plataforma de productividad construida alrededor de autenticacion, acceso contextual a datos y claridad operacional."
+        "description": "Explora el caso SaaS Data Control: una plataforma de productividad construida alrededor de autenticación, acceso contextual a datos y claridad operacional."
       },
       "english-tutor": {
-        "cardDescription": "Tutor de idiomas con Teacher Brain, LLM local y progresion guiada por pedagogia.",
-        "description": "Explora el caso English Tutor: una experiencia Flutter/FastAPI donde la capa pedagogica decide antes de que el modelo escriba la respuesta."
+        "cardDescription": "Tutor de idiomas con Teacher Brain, LLM local y progresión guiada por pedagogía.",
+        "description": "Explora el caso English Tutor: una experiencia Flutter/FastAPI donde la capa pedagógica decide antes de que el modelo escriba la respuesta."
       },
       "portfolio-nexus": {
-        "cardDescription": "Ecosistema de casos con Next.js, i18n, SSG y narrativa tecnica modular.",
-        "description": "Explora el caso Portfolio Nexus: el propio portfolio como sistema de presentacion, contenido localizado y rutas estaticas para proyectos reales."
+        "cardDescription": "Ecosistema de casos con Next.js, i18n, SSG y narrativa técnica modular.",
+        "description": "Explora el caso Portfolio Nexus: el propio portfolio como sistema de presentación, contenido localizado y rutas estáticas para proyectos reales."
       }
     }
   },
@@ -115,32 +117,32 @@
     "progressTotal": "Total",
     "badge": "Delivery_Framework // Portfolio Nexus",
     "titleMuted": "Proceso",
-    "titleStrong": "Con Intencion",
-    "intro": "Un metodo de trabajo para convertir una idea en producto: contexto claro, decisiones tecnicas conscientes, interfaz cuidada y entrega validada.",
+    "titleStrong": "Con Intención",
+    "intro": "Un método de trabajo para convertir una idea en producto: contexto claro, decisiones técnicas conscientes, interfaz cuidada y entrega validada.",
     "steps": {
       "strategy": {
         "tag": "DISCOVERY",
-        "title": "Contexto Antes Del Codigo",
-        "description": "El trabajo empieza entendiendo objetivo, publico, restricciones y riesgo. Antes de la interfaz o la arquitectura, defino el problema correcto para que cada decision tenga direccion.",
+        "title": "Contexto Antes Del Código",
+        "description": "El trabajo empieza entendiendo objetivo, público, restricciones y riesgo. Antes de la interfaz o la arquitectura, defino el problema correcto para que cada decisión tenga dirección.",
         "output": "Briefing, alcance inicial y prioridades de producto"
       },
       "design": {
         "tag": "PRODUCT_DESIGN",
         "title": "Experiencia Que Explica",
-        "description": "La interfaz se disena para guiar, no solo impresionar. Jerarquia, ritmo visual, responsividad y accesibilidad ayudan al visitante a entender el valor sin friccion.",
+        "description": "La interfaz se diseña para guiar, no solo impresionar. Jerarquía, ritmo visual, responsividad y accesibilidad ayudan al visitante a entender el valor sin fricción.",
         "output": "Flujo de pantallas, narrativa visual y componentes base"
       },
       "engineering": {
         "tag": "ENGINEERING",
         "title": "Arquitectura Sostenible",
-        "description": "La implementacion prioriza modulos claros, tipado, contenido estructurado, rutas previsibles y componentes que puedan evolucionar sin acoplamiento oculto.",
-        "output": "Base tecnica modular, integrada y lista para evolucionar"
+        "description": "La implementación prioriza módulos claros, tipado, contenido estructurado, rutas previsibles y componentes que puedan evolucionar sin acoplamiento oculto.",
+        "output": "Base técnica modular, integrada y lista para evolucionar"
       },
       "quality": {
         "tag": "QUALITY_PASS",
         "title": "Refino Antes De Entregar",
-        "description": "La entrega pasa por revision de build, lint, tipado, navegacion, responsividad, textos publicos y detalles de interaccion para reducir friccion en el uso real.",
-        "output": "Build validado, experiencia revisada y proximos pasos claros"
+        "description": "La entrega pasa por revisión de build, lint, tipado, navegación, responsividad, textos públicos y detalles de interacción para reducir fricción en el uso real.",
+        "output": "Build validado, experiencia revisada y próximos pasos claros"
       }
     },
     "systemRunning": "Fase_Activa",

@@ -15,15 +15,18 @@ test.describe("Portfolio Nexus - E2E Core Journeys", () => {
     const languageSwitcher = page.locator('div[role="group"]');
     await expect(languageSwitcher).toBeVisible();
 
-    await page.locator('button[lang="pt-BR"]').click();
+    await page.locator('a[lang="pt-BR"]').click();
+    await expect(page).toHaveURL(/\/pt\/?$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
     await expect(page.getByRole("button", { name: "Explorar Cases" })).toBeVisible();
 
-    await page.locator('button[lang="es"]').click();
+    await page.locator('a[lang="es"]').click();
+    await expect(page).toHaveURL(/\/es\/?$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "es");
     await expect(page.getByRole("button", { name: "Explorar Casos" })).toBeVisible();
 
-    await page.locator('button[lang="en"]').click();
+    await page.locator('a[lang="en"]').click();
+    await expect(page).toHaveURL(/\/en\/?$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.getByRole("button", { name: "Explore Cases" })).toBeVisible();
   });
@@ -117,11 +120,13 @@ test.describe("Portfolio Nexus - E2E Core Journeys", () => {
 
     const portfolioProof = page.locator('[data-case-study-technical-proof="portfolio-nexus"]');
 
-    await page.locator('button[lang="pt-BR"]').click();
+    await page.locator('a[lang="pt-BR"]').click();
+    await expect(page).toHaveURL(/\/pt\/projects\/portfolio-nexus\/?$/);
     await expect(portfolioProof.getByRole("heading", { name: "Fluxo de arquitetura" })).toBeVisible();
     await expect(portfolioProof.getByRole("heading", { name: "Próximos passos de release" })).toBeVisible();
 
-    await page.locator('button[lang="es"]').click();
+    await page.locator('a[lang="es"]').click();
+    await expect(page).toHaveURL(/\/es\/projects\/portfolio-nexus\/?$/);
     await expect(portfolioProof.getByRole("heading", { name: "Flujo de arquitectura" })).toBeVisible();
     await expect(portfolioProof.getByRole("heading", { name: "Próximos pasos de release" })).toBeVisible();
   });
@@ -145,5 +150,99 @@ test.describe("Portfolio Nexus - E2E Core Journeys", () => {
     const toast = page.locator('[role="status"]');
     await expect(toast).toBeVisible();
     await expect(toast).toContainText("Resume download started");
+  });
+
+  test("prevents mobile header overlap and horizontal overflow across routes", async ({ page }) => {
+    const viewports = [
+      { width: 360, height: 800 },
+      { width: 390, height: 844 },
+    ];
+    const routes = [
+      "/",
+      "/contact",
+      "/process",
+      "/projects/music-player",
+      "/projects/saas-data-control",
+      "/projects/english-tutor",
+      "/projects/portfolio-nexus",
+    ];
+
+    for (const viewport of viewports) {
+      await page.setViewportSize(viewport);
+
+      for (const route of routes) {
+        await page.goto(withBasePath(route), { waitUntil: "domcontentloaded" });
+
+        const hasHorizontalOverflow = await page.evaluate(
+          () => document.documentElement.scrollWidth > window.innerWidth
+        );
+        expect(hasHorizontalOverflow, `Horizontal overflow on ${route} at ${viewport.width}px`).toBe(false);
+
+        if (route.startsWith("/projects/")) {
+          const nav = page.locator("main nav");
+          const headerContactCta = nav.locator(`a[href="${withBasePath("/contact/")}"]`);
+          await expect(headerContactCta).toBeHidden();
+
+          const backLink = nav.locator("a").first();
+          const languageSwitcher = page.locator('div[role="group"]');
+          const backBox = await backLink.boundingBox();
+          const switcherBox = await languageSwitcher.boundingBox();
+
+          expect(backBox).not.toBeNull();
+          expect(switcherBox).not.toBeNull();
+          expect(backBox!.x + backBox!.width).toBeLessThan(switcherBox!.x);
+        }
+      }
+    }
+  });
+
+  test("maintains single main landmark, headings and accessible counter values", async ({ page }) => {
+    const routes = [
+      "/",
+      "/contact",
+      "/process",
+      "/projects/music-player",
+      "/projects/saas-data-control",
+      "/projects/english-tutor",
+      "/projects/portfolio-nexus",
+    ];
+
+    for (const route of routes) {
+      await page.goto(withBasePath(route), { waitUntil: "domcontentloaded" });
+      await expect(page.locator("main")).toHaveCount(1);
+      await expect(page.locator("h1")).toHaveCount(1);
+    }
+
+    const numbersGrid = page.locator(".numbers__grid");
+    await expect(numbersGrid.locator(".sr-only")).toHaveText(["4", "35", "3", "8", "6", "1"]);
+  });
+
+  test("serves static localized routes directly with hreflang metadata and preserved navigation", async ({
+    page,
+  }) => {
+    await page.goto(withBasePath("/pt"), { waitUntil: "domcontentloaded" });
+    await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+    await expect(page.getByRole("button", { name: "Explorar Cases" })).toBeVisible();
+
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/pt\/$/);
+    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute("href", /\/en\/$/);
+    await expect(page.locator('link[rel="alternate"][hreflang="pt-BR"]')).toHaveAttribute("href", /\/pt\/$/);
+    await expect(page.locator('link[rel="alternate"][hreflang="es"]')).toHaveAttribute("href", /\/es\/$/);
+    await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute("href", /\/en\/$/);
+
+    const englishTutorHref = withBasePath("/pt/projects/english-tutor/");
+    await page.locator(`a[href="${englishTutorHref}"]`).click();
+    await expect(page).toHaveURL(/\/pt\/projects\/english-tutor\/?$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+    await expect(
+      page.locator('[data-case-study-summary="english-tutor"]').getByRole("heading", {
+        name: "O case em uma visão",
+      })
+    ).toBeVisible();
+
+    await page.goto(withBasePath("/es/contact"), { waitUntil: "domcontentloaded" });
+    await expect(page.locator("html")).toHaveAttribute("lang", "es");
+    await expect(page.getByRole("heading", { name: "Hablemos." })).toBeVisible();
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/es\/contact\/$/);
   });
 });

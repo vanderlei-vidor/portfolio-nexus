@@ -63,11 +63,11 @@ export default function EcosystemHero() {
           </span>
         </div>
 
-        <h1 id="portfolio-nexus-hero-title" className="reveal-text">
+        <h2 id="portfolio-nexus-hero-title" className="ecosystem-hero-title reveal-text">
           {content.titleLine1} <span className="text-gradient">{content.titleAccent1}</span>
           <br />
           {content.titleLine2} <span className="text-gradient">{content.titleAccent2}</span>
-        </h1>
+        </h2>
 
         <p className="reveal-text mt-6">
           {content.descriptionStart}{" "}
