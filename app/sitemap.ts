@@ -1,18 +1,9 @@
 import type { MetadataRoute } from "next";
 import { projectsList } from "@/features/projects/registry";
 import { localeLabels, supportedLocales } from "@/shared/i18n/routing";
+import { siteUrl } from "@/shared/seo/metadata";
 
 export const dynamic = "force-static";
-
-const repositoryName = process.env.GITHUB_REPOSITORY?.split("/")[1] ?? "";
-const isUserOrOrgPage = repositoryName.endsWith(".github.io");
-const basePath =
-  process.env.NEXT_PUBLIC_BASE_PATH ??
-  (process.env.GITHUB_PAGES === "true" && repositoryName && !isUserOrOrgPage ? `/${repositoryName}` : "");
-const owner = process.env.GITHUB_REPOSITORY?.split("/")[0] ?? "vanderlei-vidor";
-const baseUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? `https://${owner}.github.io${basePath}`
-).replace(/\/$/, "");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const currentDate = new Date();
@@ -30,12 +21,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const languages = Object.fromEntries(
       supportedLocales.map((locale) => [
         localeLabels[locale].hrefLang,
-        `${baseUrl}/${locale}${path}/`,
+        `${siteUrl}/${locale}${path}/`,
       ])
     ) as Record<string, string>;
 
     return supportedLocales.map((locale) => ({
-      url: `${baseUrl}/${locale}${path}/`,
+      url: `${siteUrl}/${locale}${path}/`,
       lastModified: currentDate,
       changeFrequency: "monthly" as const,
       priority,

@@ -9,6 +9,11 @@ export const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-nexus-six.vercel.app"
 ).replace(/\/$/, "");
 
+const portfolioPreviewImage = {
+  url: "/projects/ecosystem/textures/site_card.webp",
+  alt: "Portfolio Nexus by Vanderlei Vidor",
+};
+
 const dictionaries = {
   en: enMessages,
   pt: ptMessages,
@@ -123,20 +128,13 @@ export function getLocalizedRootMetadata(locale: Locale): Metadata {
       title: copy.siteTitle,
       description: copy.siteDescription,
       siteName: "Portfolio Nexus",
-      images: [
-        {
-          url: "/og-image.jpg",
-          width: 1200,
-          height: 630,
-          alt: "Portfolio Nexus Preview",
-        },
-      ],
+      images: [portfolioPreviewImage],
     },
     twitter: {
       card: "summary_large_image",
       title: copy.siteTitle,
       description: copy.siteDescription,
-      images: ["/og-image.jpg"],
+      images: [portfolioPreviewImage],
     },
   };
 }
@@ -182,11 +180,13 @@ export function getLocalizedPageMetadata(
       url: formatLocalizedUrl(siteUrl, locale, routePath),
       title: pageContent.ogTitle,
       description: pageContent.description,
+      images: [portfolioPreviewImage],
     },
     twitter: {
       card: "summary_large_image",
       title: pageContent.ogTitle,
       description: pageContent.description,
+      images: [portfolioPreviewImage],
     },
   };
 }
@@ -205,7 +205,10 @@ export function getLocalizedProjectMetadata(
   const routePath = `/projects/${project.slug}`;
 
   return {
-    title: project.title,
+    title:
+      project.slug === "portfolio-nexus"
+        ? { absolute: `${project.title} ${copy.caseStudySuffix} | Portfolio Nexus` }
+        : project.title,
     description,
     alternates: buildLanguageAlternates(routePath, locale),
     openGraph: {
@@ -220,7 +223,7 @@ export function getLocalizedProjectMetadata(
       card: "summary_large_image",
       title: `${project.title} | ${copy.caseStudySuffix}`,
       description,
-      images: [project.imageUrl],
+      images: [{ url: project.imageUrl, alt: project.title }],
     },
   };
 }

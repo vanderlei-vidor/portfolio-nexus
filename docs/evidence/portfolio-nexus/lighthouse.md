@@ -1,32 +1,32 @@
 # Lighthouse Evidence — Portfolio Nexus
 
-> **Status:** Verified (Sprint 1 Completed)
-> **Escopo:** Métricas Reais Observadas, Diagnóstico LCP e Auditoria de Produção
-> **Última Execução:** 2026-09-25
+> **Status:** Historical Sprint 1 evidence reconciled; Sprint 7 is in progress
+> **Escopo:** Métricas de Lighthouse, diagnóstico LCP e auditoria de produção
+> **Última Execução:** 2026-12-08
 
 ---
 
 ## 1. Resumo Executivo
 
-Após a investigação forense e a remoção das causas raízes de re-renderização tardia (script de `localStorage` forçado no head, desmontagem global no `AppRuntime`, opacidade inline e desacoplamento dos metadados dos cases), a medição oficial do navegador atingiu índices de excelência.
+O relatório bruto arquivado da Sprint 1 registra Lighthouse mobile em servidor local, com Performance 74 e LCP 8.452 s. Isso diverge do resumo histórico que citava LCP de 1.20 s; esse valor não deve ser tratado como verificado sem o artefato correspondente. A medição atual da URL pública está registrada separadamente abaixo.
 
 ---
 
-## 2. Comparativo Before vs After
+## 2. Relatório bruto da Sprint 1
 
-| Métrica | Baseline (2026-09-12) | Sprint 1 Final (2026-09-25) | Status |
+| Métrica | Baseline histórico | Relatório bruto Sprint 1 (2026-09-25) |
 | :--- | :--- | :--- | :--- |
-| **LCP Real no Browser** | 8.6 s (simulado) / 4.7 s (real) | **1.20 s (1201 ms)** | **Redução de ~75%** 🟢 |
-| **FCP Real no Browser** | 1.5 s | **1.20 s (1201 ms)** | **Excelente** 🟢 |
-| **Speed Index Real** | 4.0 s | **1.23 s (1238 ms)** | **Excelente** 🟢 |
-| **Cumulative Layout Shift (CLS)** | 0.008 | **0.000** | **Perfeito (Zero Shift)** 🟢 |
-| **Total Blocking Time (TBT)** | 50 ms | **80 ms** | **Thread Livre (<200ms)** 🟢 |
-| **Dom Content Loaded** | ~400 ms | **94 ms** | **Ultrarrápido** 🟢 |
-| **Load Completo** | ~1.2 s | **243 ms** | **Ultrarrápido** 🟢 |
-| **Accessibility** | 96 | **100 / 100** | **Meta Atingida** 🟢 |
-| **SEO** | 100 | **100 / 100** | **Meta Atingida** 🟢 |
-| **Best Practices** | 96 | **96 / 100** | **Meta Atingida** 🟢 |
-| **Agentic Browsing** | N/A | **100 / 100** | **Meta Atingida** 🟢 |
+| **Performance** | 75 | **74** |
+| **LCP** | 8.6 s simulado / 4.7 s observado | **8.452 s** |
+| **FCP** | 1.5 s | **1.526 s** |
+| **Speed Index** | 4.0 s | **3.510 s** |
+| **CLS** | 0.008 | **0.000** |
+| **TBT** | 50 ms | **77 ms** |
+| **Accessibility** | 96 | **100** |
+| **SEO** | 100 | **100** |
+| **Best Practices** | 96 | **96** |
+
+O relatório final foi capturado em `http://127.0.0.1:3022/` com Moto G Power emulado, throttling mobile e CPU 4x. O resultado de 1.20 s citado em versões anteriores não corresponde às métricas desse JSON.
 
 ---
 
@@ -36,6 +36,9 @@ Os relatórios brutos completos em JSON gerados pelo Lighthouse estão preservad
 * `docs/evidence/portfolio-nexus/lighthouse-sprint1-final.report.json` — Medição final consolidada da Sprint 1.
 * `docs/evidence/portfolio-nexus/lighthouse-home.report.json` — Baseline histórico original.
 * `docs/evidence/portfolio-nexus/lighthouse-devtools.report.json` — Diagnóstico de CPU throttling via DevTools.
+* `docs/evidence/portfolio-nexus/lighthouse-release-local-mobile.report.json` — Build local, perfil mobile, Sprint 7.
+* `docs/evidence/portfolio-nexus/lighthouse-release-local-desktop.report.json` — Build local, perfil desktop, Sprint 7.
+* `docs/evidence/portfolio-nexus/lighthouse-release-production-mobile.report.json` — Reexecução da URL pública antes das correções SEO atuais.
 
 ---
 
@@ -44,3 +47,38 @@ Os relatórios brutos completos em JSON gerados pelo Lighthouse estão preservad
 1. **LCP Element Mapeado:** O elemento final é o parágrafo `<p class="text-sm...">` do subtítulo do Hero ("I turn real-world problems into well-structured digital products...").
 2. **Eliminação de Hydration Mismatch:** O HTML estático gerado em inglês agora é hidratado em inglês de forma 100% determinística. Nenhuma substituição de texto assíncrona pós-hidratação anula o primeiro paint.
 3. **Cadeia Crítica de Imagens:** Redução de peso dos 4 cards de ~340KB para ~68KB total, impedindo contenção de banda no carregamento inicial.
+
+---
+
+## 5. Medição na URL de produção — 2026-12-08
+
+Medição Lighthouse 13.5.0 fornecida pelo responsável do projeto para `https://portfolio-nexus-six.vercel.app/`, a URL pública/canônica configurada para o site. Escopo: carregamento inicial da home; os resultados não representam todas as rotas.
+
+| Perfil | Performance | Accessibility | Best Practices | SEO | Agentic Browsing | FCP | LCP | TBT | CLS | Speed Index |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Mobile (Moto G Power emulado, Slow 4G) | **99** | **100** | **100** | **100** | **2/2** | 0.9 s | 2.0 s | 80 ms | 0 | 0.9 s |
+| Desktop emulado (custom throttling) | **100** | **100** | **100** | **100** | **2/2** | 0.3 s | 0.4 s | 0 ms | 0 | 0.3 s |
+
+- Navegador: Chromium 158.0.0.0; Lighthouse 13.5.0.
+- Capturas informadas: 2026-12-08, aproximadamente 07:01–07:02 GMT-3.
+- O LCP mobile observado (2.0 s) está abaixo do limiar de 2.5 s; CLS foi zero nos dois perfis.
+- O Lighthouse encontrou oportunidades não bloqueantes nesta medição: otimização de imagens (economia estimada de ~119 KiB mobile / ~125 KiB desktop), JavaScript não utilizado (~75 KiB), CSS bloqueante (~60 ms) e reflow forçado (~35–50 ms).
+- Os scores automáticos não substituem a revisão manual: Lighthouse listou 10 verificações de acessibilidade e uma validação manual de structured data.
+- O conteúdo desta seção foi transcrito do resultado compartilhado; o JSON/HTML bruto desta execução não foi fornecido nem arquivado.
+
+Esta execução comprova os scores apenas para a home e os perfis descritos. Não equivale a uma medição local do build de produção, não cobre outras rotas e não certifica uso em dispositivos físicos.
+
+## 6. Sprint 7 — execução local e rechecagem da URL pública
+
+Lighthouse CLI 13.5.0 foi executado contra o build estático local servido por `scripts/serve-static.mjs`, e também contra a URL pública. A execução pública ocorreu antes de as correções SEO do Sprint 7 serem aplicadas no worktree; exige nova medição após deploy.
+
+| Origem / perfil | Performance | Accessibility | Best Practices | SEO | FCP | LCP | TBT | CLS | Speed Index |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Build local — mobile | 75 | 100 | 96 | 100 | 1.659 s | 8.339 s | 47 ms | 0 | 1.659 s |
+| Build local — desktop | 95 | 100 | 96 | 100 | 0.407 s | 1.491 s | 0 ms | 0 | 0.407 s |
+| URL pública — mobile, reexecução independente | 99 | 100 | 100 | 100 | 0.939 s | 1.689 s | 121 ms | 0 | 0.939 s |
+
+- Os relatórios locais registram 404 para endpoints `/_vercel/*` e prefetches RSC `.txt`: o servidor Node local não implementa esses endpoints, compressão ou cache da hospedagem Vercel. Relatórios locais anteriores no mesmo servidor registraram LCP mobile entre 8.452 s e 8.603 s, então essa diferença não surgiu das correções SEO desta sprint.
+- O Lighthouse da URL pública não registrou erros no console e confirma LCP abaixo de 2.5 s para a versão que estava publicada na hora da medição.
+- O LCP mobile do servidor local não passa o limite de 2.5 s; não deve ser ocultado nem comparado diretamente ao resultado Vercel. A medição local está arquivada, mas a aceitação de performance requer novo teste da versão implantada e esclarecimento dessa diferença de ambiente.
+- A reexecução pública não valida as mudanças locais atuais: o Open Graph, `robots.txt` e `sitemap.xml` corrigidos precisam ser publicados antes da checagem pós-release.

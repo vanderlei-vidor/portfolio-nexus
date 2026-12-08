@@ -7,7 +7,7 @@
 ---
 
 ## 🎯 Definição Interna de "Nível AAA"
-1. **Performance Comprovada:** LCP rápido (`1.20 s` alcançado em cenário controlado na Sprint 1), `CLS 0.000`, e zero regressões por motion ou hidratação.
+1. **Performance Comprovada:** LCP mobile observado em `1.689 s` na URL pública em 2026-12-08 e `CLS 0.000` nessa medição; resultados e escopo em `docs/evidence/portfolio-nexus/lighthouse.md`.
 2. **Confiabilidade Técnica:** Automação de lint, tipagem estrita, testes unitários (Vitest), testes E2E (Playwright) e profiling de motion com CI bloqueando regressões.
 3. **Observabilidade em Produção:** Métricas reais de visitantes (Vercel Web Analytics + Speed Insights ativos) e evolução opcional para monitoramento de erros (Sentry) e analytics de funil (PostHog).
 4. **Documentação de Arquitetura & Evidências:** ADRs estruturadas em `docs/adr/`, registro de claims em `docs/CLAIMS_REGISTER.md` e dossiês em `docs/evidence/`.
@@ -33,7 +33,7 @@
 
 ### 1. Sprints 0 a 5 — Execução de Produção (Concluídas)
 - [x] **Sprint 0 — Baseline, Stack & Números:** Roadmap de produção unificado, stack pública dos 4 projetos e números publicados auditados e confirmados.
-- [x] **Sprint 1 — Performance P0 (LCP):** Remoção de gargalos de hidratação/imagens nos cards, reduzindo o LCP real no cenário controlado de `8.6 s` (baseline simulado) para `1.20 s` com `CLS 0.000` (`docs/evidence/portfolio-nexus/lighthouse-sprint1-final.report.json`).
+- [x] **Sprint 1 — Performance P0 (LCP):** Otimizações iniciais entregues. A evidência bruta arquivada da Sprint 1 registra `LCP 8.452 s` no Lighthouse mobile local; o `1.20 s` citado anteriormente não é reproduzido por esse JSON. A medição atual da URL pública está em `docs/evidence/portfolio-nexus/lighthouse.md`.
 - [x] **Sprint 2 — Engineering Evidence:** Dossiês completos em `docs/evidence/` (`portfolio-nexus`, `music-player`, `saas-data-control`, `english-tutor`) e classificação rigorosa de claims.
 - [x] **Sprint 3 — Hiring / Conversion UX:** Hero com identidade, função, CTAs principais, Resume em PDF localizado (EN/PT/ES) com preview/download/toast e links diretos.
 - [x] **Sprint 4 — Case Study Proof:** Bloco TL;DR de 7 campos e seção de Prova Técnica (`Architecture flow`, `Trade-offs`, `Next steps`) localizados nos 4 cases.
@@ -69,7 +69,7 @@
 - [ ] **Product Analytics com PostHog (Opcional pós-release):**
   - Análise de funil de visualização de cases e interação com CTAs de contratação.
 
-### 5. Sprint 6 (Fase Ativa) & Sprint 7 (Próxima)
+### 5. Sprint 6 (Fase Ativa) & Sprint 7 (Release Gate Parcial)
 - [ ] **Sprint 6 — QA, Accessibility, Responsive & i18n (Em andamento — Chromium mobile/desktop validado):**
   - [x] Correção da camada `@layer components` no CSS global e remoção do CTA sobreposto no header mobile dos cases (`ProjectCaseChrome.tsx`), validado em `360px` e `390px`.
   - [x] Correção de `<main>` único (remoção de `<main>` aninhado em `app/(site)/layout.tsx`), `<h1>` único por rota nos 4 cases, contadores acessíveis (`.sr-only` em `Numbers.tsx`) e barra final em `app/robots.ts`.
@@ -79,7 +79,13 @@
   - [x] Smoke tests em Chromium, Firefox, WebKit (motor do Safari) e emulação mobile Safari/iPhone 14 nas rotas localizadas.
   - [ ] Conferência manual final em Safari/iOS real e revisão de teclado/contraste em dispositivos e estados interativos não cobertos pelo smoke test.
 - [ ] **Sprint 7 — Production Release Gate & Post-release Validation:**
-  - Execução integral do pipeline obrigatório, conferência final de claims, Lighthouse em build/URL de produção e validação em dispositivos móveis reais.
+  - [x] Pipeline local no worktree passou após as correções: lint, TypeScript, 12 Vitest, build (35 páginas) e 22 E2E.
+  - [ ] GitHub Actions para a revisão atual (ainda não publicada).
+  - [x] Revisão dos claims e SEO; corrigidos OG/Twitter image ausente, sitemap/robots com host errado e título duplicado do case Portfolio Nexus. E2E valida metadados, JSON-LD e imagens.
+  - [x] Lighthouse executado no build local e artefatos registrados; mobile `75 / LCP 8.339 s`, desktop `95 / LCP 1.491 s`. A discrepância do servidor está documentada e o gate mobile continua pendente.
+  - [x] Lighthouse da URL pública antes das correções locais: mobile `99 / LCP 1.689 s`, sem erros de console; repetir após deploy.
+  - [ ] Deploy das correções e revalidação em produção: Lighthouse, `robots.txt`, sitemap, Open Graph/Twitter e previews sociais.
+  - [ ] Registrar validação de contato/analytics e cobertura em dispositivos físicos iOS/Android. O usuário informou testes físicos, mas falta registrar modelos, sistemas, navegador e fluxos cobertos.
 
 ---
 
@@ -114,7 +120,7 @@
 | Sprints 0–5 (LCP, Evidências, UX, Proof, Tokens & Motion) | 🔴 Alto | 🟡 Médio | **Concluído** | Fase 2 / Sprints 0–5 |
 | Telemetria RUM & Analytics (`@vercel/speed-insights` + `@vercel/analytics`) | 🟡 Médio | 🟢 Baixo | **Concluído** | Fase 2 / Observabilidade |
 | QA, Acessibilidade, Responsividade & i18n | 🔴 Alto | 🟡 Médio | **Ativo** | Fase 2 / Sprint 6 |
-| Production Release Gate & Validação Pós-Release | 🔴 Alto | 🟢 Baixo | **Próximo** | Fase 2 / Sprint 7 |
+| Production Release Gate & Validação Pós-Release | 🔴 Alto | 🟢 Baixo | **Ativo — parcial; deploy pendente** | Fase 2 / Sprint 7 |
 | Monitoramento de Erros / Funil (Sentry / PostHog) | 🟡 Médio | 🟢 Baixo | **Opcional** | Pós-Release |
 | Nexus AI Assistant no Terminal | 🟣 Extraordinário | 🔴 Alto | **Planejado** | Fase 3 |
 | WebGL 3D Shader Lab sob demanda (Three.js/R3F) | 🟣 Extraordinário | 🔴 Alto | **Planejado** | Fase 3 |

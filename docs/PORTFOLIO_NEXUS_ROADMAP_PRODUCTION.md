@@ -6,7 +6,7 @@
 >
 > **Regra de posicionamento:** o termo AAA pode continuar sendo usado internamente como meta de qualidade, mas não deve aparecer como autoavaliação pública.
 >
-> **Status atual (2026-12-05):** Sprint 0 fechada integralmente; Sprints 1 a 5 concluídas. **Sprint 6 — QA, Accessibility, Responsive & i18n** é a fase ativa.
+> **Status atual (2026-12-08):** Sprints 0 a 5 entregues; Sprint 6 segue ativa até fechar a revisão manual em dispositivos. **Sprint 7 — Production Release Gate** está em execução, com deploy e validações pós-release pendentes.
 
 ---
 
@@ -44,7 +44,7 @@ A experiência final deve transmitir seis qualidades:
 | **Narrativa dos cases** | Fechada | Quatro cases migrados para Problem → Decision → Solution → Evidence → Result. |
 | **Engineering Evidence** | Fechada | Sprint 2 concluída com o conjunto mínimo de evidências dos quatro projetos. |
 | **Microinterações** | Fechada | Tokens, componentes premium, motion dos cases e suporte a movimento reduzido validados. |
-| **Performance / homologação** | P0 fechada | LCP reduzido de 8.6 s para 1.20 s no cenário controlado da Sprint 1; homologação final permanece no Release Gate. |
+| **Performance / homologação** | P0 entregue; homologação aberta | O JSON bruto da Sprint 1 não confirma o LCP histórico de 1.20 s; a URL pública mediu 1.689 s em mobile em 2026-12-08. Revalidar após o próximo deploy; ver `docs/evidence/portfolio-nexus/lighthouse.md`. |
 | **Hiring / conversion UX** | Fechada | Sprint 3 concluída com Hero, CTAs, perfis profissionais, Resume localizado e contato direto sem backend. |
 | **Case Study Proof** | Fechada | Sprint 4 concluída com TL;DR, fluxos de arquitetura, trade-offs e próximos passos localizados nos quatro cases. |
 | **Release production gate** | Parcial | Pipeline definido, mas precisa fechar 100% antes do release final. |
@@ -331,8 +331,9 @@ npm run test:e2e
 ### Baseline & Evolução
 - **Baseline Original:** Performance: 75 | LCP: 8.6 s | CLS: 0.008 | TBT: 50 ms
 - **Sprint 1 Final (Evidence: `docs/evidence/portfolio-nexus/lighthouse-sprint1-final.report.json`):**
-  - **Métricas Reais Observadas no Browser:** LCP Real: **1.20 s** | FCP Real: **1.20 s** | Speed Index: **1.23 s** | CLS: **0.000** | TBT: **80 ms** | Load: **243 ms**
-  - **Auditoria de Conformidade:** Accessibility: **100** | SEO: **100** | Best Practices: **96** | Agentic Browsing: **100**
+  - **Métricas do JSON bruto mobile local:** LCP: **8.452 s** | FCP: **1.526 s** | Speed Index: **3.510 s** | CLS: **0.000** | TBT: **77 ms** | Performance: **74**.
+  - O resumo histórico de `1.20 s` não corresponde ao JSON referenciado e não deve ser repetido como claim verificado.
+- **Rechecagem da URL pública (2026-12-08, Lighthouse 13.5.0):** Performance **99**, Accessibility **100**, SEO **100**, Best Practices **100**; mobile LCP **1.689 s**, FCP **0.939 s**, CLS **0**, TBT **121 ms**. Repetir após o deploy das correções atuais.
 
 ### Etapa 1 — Identificar o LCP real
 - [x] Registrar qual elemento é o LCP (`h1#home-hero-title` e subtítulo `p.text-sm` do Hero);
@@ -386,7 +387,7 @@ docs/
 ### Portfolio Nexus
 - [x] Lint, TypeScript, Vitest e E2E registrados (`tests.md` e `validation.md`).
 - [x] Lighthouse baseline e medição final pós-LCP registrados (`lighthouse.md`).
-- [x] LCP corrigido de 8.6s para 1.20s real com nova auditoria arquivada.
+- [x] Otimizações P0 de LCP entregues. Nota de evidência: o JSON bruto arquivado da Sprint 1 registra `8.452 s` em Lighthouse mobile local, não `1.20 s`; a versão publicada foi reavaliada em 2026-12-08 com LCP mobile `1.689 s`. Comparação e limitações estão em `docs/evidence/portfolio-nexus/lighthouse.md`.
 - [x] Build output e 14 rotas estáticas atuais registrados (`static-export.md`).
 - [x] Accessibility audit registrada com 100/100 (`accessibility.md`).
 - [x] Criados `architecture.md` e `trade-offs.md`.
@@ -668,6 +669,14 @@ npm run test:e2e
 ### 16.4 SEO & Metadados
 - Canonical, OpenGraph, Twitter Cards, Sitemap, Robots e Structured Data (JSON-LD) validados.
 - Favicon e preview social testados.
+
+### Execução atual do gate (2026-12-08)
+- [x] Pipeline local passou após as correções de SEO: lint, TypeScript, Vitest, build estático e 22 testes E2E.
+- [x] Metadados de compartilhamento, JSON-LD, canônicos, favicon, sitemap e robots verificados no build local; correções cobertas por `e2e/seo-release-gate.spec.ts`.
+- [x] Link externo GitHub respondeu HTTP 200; fluxo de contato `mailto:` passou no E2E. Não houve envio de e-mail real.
+- [x] Lighthouse local executado e arquivado. Resultado mobile (75 / LCP 8.339 s) diverge da URL pública; servidor local não reproduz compressão/endpoints Vercel. O gate de LCP continua aberto até esclarecer e revalidar.
+- [x] URL pública, antes das correções locais, atingiu Performance 99 e LCP 1.689 s em mobile; repetir após publicar as mudanças.
+- [ ] Publicar as correções, validar previews reais em WhatsApp/X/LinkedIn e registrar testes pós-release em dispositivos físicos iOS e Android.
 
 ---
 
