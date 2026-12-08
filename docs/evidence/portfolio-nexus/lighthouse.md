@@ -1,6 +1,6 @@
 # Lighthouse Evidence — Portfolio Nexus
 
-> **Status:** Historical Sprint 1 evidence reconciled; Sprint 7 is in progress
+> **Status:** Sprint 7 is in progress; post-deploy mobile LCP remains above target
 > **Escopo:** Métricas de Lighthouse, diagnóstico LCP e auditoria de produção
 > **Última Execução:** 2026-12-08
 
@@ -39,6 +39,9 @@ Os relatórios brutos completos em JSON gerados pelo Lighthouse estão preservad
 * `docs/evidence/portfolio-nexus/lighthouse-release-local-mobile.report.json` — Build local, perfil mobile, Sprint 7.
 * `docs/evidence/portfolio-nexus/lighthouse-release-local-desktop.report.json` — Build local, perfil desktop, Sprint 7.
 * `docs/evidence/portfolio-nexus/lighthouse-release-production-mobile.report.json` — Reexecução da URL pública antes das correções SEO atuais.
+* `docs/evidence/portfolio-nexus/lighthouse-release-production-postdeploy-mobile.report.json` — URL pública após deploy, mobile, primeira medição.
+* `docs/evidence/portfolio-nexus/lighthouse-release-production-postdeploy-mobile-rerun.report.json` — URL pública após deploy, mobile, repetição.
+* `docs/evidence/portfolio-nexus/lighthouse-release-production-postdeploy-desktop.report.json` — URL pública após deploy, desktop.
 
 ---
 
@@ -70,7 +73,7 @@ Esta execução comprova os scores apenas para a home e os perfis descritos. Nã
 
 ## 6. Sprint 7 — execução local e rechecagem da URL pública
 
-Lighthouse CLI 13.5.0 foi executado contra o build estático local servido por `scripts/serve-static.mjs`, e também contra a URL pública. A execução pública ocorreu antes de as correções SEO do Sprint 7 serem aplicadas no worktree; exige nova medição após deploy.
+Lighthouse CLI 13.5.0 foi executado contra o build estático local servido por `scripts/serve-static.mjs`, e também contra a URL pública. A execução pública desta seção ocorreu antes das correções SEO; a medição posterior ao deploy está na seção 7.
 
 | Origem / perfil | Performance | Accessibility | Best Practices | SEO | FCP | LCP | TBT | CLS | Speed Index |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -79,6 +82,21 @@ Lighthouse CLI 13.5.0 foi executado contra o build estático local servido por `
 | URL pública — mobile, reexecução independente | 99 | 100 | 100 | 100 | 0.939 s | 1.689 s | 121 ms | 0 | 0.939 s |
 
 - Os relatórios locais registram 404 para endpoints `/_vercel/*` e prefetches RSC `.txt`: o servidor Node local não implementa esses endpoints, compressão ou cache da hospedagem Vercel. Relatórios locais anteriores no mesmo servidor registraram LCP mobile entre 8.452 s e 8.603 s, então essa diferença não surgiu das correções SEO desta sprint.
-- O Lighthouse da URL pública não registrou erros no console e confirma LCP abaixo de 2.5 s para a versão que estava publicada na hora da medição.
+- O Lighthouse da URL pública não registrou erros no console e confirmou LCP abaixo de 2.5 s para a versão publicada antes das correções; isso não se reproduziu nas medições pós-deploy da seção 7.
 - O LCP mobile do servidor local não passa o limite de 2.5 s; não deve ser ocultado nem comparado diretamente ao resultado Vercel. A medição local está arquivada, mas a aceitação de performance requer novo teste da versão implantada e esclarecimento dessa diferença de ambiente.
-- A reexecução pública não valida as mudanças locais atuais: o Open Graph, `robots.txt` e `sitemap.xml` corrigidos precisam ser publicados antes da checagem pós-release.
+- Essa reexecução pública não valida as mudanças locais da época: o Open Graph, `robots.txt` e `sitemap.xml` foram publicados depois e estão registrados na seção 7.
+
+## 7. Validação pós-deploy — 2026-12-08
+
+Lighthouse CLI 13.5.0 executado duas vezes no perfil mobile e uma vez no desktop contra `https://portfolio-nexus-six.vercel.app/`, após o commit `0c7283b` ser publicado. Os JSONs completos estão listados na seção 3.
+
+| Perfil / execução | Performance | Accessibility | Best Practices | SEO | FCP | LCP | TBT | CLS | Speed Index |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Mobile — 1 | 91 | 100 | 100 | 100 | 1.1 s | 3.5 s | 110 ms | 0 | 1.9 s |
+| Mobile — 2 | 91 | 100 | 100 | 100 | 0.9 s | 3.3 s | 130 ms | 0 | 1.2 s |
+| Desktop | 100 | 100 | 100 | 100 | 0.3 s | 0.6 s | 0 ms | 0 | 0.4 s |
+
+- Nenhum erro de console foi registrado nos três relatórios. As medições mobile não atingem o limite de LCP de 2.5 s; o gate de performance permanece aberto apesar do desktop aprovado.
+- O candidato a LCP em mobile é o subtítulo do Hero (`p.text-sm`). Ainda não há causa raiz confirmada para a diferença frente à medição pré-deploy de 1.689 s; não atribuir a regressão às mudanças de SEO sem evidência causal.
+- Após o deploy, `robots.txt` e sitemap respondem HTTP 200 e usam `https://portfolio-nexus-six.vercel.app`; a home publicada expõe canonical e imagem social hospedada no mesmo domínio. Validar também os previews reais nas plataformas sociais.
+- A medição cobre apenas a home em ambiente Lighthouse controlado; não substitui testes em dispositivos físicos, verificação de envio de e-mail ou coleta real de Analytics.

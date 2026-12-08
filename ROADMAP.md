@@ -80,12 +80,13 @@
   - [ ] Conferência manual final em Safari/iOS real e revisão de teclado/contraste em dispositivos e estados interativos não cobertos pelo smoke test.
 - [ ] **Sprint 7 — Production Release Gate & Post-release Validation:**
   - [x] Pipeline local no worktree passou após as correções: lint, TypeScript, 12 Vitest, build (35 páginas) e 22 E2E.
-  - [ ] GitHub Actions para a revisão atual (ainda não publicada).
+  - [x] GitHub Actions do commit `0c7283b`: quality/types/tests, static export, E2E e deploy do GitHub Pages passaram.
   - [x] Revisão dos claims e SEO; corrigidos OG/Twitter image ausente, sitemap/robots com host errado e título duplicado do case Portfolio Nexus. E2E valida metadados, JSON-LD e imagens.
   - [x] Lighthouse executado no build local e artefatos registrados; mobile `75 / LCP 8.339 s`, desktop `95 / LCP 1.491 s`. A discrepância do servidor está documentada e o gate mobile continua pendente.
   - [x] Lighthouse da URL pública antes das correções locais: mobile `99 / LCP 1.689 s`, sem erros de console; repetir após deploy.
-  - [ ] Deploy das correções e revalidação em produção: Lighthouse, `robots.txt`, sitemap, Open Graph/Twitter e previews sociais.
-  - [ ] Registrar validação de contato/analytics e cobertura em dispositivos físicos iOS/Android. O usuário informou testes físicos, mas falta registrar modelos, sistemas, navegador e fluxos cobertos.
+  - [x] Deploy das correções no domínio confirmado; `robots.txt`, sitemap, canonical e imagem Open Graph conferidos ao vivo.
+  - [x] Lighthouse pós-deploy: desktop `100 / LCP 0.6 s`; mobile `91 / LCP 3.5 s` e `91 / 3.3 s` em duas medições. O alvo mobile (LCP < 2.5 s) não passou; gate de performance aberto.
+  - [ ] Validar previews reais em WhatsApp/X/LinkedIn, entrega real de contato e coleta de analytics; registrar cobertura dos testes físicos iOS/Android. O usuário informou testes físicos, mas ainda faltam detalhes de aparelho, OS, navegador e fluxos.
 
 ---
 
@@ -120,7 +121,7 @@
 | Sprints 0–5 (LCP, Evidências, UX, Proof, Tokens & Motion) | 🔴 Alto | 🟡 Médio | **Concluído** | Fase 2 / Sprints 0–5 |
 | Telemetria RUM & Analytics (`@vercel/speed-insights` + `@vercel/analytics`) | 🟡 Médio | 🟢 Baixo | **Concluído** | Fase 2 / Observabilidade |
 | QA, Acessibilidade, Responsividade & i18n | 🔴 Alto | 🟡 Médio | **Ativo** | Fase 2 / Sprint 6 |
-| Production Release Gate & Validação Pós-Release | 🔴 Alto | 🟢 Baixo | **Ativo — parcial; deploy pendente** | Fase 2 / Sprint 7 |
+| Production Release Gate & Validação Pós-Release | 🔴 Alto | 🟢 Baixo | **Ativo — deploy feito; LCP mobile e validações manuais pendentes** | Fase 2 / Sprint 7 |
 | Monitoramento de Erros / Funil (Sentry / PostHog) | 🟡 Médio | 🟢 Baixo | **Opcional** | Pós-Release |
 | Nexus AI Assistant no Terminal | 🟣 Extraordinário | 🔴 Alto | **Planejado** | Fase 3 |
 | WebGL 3D Shader Lab sob demanda (Three.js/R3F) | 🟣 Extraordinário | 🔴 Alto | **Planejado** | Fase 3 |

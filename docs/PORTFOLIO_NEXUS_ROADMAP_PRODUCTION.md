@@ -6,7 +6,7 @@
 >
 > **Regra de posicionamento:** o termo AAA pode continuar sendo usado internamente como meta de qualidade, mas não deve aparecer como autoavaliação pública.
 >
-> **Status atual (2026-12-08):** Sprints 0 a 5 entregues; Sprint 6 segue ativa até fechar a revisão manual em dispositivos. **Sprint 7 — Production Release Gate** está em execução, com deploy e validações pós-release pendentes.
+> **Status atual (2026-12-08):** Sprints 0 a 5 entregues; Sprint 6 segue ativa até registrar a revisão manual em dispositivos. **Sprint 7 — Production Release Gate** está em execução: deploy Vercel realizado, CI e deploy GitHub Pages passaram; o gate de LCP mobile segue aberto após duas medições acima de 2.5 s.
 
 ---
 
@@ -44,7 +44,7 @@ A experiência final deve transmitir seis qualidades:
 | **Narrativa dos cases** | Fechada | Quatro cases migrados para Problem → Decision → Solution → Evidence → Result. |
 | **Engineering Evidence** | Fechada | Sprint 2 concluída com o conjunto mínimo de evidências dos quatro projetos. |
 | **Microinterações** | Fechada | Tokens, componentes premium, motion dos cases e suporte a movimento reduzido validados. |
-| **Performance / homologação** | P0 entregue; homologação aberta | O JSON bruto da Sprint 1 não confirma o LCP histórico de 1.20 s; a URL pública mediu 1.689 s em mobile em 2026-12-08. Revalidar após o próximo deploy; ver `docs/evidence/portfolio-nexus/lighthouse.md`. |
+| **Performance / homologação** | P0 entregue; homologação aberta | O JSON bruto da Sprint 1 não confirma o LCP histórico de 1.20 s. Após o deploy de 2026-12-08, mobile mediu LCP 3.5 s e 3.3 s; desktop 0.6 s. O gate mobile permanece aberto; ver `docs/evidence/portfolio-nexus/lighthouse.md`. |
 | **Hiring / conversion UX** | Fechada | Sprint 3 concluída com Hero, CTAs, perfis profissionais, Resume localizado e contato direto sem backend. |
 | **Case Study Proof** | Fechada | Sprint 4 concluída com TL;DR, fluxos de arquitetura, trade-offs e próximos passos localizados nos quatro cases. |
 | **Release production gate** | Parcial | Pipeline definido, mas precisa fechar 100% antes do release final. |
@@ -333,7 +333,7 @@ npm run test:e2e
 - **Sprint 1 Final (Evidence: `docs/evidence/portfolio-nexus/lighthouse-sprint1-final.report.json`):**
   - **Métricas do JSON bruto mobile local:** LCP: **8.452 s** | FCP: **1.526 s** | Speed Index: **3.510 s** | CLS: **0.000** | TBT: **77 ms** | Performance: **74**.
   - O resumo histórico de `1.20 s` não corresponde ao JSON referenciado e não deve ser repetido como claim verificado.
-- **Rechecagem da URL pública (2026-12-08, Lighthouse 13.5.0):** Performance **99**, Accessibility **100**, SEO **100**, Best Practices **100**; mobile LCP **1.689 s**, FCP **0.939 s**, CLS **0**, TBT **121 ms**. Repetir após o deploy das correções atuais.
+- **Rechecagem anterior ao deploy das correções (2026-12-08, Lighthouse 13.5.0):** Performance **99**, Accessibility **100**, SEO **100**, Best Practices **100**; mobile LCP **1.689 s**, FCP **0.939 s**, CLS **0**, TBT **121 ms**. Resultado histórico; substituído para fins de gate pelas medições pós-deploy em `docs/evidence/portfolio-nexus/lighthouse.md`.
 
 ### Etapa 1 — Identificar o LCP real
 - [x] Registrar qual elemento é o LCP (`h1#home-hero-title` e subtítulo `p.text-sm` do Hero);
@@ -387,7 +387,7 @@ docs/
 ### Portfolio Nexus
 - [x] Lint, TypeScript, Vitest e E2E registrados (`tests.md` e `validation.md`).
 - [x] Lighthouse baseline e medição final pós-LCP registrados (`lighthouse.md`).
-- [x] Otimizações P0 de LCP entregues. Nota de evidência: o JSON bruto arquivado da Sprint 1 registra `8.452 s` em Lighthouse mobile local, não `1.20 s`; a versão publicada foi reavaliada em 2026-12-08 com LCP mobile `1.689 s`. Comparação e limitações estão em `docs/evidence/portfolio-nexus/lighthouse.md`.
+- [x] Otimizações P0 de LCP entregues. Nota de evidência: o JSON bruto arquivado da Sprint 1 registra `8.452 s` em Lighthouse mobile local, não `1.20 s`; comparações e limitações, inclusive medições pós-deploy, estão em `docs/evidence/portfolio-nexus/lighthouse.md`.
 - [x] Build output e 14 rotas estáticas atuais registrados (`static-export.md`).
 - [x] Accessibility audit registrada com 100/100 (`accessibility.md`).
 - [x] Criados `architecture.md` e `trade-offs.md`.
@@ -672,18 +672,21 @@ npm run test:e2e
 
 ### Execução atual do gate (2026-12-08)
 - [x] Pipeline local passou após as correções de SEO: lint, TypeScript, Vitest, build estático e 22 testes E2E.
+- [x] GitHub Actions do commit `0c7283b`: quality/types/tests, static export, E2E e deploy do GitHub Pages passaram.
 - [x] Metadados de compartilhamento, JSON-LD, canônicos, favicon, sitemap e robots verificados no build local; correções cobertas por `e2e/seo-release-gate.spec.ts`.
 - [x] Link externo GitHub respondeu HTTP 200; fluxo de contato `mailto:` passou no E2E. Não houve envio de e-mail real.
 - [x] Lighthouse local executado e arquivado. Resultado mobile (75 / LCP 8.339 s) diverge da URL pública; servidor local não reproduz compressão/endpoints Vercel. O gate de LCP continua aberto até esclarecer e revalidar.
 - [x] URL pública, antes das correções locais, atingiu Performance 99 e LCP 1.689 s em mobile; repetir após publicar as mudanças.
-- [ ] Publicar as correções, validar previews reais em WhatsApp/X/LinkedIn e registrar testes pós-release em dispositivos físicos iOS e Android.
+- [x] Correções publicadas em `portfolio-nexus-six.vercel.app`; `robots.txt`, sitemap, canonical e imagem Open Graph respondem corretamente.
+- [x] Lighthouse pós-deploy: mobile Performance 91 / LCP 3.5 s e 91 / LCP 3.3 s (duas execuções); desktop Performance 100 / LCP 0.6 s. Acessibilidade, Best Practices e SEO: 100 em ambos.
+- [ ] Investigar e reduzir o LCP mobile abaixo de 2.5 s; validar previews reais em WhatsApp/X/LinkedIn, entrega real do contato e coleta de analytics; registrar testes físicos iOS/Android.
 
 ---
 
 ## 17. Post-release validation
 
 Após a publicação em produção:
-1. Executar Lighthouse diretamente na URL de produção;
+1. Reexecutar Lighthouse diretamente na URL de produção após resolver o LCP mobile acima do limite;
 2. Validar entrega de formulário de contato e analytics sem impacto de performance;
 3. Testar em dispositivos móveis reais (iOS e Android);
 4. Confirmar preview em WhatsApp, Twitter/X e LinkedIn;

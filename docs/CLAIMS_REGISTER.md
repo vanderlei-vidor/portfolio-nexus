@@ -19,7 +19,7 @@ Estados permitidos:
 | Possui i18n em PT, EN e ES | Verified | `messages/pt.json`, `messages/en.json`, `messages/es.json` e seletor de idioma testado por E2E | Pode aparecer como portfolio multilíngue. |
 | Respeita `prefers-reduced-motion` em efeitos críticos | Verified | `styles/globals.css`, `PageTransition`, animações do English Tutor e auditoria local | Pode aparecer como motion acessível. |
 | English Tutor teve carga inicial adiada nas seções abaixo da dobra | Verified | `ProjectExperience-english-tutor.tsx` e medição registrada no roadmap | Pode aparecer como otimização de performance percebida. |
-| Lighthouse Performance >= 95 na home (mobile e desktop) | Verified (medição do deploy de 2026-12-08) | Lighthouse 13.5.0 em `https://portfolio-nexus-six.vercel.app/`: mobile 99 / desktop 100; as correções SEO atuais ainda não foram implantadas e exigem nova medição; detalhes em `docs/evidence/portfolio-nexus/lighthouse.md` | Divulgar somente com rota, data e perfis medidos; confirmar novamente após o próximo deploy e não generalizar para todas as páginas ou condições. |
+| Lighthouse Performance >= 95 na home (mobile e desktop) | Target (não atendido no pós-deploy) | Lighthouse 13.5.0 na versão publicada em 2026-12-08: mobile 91 / LCP 3.5 s e 91 / 3.3 s em duas execuções; desktop 100 / LCP 0.6 s. Detalhes e JSON em `docs/evidence/portfolio-nexus/lighthouse.md` | Não divulgar como resultado atual. Revalidar mobile após investigação do LCP; limitar qualquer claim a rota, data e perfil medidos. |
 
 ## Music Player
 
