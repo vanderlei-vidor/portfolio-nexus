@@ -69,24 +69,27 @@
 - [ ] **Product Analytics com PostHog (Opcional pós-release):**
   - Análise de funil de visualização de cases e interação com CTAs de contratação.
 
-### 5. Sprint 6 (Fase Ativa) & Sprint 7 (Release Gate Parcial)
-- [ ] **Sprint 6 — QA, Accessibility, Responsive & i18n (Em andamento — Chromium mobile/desktop validado):**
+### 5. Sprint 6 (Concluída) & Sprint 7 (Release Gate Parcial)
+- [x] **Sprint 6 — QA, Accessibility, Responsive & i18n (automação e validação física concluídas):**
   - [x] Correção da camada `@layer components` no CSS global e remoção do CTA sobreposto no header mobile dos cases (`ProjectCaseChrome.tsx`), validado em `360px` e `390px`.
   - [x] Correção de `<main>` único (remoção de `<main>` aninhado em `app/(site)/layout.tsx`), `<h1>` único por rota nos 4 cases, contadores acessíveis (`.sr-only` em `Numbers.tsx`) e barra final em `app/robots.ts`.
   - [x] Auditoria de paridade `EN / PT / ES` automatizada no Vitest, migração para rotas estáticas `/[lang]` (`/en`, `/pt`, `/es`) com `hreflang` + `sitemap.xml` multilíngue e correção de strings/ortografia em `Hero.tsx` e `messages/es.json`.
   - [x] Auditoria automatizada Axe-core WCAG 2.2 A/AA (incluindo contraste) nas rotas home, contato, processo e case Portfolio Nexus; sem violações.
   - [x] Jornada de teclado no case longo: link de salto, ordem de Tab, foco visível, travessia sem armadilha e ativação por Enter.
   - [x] Smoke tests em Chromium, Firefox, WebKit (motor do Safari) e emulação mobile Safari/iPhone 14 nas rotas localizadas.
-  - [ ] Conferência manual final em Safari/iOS real e revisão de teclado/contraste em dispositivos e estados interativos não cobertos pelo smoke test.
+  - [x] Conferência manual final em dispositivos reais, incluindo Safari/iOS, teclado, contraste e estados interativos não cobertos pelo smoke test; PASS reportado pelo responsável.
+  - [x] Matriz física: iPhone 11 / iOS 27.2 / Safari Mobile e Samsung Galaxy M14 / Android 15 (One UI 7) / Chrome 158; status visual/touch e teclado/acessibilidade PASS nos dois.
 - [ ] **Sprint 7 — Production Release Gate & Post-release Validation:**
   - [x] Pipeline local no worktree passou após as correções: lint, TypeScript, 12 Vitest, build (35 páginas) e 22 E2E.
   - [x] GitHub Actions do commit `0c7283b`: quality/types/tests, static export, E2E e deploy do GitHub Pages passaram.
   - [x] Revisão dos claims e SEO; corrigidos OG/Twitter image ausente, sitemap/robots com host errado e título duplicado do case Portfolio Nexus. E2E valida metadados, JSON-LD e imagens.
   - [x] Lighthouse executado no build local e artefatos registrados; mobile `75 / LCP 8.339 s`, desktop `95 / LCP 1.491 s`. A discrepância do servidor está documentada e o gate mobile continua pendente.
-  - [x] Lighthouse da URL pública antes das correções locais: mobile `99 / LCP 1.689 s`, sem erros de console; repetir após deploy.
+  - [x] Lighthouse da URL pública antes das correções SEO: mobile `99 / LCP 1.689 s`, sem erros de console; resultado histórico substituído pelas medições pós-deploy abaixo.
   - [x] Deploy das correções no domínio confirmado; `robots.txt`, sitemap, canonical e imagem Open Graph conferidos ao vivo.
-  - [x] Lighthouse pós-deploy: desktop `100 / LCP 0.6 s`; mobile `91 / LCP 3.5 s` e `91 / 3.3 s` em duas medições. O alvo mobile (LCP < 2.5 s) não passou; gate de performance aberto.
-  - [ ] Validar previews reais em WhatsApp/X/LinkedIn, entrega real de contato e coleta de analytics; registrar cobertura dos testes físicos iOS/Android. O usuário informou testes físicos, mas ainda faltam detalhes de aparelho, OS, navegador e fluxos.
+  - [x] Previews sociais validados via WhatsApp, LinkedIn Post Inspector e X Card Validator; renderização do card 1200x630 e metadados traduzidos em `/pt`, `/en` e `/es` PASS, conforme responsável.
+  - [x] Contato testado em produção: e-mail recebido, confirmação visível e anunciada por `aria-live`, conforme responsável.
+  - [x] Analytics em produção: page views e conversão de contato conferidos no painel, conforme responsável.
+  - [x] Lighthouse pós-deploy: desktop `100 / LCP 0.6 s`; mobile `91 / LCP 3.5 s` e `91 / 3.3 s` em duas medições. A otimização futura de mídia/LCP mobile foi registrada como débito técnico menor, conforme decisão do responsável; o limite de LCP < 2.5 s e o claim de Performance >= 95 seguem não atendidos.
 
 ---
 
@@ -117,11 +120,12 @@
 | :--- | :---: | :---: | :---: | :--- |
 | ADRs (`docs/adr/`) e Fundação SSG + i18n | 🔴 Alto | 🟢 Baixo | **Concluído** | Fase 1 |
 | Pipeline de CI/CD (`.github/workflows/ci.yml`) + Badges | 🔴 Alto | 🟢 Baixo | **Concluído** | Fase 2 / CI |
-| Testes E2E com Playwright (`9/9` fluxos) | 🔴 Alto | 🟡 Médio | **Concluído** | Fase 2 / E2E |
+| Testes E2E com Playwright (`22/22` testes no CI) | 🔴 Alto | 🟡 Médio | **Concluído** | Fase 2 / E2E |
 | Sprints 0–5 (LCP, Evidências, UX, Proof, Tokens & Motion) | 🔴 Alto | 🟡 Médio | **Concluído** | Fase 2 / Sprints 0–5 |
 | Telemetria RUM & Analytics (`@vercel/speed-insights` + `@vercel/analytics`) | 🟡 Médio | 🟢 Baixo | **Concluído** | Fase 2 / Observabilidade |
-| QA, Acessibilidade, Responsividade & i18n | 🔴 Alto | 🟡 Médio | **Ativo** | Fase 2 / Sprint 6 |
-| Production Release Gate & Validação Pós-Release | 🔴 Alto | 🟢 Baixo | **Ativo — deploy feito; LCP mobile e validações manuais pendentes** | Fase 2 / Sprint 7 |
+| QA, Acessibilidade, Responsividade & i18n | 🔴 Alto | 🟡 Médio | **Concluído — inclui PASS físico reportado em iOS e Android** | Fase 2 / Sprint 6 |
+| Production Release Gate & Validação Pós-Release | 🔴 Alto | 🟢 Baixo | **Parcial — integrações PASS; débito menor de LCP mobile registrado** | Fase 2 / Sprint 7 |
+| Débito pós-release: otimização de mídia/renderização e LCP mobile (LCP medido 3.3–3.5 s; causa não confirmada) | 🟡 Médio | 🟡 Médio | **Backlog menor aceito; target continua não atingido** | Fase 2 / Pós-release |
 | Monitoramento de Erros / Funil (Sentry / PostHog) | 🟡 Médio | 🟢 Baixo | **Opcional** | Pós-Release |
 | Nexus AI Assistant no Terminal | 🟣 Extraordinário | 🔴 Alto | **Planejado** | Fase 3 |
 | WebGL 3D Shader Lab sob demanda (Three.js/R3F) | 🟣 Extraordinário | 🔴 Alto | **Planejado** | Fase 3 |

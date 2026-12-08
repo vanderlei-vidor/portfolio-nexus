@@ -40,8 +40,19 @@ Evidências no código:
 - O projeto possui tratamento para `prefers-reduced-motion` em efeitos globais e em pontos críticos revisados.
 - Há teste unitário para o hook `useReducedMotion`.
 
+## Revisão Manual em Dispositivos Reais — 2026-12-08
+
+Conforme validação reportada pelo responsável do projeto:
+
+| Dispositivo | OS | Navegador | Visual/Touch | Teclado/Acessibilidade |
+|---|---|---|---|---|
+| iPhone 11 | iOS 27.2 | Safari Mobile | PASS | PASS |
+| Samsung Galaxy M14 | Android 15 / One UI 7 | Chrome 158 | PASS | PASS |
+
+Também passaram a auditoria Axe-core WCAG 2.2 A/AA nas rotas home, contato, processo e case Portfolio Nexus, e a jornada Playwright de teclado no case longo. O relato manual não equivale a uma certificação WCAG nem cobre todos os aparelhos e todas as combinações possíveis de estado.
+
 ## Limites
 
-- Ainda falta auditoria completa por teclado em todas as páginas longas.
-- Lighthouse Accessibility foi anexado como evidência local em 2026-09-12 com score 96.
+- Lighthouse Accessibility marcou 100 nas medições pós-deploy mobile e desktop; resultados por rota e ressalvas estão em `lighthouse.md`.
+- A revisão manual reportada cobre os dispositivos e fluxos da matriz acima; não se afirma auditoria exaustiva de todas as páginas longas e estados interativos.
 - Ainda falta revisar todos os efeitos GSAP restantes com a mesma profundidade aplicada ao English Tutor.

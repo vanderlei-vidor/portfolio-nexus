@@ -79,7 +79,7 @@ flowchart TD
 
 | Camada | Mecanismo de Carregamento | Impacto de Performance |
 | :--- | :--- | :--- |
-| **Hero Section** | Renderização imediata no HTML inicial com animações CSS inline | LCP real registrado em **1.20s** |
+| **Hero Section** | Renderização imediata no HTML inicial com animações CSS inline | O subtítulo foi identificado como candidato a LCP; Lighthouse mobile pós-deploy registrou 3.3–3.5 s e a otimização futura está no backlog. O valor histórico de 1.20 s não é sustentado pelo JSON bruto da Sprint 1. |
 | **Project Cards** | Componentes montados com miniaturas WebP de alta fidelidade | Imagens compactadas via Sharp (total ~68KB) |
 | **Seções Abaixo da Dobra** | `DeferredSection` acionado por `IntersectionObserver` com `rootMargin: 400px` | Scripts de seções pesadas só baixam sob aproximação do scroll |
 | **Efeitos Interativos** | Camada idle com `requestIdleCallback` (`HeroInteractiveLayer`) | Efeitos de mouse não bloqueiam a thread principal inicial |

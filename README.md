@@ -154,7 +154,7 @@ npm run start
 
 O projeto mantém governança técnica explícita para garantir que nenhuma afirmação pública ultrapasse o que é verificável:
 
-- **Roadmap de Produção (Fonte Principal):** [`docs/PORTFOLIO_NEXUS_ROADMAP_PRODUCTION.md`](./docs/PORTFOLIO_NEXUS_ROADMAP_PRODUCTION.md) — Sprints 0 a 5 concluídas; **Sprint 6 (QA, Accessibility, Responsive & i18n)** ativa antes do Release Gate (Sprint 7).
+- **Roadmap de Produção (Fonte Principal):** [`docs/PORTFOLIO_NEXUS_ROADMAP_PRODUCTION.md`](./docs/PORTFOLIO_NEXUS_ROADMAP_PRODUCTION.md) — Sprints 0 a 6 concluídas; **Sprint 7 parcialmente concluída**, com validações de release aprovadas e débito menor de LCP mobile registrado para pós-release.
 - **Roadmap Estratégico (Visão Geral):** [`ROADMAP.md`](./ROADMAP.md) — consolidado com as fases já entregues e evolução pós-release (Fase 3).
 - **Registro de Claims & Evidências:** [`docs/CLAIMS_REGISTER.md`](./docs/CLAIMS_REGISTER.md), [`docs/adr/`](./docs/adr/) e [`docs/evidence/`](./docs/evidence/).
 - **Telemetria em Produção:** `@vercel/analytics` e `@vercel/speed-insights` integrados ao runtime estático.

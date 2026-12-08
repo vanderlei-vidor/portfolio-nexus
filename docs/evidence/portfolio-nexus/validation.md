@@ -6,15 +6,15 @@ Este arquivo registra comandos usados para validar o Portfolio Nexus em ambiente
 
 ## Última Execução Local
 
-Data local: 2026-12-05
+Data local: 2026-12-08
 
 | Comando | Estado | Observação |
 |---|---|---|
 | `npx tsc --noEmit` | Passed | Tipagem TypeScript validada. |
 | `npm run lint` | Passed | ESLint sem erros. |
-| `npm run test` | Passed | 3 arquivos de teste, 12 testes passando (paridade EN/PT/ES, hidratação localizada e helpers de rota). |
+| `npm run test` | Passed | 12 testes unitários passando. |
 | `npm run build` | Passed | Next gerou 35 páginas estáticas (`(default)` + `/en`, `/pt`, `/es`). |
-| `npm run test:e2e` | Passed | 9 fluxos E2E passando em Chromium (desktop, mobile `360px`/`390px` e rotas `/[lang]` com `hreflang`). |
+| `npm run test:e2e` | Passed | 22 testes E2E passando localmente; o CI do commit `9fe33b8` também aprovou lint, tipos, Vitest, build, E2E e deploy. |
 
 ## Evidência de Build
 
@@ -63,9 +63,33 @@ Fluxos E2E atuais:
 - O perfil registrou no máximo uma tarefa longa de 56 ms no Portfolio Nexus; as outras três rotas terminaram sem tarefas longas durante o percurso medido.
 - Resultado completo e reproduzível: `motion-profile.json`.
 
+## Release Gate Report — Sprints 6 & 7
+
+### 1. Matrix de Dispositivos Físicos & Navegadores
+
+Validação manual reportada pelo responsável do projeto em 2026-12-08:
+
+| Dispositivo | OS / Versão | Navegador | Status Visual & Touch | Teclado & Acessibilidade |
+| :--- | :--- | :--- | :---: | :---: |
+| iPhone 11 | iOS 27.2 | Safari Mobile | PASS | PASS |
+| Samsung Galaxy M14 | Android 15 / One UI 7 | Chrome 158 | PASS | PASS |
+
+### 2. Validação de Produção & Integrações
+
+- [x] Open Graph/Twitter Cards: previews validados via WhatsApp, LinkedIn Post Inspector e X Card Validator. O card 1200x630 renderizou corretamente, com metadados traduzidos em `/pt`, `/en` e `/es`.
+- [x] Contato: e-mail de teste enviado e recebido em produção; confirmação visível e anunciada por `aria-live`.
+- [x] Analytics: visualizações de página e conversão de contato conferidas no painel de produção.
+
+Os resultados manuais e integrações desta seção foram reportados pelo responsável; não foram anexadas capturas de telas externas ou do painel.
+
+### 3. Status Final de Desempenho
+
+- **Desktop:** Performance 100 | LCP 0.6 s | Accessibility 100 | Best Practices 100 | SEO 100 — PASS.
+- **Mobile (produção):** Performance 91 | LCP 3.3–3.5 s — débito técnico menor aceito para otimização futura pelo responsável. O threshold técnico de LCP < 2.5 s segue não atendido; ver relatórios brutos em `lighthouse.md`.
+
 ## Limites
 
 - O baseline inicial do Lighthouse ficou abaixo da meta; a correção de LCP e a medição final da Sprint 1 estão registradas em `lighthouse-sprint1-final.report.json`.
 - E2E cobre os fluxos críticos de idioma, contato, Resume, navegação inicial, TL;DR e Technical Proof dos quatro cases, mas ainda não cobre todas as interações internas nem todos os browsers do Release Gate.
 - Performance do English Tutor possui medição inicial registrada no roadmap, mas ainda precisa de trace/profiling formal.
-- O perfil de motion usa Chromium em viewport mobile controlada; a validação em aparelhos físicos e outros browsers permanece no escopo da Sprint 6 e do Release Gate.
+- A validação física documentada cobre iPhone 11/Safari e Galaxy M14/Chrome conforme relato do responsável; não generalizar os resultados para todos os aparelhos, navegadores ou estados.

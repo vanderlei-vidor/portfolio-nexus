@@ -6,7 +6,7 @@
 >
 > **Regra de posicionamento:** o termo AAA pode continuar sendo usado internamente como meta de qualidade, mas não deve aparecer como autoavaliação pública.
 >
-> **Status atual (2026-12-08):** Sprints 0 a 5 entregues; Sprint 6 segue ativa até registrar a revisão manual em dispositivos. **Sprint 7 — Production Release Gate** está em execução: deploy Vercel realizado, CI e deploy GitHub Pages passaram; o gate de LCP mobile segue aberto após duas medições acima de 2.5 s.
+> **Status atual (2026-12-08):** Sprints 0 a 6 concluídas, incluindo revisão física reportada em iOS e Android. **Sprint 7 — Production Release Gate** está parcialmente concluída: deploy, CI, previews sociais, contato e analytics passaram; LCP mobile acima de 2.5 s foi aceito pelo responsável como débito técnico menor de pós-release, sem ser apresentado como meta atingida.
 
 ---
 
@@ -44,7 +44,7 @@ A experiência final deve transmitir seis qualidades:
 | **Narrativa dos cases** | Fechada | Quatro cases migrados para Problem → Decision → Solution → Evidence → Result. |
 | **Engineering Evidence** | Fechada | Sprint 2 concluída com o conjunto mínimo de evidências dos quatro projetos. |
 | **Microinterações** | Fechada | Tokens, componentes premium, motion dos cases e suporte a movimento reduzido validados. |
-| **Performance / homologação** | P0 entregue; homologação aberta | O JSON bruto da Sprint 1 não confirma o LCP histórico de 1.20 s. Após o deploy de 2026-12-08, mobile mediu LCP 3.5 s e 3.3 s; desktop 0.6 s. O gate mobile permanece aberto; ver `docs/evidence/portfolio-nexus/lighthouse.md`. |
+| **Performance / homologação** | P0 entregue; débito mobile registrado | O JSON bruto da Sprint 1 não confirma o LCP histórico de 1.20 s. Após o deploy de 2026-12-08, mobile mediu LCP 3.5 s e 3.3 s; desktop 0.6 s. Por decisão do responsável, otimização futura de mídia/LCP mobile é débito menor; não usar o resultado como claim de LCP < 2.5 s ou Performance >= 95. Ver `docs/evidence/portfolio-nexus/lighthouse.md`. |
 | **Hiring / conversion UX** | Fechada | Sprint 3 concluída com Hero, CTAs, perfis profissionais, Resume localizado e contato direto sem backend. |
 | **Case Study Proof** | Fechada | Sprint 4 concluída com TL;DR, fluxos de arquitetura, trade-offs e próximos passos localizados nos quatro cases. |
 | **Release production gate** | Parcial | Pipeline definido, mas precisa fechar 100% antes do release final. |
@@ -657,7 +657,7 @@ npm run test:e2e
 
 ### 16.2 Performance
 - Lighthouse rodado em build de produção local.
-- LCP resolvido e medido em mobile.
+- LCP medido em mobile; o resultado pós-deploy está acima de 2.5 s e foi aceito pelo responsável como débito técnico menor de pós-release.
 - Efeitos visuais caros auditados sem regressão.
 
 ### 16.3 Conteúdo e Claims
@@ -674,23 +674,29 @@ npm run test:e2e
 - [x] Pipeline local passou após as correções de SEO: lint, TypeScript, Vitest, build estático e 22 testes E2E.
 - [x] GitHub Actions do commit `0c7283b`: quality/types/tests, static export, E2E e deploy do GitHub Pages passaram.
 - [x] Metadados de compartilhamento, JSON-LD, canônicos, favicon, sitemap e robots verificados no build local; correções cobertas por `e2e/seo-release-gate.spec.ts`.
-- [x] Link externo GitHub respondeu HTTP 200; fluxo de contato `mailto:` passou no E2E. Não houve envio de e-mail real.
+- [x] Link externo GitHub respondeu HTTP 200; envio real de e-mail em produção foi recebido, com confirmação visível e anunciada por `aria-live` (relato do responsável).
 - [x] Lighthouse local executado e arquivado. Resultado mobile (75 / LCP 8.339 s) diverge da URL pública; servidor local não reproduz compressão/endpoints Vercel. O gate de LCP continua aberto até esclarecer e revalidar.
-- [x] URL pública, antes das correções locais, atingiu Performance 99 e LCP 1.689 s em mobile; repetir após publicar as mudanças.
+- [x] URL pública, antes das correções SEO, atingiu Performance 99 e LCP 1.689 s em mobile; resultado histórico substituído pelas medições pós-deploy abaixo.
 - [x] Correções publicadas em `portfolio-nexus-six.vercel.app`; `robots.txt`, sitemap, canonical e imagem Open Graph respondem corretamente.
 - [x] Lighthouse pós-deploy: mobile Performance 91 / LCP 3.5 s e 91 / LCP 3.3 s (duas execuções); desktop Performance 100 / LCP 0.6 s. Acessibilidade, Best Practices e SEO: 100 em ambos.
-- [ ] Investigar e reduzir o LCP mobile abaixo de 2.5 s; validar previews reais em WhatsApp/X/LinkedIn, entrega real do contato e coleta de analytics; registrar testes físicos iOS/Android.
+- [x] Revisão física reportada pelo responsável: iPhone 11 (iOS 27.2, Safari Mobile) e Galaxy M14 (Android 15 / One UI 7, Chrome 158); visual/touch e teclado/acessibilidade PASS.
+- [x] Previews de Open Graph/Twitter conferidos via WhatsApp, LinkedIn Post Inspector e X Card Validator; card 1200x630 e rotas `/pt`, `/en`, `/es` com metadados traduzidos PASS (relato do responsável).
+- [x] Contato em produção validado pelo responsável: e-mail de teste recebido, confirmação visível e anunciada por `aria-live`.
+- [x] Analytics/telemetria validados no painel de produção pelo responsável: visualizações de página e conversão de contato.
+- [x] O LCP mobile 3.3–3.5 s foi registrado como débito técnico menor de pós-release, conforme decisão do responsável; o resultado continua abaixo do target técnico e não é claim de performance aprovado.
 
 ---
 
 ## 17. Post-release validation
 
-Após a publicação em produção:
-1. Reexecutar Lighthouse diretamente na URL de produção após resolver o LCP mobile acima do limite;
-2. Validar entrega de formulário de contato e analytics sem impacto de performance;
-3. Testar em dispositivos móveis reais (iOS e Android);
-4. Confirmar preview em WhatsApp, Twitter/X e LinkedIn;
-5. Registrar o baseline oficial da versão de release.
+Validações pós-release reportadas em 2026-12-08:
+- [x] Lighthouse na URL pública: desktop aprovado; LCP mobile 3.3–3.5 s registrado como débito menor.
+- [x] Envio e recebimento do e-mail de teste, feedback visível e `aria-live`.
+- [x] Page views e conversão de contato conferidos no painel de Analytics.
+- [x] Testes físicos em iPhone 11 / iOS 27.2 / Safari Mobile e Samsung Galaxy M14 / Android 15 / One UI 7 / Chrome 158.
+- [x] Previews sociais validados em WhatsApp, LinkedIn Post Inspector e X Card Validator nas três rotas localizadas.
+
+Os resultados manuais acima foram fornecidos pelo responsável do projeto; não foram anexadas capturas externas. O registro do LCP e os artefatos Lighthouse estão em `docs/evidence/portfolio-nexus/lighthouse.md`. A causa do LCP mobile não foi confirmada; a dívida segue no backlog sem alterar os thresholds nem os claims verificados.
 
 ---
 

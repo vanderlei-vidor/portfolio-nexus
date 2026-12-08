@@ -98,5 +98,5 @@ Lighthouse CLI 13.5.0 executado duas vezes no perfil mobile e uma vez no desktop
 
 - Nenhum erro de console foi registrado nos três relatórios. As medições mobile não atingem o limite de LCP de 2.5 s; o gate de performance permanece aberto apesar do desktop aprovado.
 - O candidato a LCP em mobile é o subtítulo do Hero (`p.text-sm`). Ainda não há causa raiz confirmada para a diferença frente à medição pré-deploy de 1.689 s; não atribuir a regressão às mudanças de SEO sem evidência causal.
-- Após o deploy, `robots.txt` e sitemap respondem HTTP 200 e usam `https://portfolio-nexus-six.vercel.app`; a home publicada expõe canonical e imagem social hospedada no mesmo domínio. Validar também os previews reais nas plataformas sociais.
-- A medição cobre apenas a home em ambiente Lighthouse controlado; não substitui testes em dispositivos físicos, verificação de envio de e-mail ou coleta real de Analytics.
+- Após o deploy, `robots.txt` e sitemap respondem HTTP 200 e usam `https://portfolio-nexus-six.vercel.app`; canonical e imagem social respondem no domínio. Os previews reais nas plataformas sociais foram validados conforme `docs/evidence/portfolio-nexus/validation.md`.
+- A medição Lighthouse cobre apenas a home em ambiente controlado; os testes físicos, o recebimento do e-mail e a coleta de Analytics estão registrados separadamente em `docs/evidence/portfolio-nexus/validation.md`.

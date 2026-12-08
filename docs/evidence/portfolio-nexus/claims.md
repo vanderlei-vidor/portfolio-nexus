@@ -14,7 +14,7 @@ Este arquivo detalha os claims públicos permitidos para o case Portfolio Nexus.
 | Lighthouse Accessibility >= 95 | Verified | `lighthouse-home.report.json`, execução local em 2026-09-12 | Pode aparecer como evidência local, com data e ambiente. |
 | Lighthouse Best Practices >= 95 | Verified | `lighthouse-home.report.json`, execução local em 2026-09-12 | Pode aparecer como evidência local, com data e ambiente. |
 | Lighthouse SEO >= 95 | Verified | `lighthouse-home.report.json`, execução local em 2026-09-12 | Pode aparecer como evidência local, com data e ambiente. |
-| Lighthouse Performance >= 90 | Target | Performance 75 na execução local em 2026-09-12 | Não publicar como resultado. |
+| Lighthouse Performance >= 95 na home mobile e desktop | Target (mobile não atingiu) | Lighthouse pós-deploy 2026-12-08: mobile 91 / LCP 3.3–3.5 s; desktop 100 / LCP 0.6 s. Relatórios em `lighthouse.md`. | Não divulgar como resultado geral; o aceite do débito mobile não significa que o target foi atingido. |
 
 ## Linguagem Recomendada
 

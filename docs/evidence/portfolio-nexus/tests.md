@@ -2,7 +2,7 @@
 
 > **Status:** Verified
 > **Escopo:** Testes Unitários (Vitest), End-to-End (Playwright), Acessibilidade & Build Checks
-> **Última Atualização:** 2026-10-10
+> **Última Atualização:** 2026-12-08
 
 ---
 
@@ -22,7 +22,7 @@ flowchart LR
     end
 
     subgraph L3 ["Camada 3: Build & Páginas"]
-        Build["Next.js SSG Build (14 páginas estáticas geradas)"]
+        Build["Next.js SSG Build (35 páginas estáticas geradas)"]
     end
 
     subgraph L4 ["Camada 4: Testes E2E (Playwright)"]
@@ -46,10 +46,10 @@ Executados via `npm run test` com ambiente JSDOM.
 | Arquivo de Teste | Suíte | Cenários Validados | Resultado |
 | :--- | :--- | :--- | :--- |
 | `shared/hooks/__tests__/useReducedMotion.test.ts` | `useReducedMotion` | Detecta `matchMedia` com `prefers-reduced-motion: reduce` e reage a mudanças dinâmicas do SO. | **2 / 2 aprovados** 🟢 |
-| `shared/i18n/__tests__/useTranslation.test.tsx` | `useTranslation` | Renderiza traduções no idioma padrão, resolve chaves aninhadas e alterna dicionário sob demanda. | **3 / 3 aprovados** 🟢 |
+| `shared/i18n/__tests__/useTranslation.test.tsx` | `useTranslation` | Cobre idioma padrão, hidratação, troca EN/PT/ES, paridade dos dicionários e resolução de rotas localizadas. | **7 / 7 aprovados** 🟢 |
 | `features/home/components/__tests__/DirectContactForm.test.tsx` | `DirectContactForm` | Validação de campos obrigatórios, bloqueio de submissão inválida e montagem correta do link mailto. | **3 / 3 aprovados** 🟢 |
 
-**Total Unitário:** 8 testes aprovados (100% de sucesso).
+**Total Unitário:** 12 testes aprovados no gate de 2026-12-08 (2 + 7 + 3).
 
 ---
 
@@ -66,7 +66,7 @@ Executados via `npm run test:e2e` sobre o servidor estático de produção (`out
 | **Prova Técnica dos Cases** | `e2e/core-journeys.spec.ts` | Percorre os quatro cases a partir do TL;DR, valida quatro etapas de arquitetura, três trade-offs e três próximos passos por projeto e confirma a localização EN/PT/ES. | **Passou (5.4s)** 🟢 |
 | **Resume Localizado** | `e2e/core-journeys.spec.ts` | Valida preview em nova aba, download direto, feedback visual e os links com o `basePath` do GitHub Pages. | **Passou (742ms)** 🟢 |
 
-**Total E2E:** 6 / 6 jornadas completas aprovadas contra o build de produção real no mesmo modo usado pelo CI.
+**Total E2E:** 22 / 22 testes aprovados no CI do release gate. A matriz acima lista jornadas representativas; a execução também cobre axe, teclado, cross-browser e SEO.
 
 ---
 
@@ -77,7 +77,7 @@ O projeto exige aprovação de 100% dos passos antes de qualquer publicação:
 ```bash
 npm run lint          # 0 erros, 0 avisos
 npx tsc --noEmit      # 0 erros de tipagem
-npm run test          # 8 testes unitários passando
-npm run build         # 14 páginas estáticas geradas
-npm run test:e2e      # 6 testes E2E executados sobre out/
+npm run test          # 12 testes unitários passando
+npm run build         # 35 páginas estáticas geradas
+npm run test:e2e      # 22 testes E2E executados sobre out/
 ```
