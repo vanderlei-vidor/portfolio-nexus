@@ -6,7 +6,9 @@
 >
 > **Regra de posicionamento:** o termo AAA pode continuar sendo usado internamente como meta de qualidade, mas não deve aparecer como autoavaliação pública.
 >
-> **Status atual (2026-12-08):** Sprints 0 a 6 concluídas, incluindo revisão física reportada em iOS e Android. **Sprint 7 — Production Release Gate** está parcialmente concluída: deploy, CI, previews sociais, contato e analytics passaram; LCP mobile acima de 2.5 s foi aceito pelo responsável como débito técnico menor de pós-release, sem ser apresentado como meta atingida.
+> **Status atual (2026-12-26):** Este documento preserva o **registro histórico e os protocolos das Sprints 0–7**. O **roadmap único de execução ativa** (Trilhas 1–4 com protocolo anti-regressão dual-deploy para Vercel e GitHub Pages) vive em [`../ROADMAP.md`](../ROADMAP.md).
+>
+> **Resumo do fechamento até 2026-12-08:** Sprints 0 a 6 concluídas, incluindo revisão física reportada em iOS e Android. **Sprint 7 — Production Release Gate** permanece em fechamento via `ROADMAP.md`.
 
 ---
 
@@ -835,7 +837,7 @@ Antes de adicionar qualquer biblioteca, shader, animação ou abstração nova, 
 
 ### Pendência documental paralela
 - Nenhuma pendência restante da Sprint 0 (stack pública dos quatro projetos e números publicados confirmados em 2026-12-05).
-- Documento estratégico [`ROADMAP.md`](../../ROADMAP.md) e [`README.md`](../../README.md) sincronizados com o status real do repositório.
+- Documento estratégico [`ROADMAP.md`](../ROADMAP.md) e [`README.md`](../README.md) sincronizados com o status real do repositório.
 
 ---
 

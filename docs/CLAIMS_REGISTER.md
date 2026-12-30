@@ -14,12 +14,13 @@ Estados permitidos:
 | Claim | Estado | Evidência atual | Uso público recomendado |
 |---|---|---|---|
 | Usa Next.js 16, React 19 e TypeScript | Verified | `package.json` | Pode aparecer como stack. |
-| Gera rotas estáticas para home, contato, processo, sitemap, robots e quatro projects | Verified | `npm run build` com 14 páginas geradas | Pode aparecer como SSG/static export. |
-| Publicação preparada para GitHub Pages em subdiretório | Verified | `next.config.ts`, `.github/workflows/ci.yml`, `scripts/serve-static.mjs` e E2E com `/portfolio-aaa` | Pode aparecer como pipeline/deploy estático. |
-| Possui i18n em PT, EN e ES | Verified | `messages/pt.json`, `messages/en.json`, `messages/es.json` e seletor de idioma testado por E2E | Pode aparecer como portfolio multilíngue. |
-| Respeita `prefers-reduced-motion` em efeitos críticos | Verified | `styles/globals.css`, `PageTransition`, animações do English Tutor e auditoria local | Pode aparecer como motion acessível. |
+| Gera rotas estáticas para home, contato, processo, sitemap, robots, ícones e quatro cases (raiz + `/en`, `/pt`, `/es`) | Verified | `npm run build` em 2026-12-30: **35 entradas estáticas** geradas (**32 arquivos HTML** em `out/`, incluindo `_not-found` e `404`), validado tanto na raiz quanto em `/portfolio-aaa` | Pode aparecer como SSG/static export (35 rotas estáticas). |
+| Publicação dual-deploy (Vercel canônico em `/` + GitHub Pages em `/portfolio-aaa`) | Verified | `next.config.ts`, `.github/workflows/ci.yml`, `scripts/serve-static.mjs`, `docs/adr/0006-topologia-dual-deploy-vercel-e-github-pages.md` e 22/22 E2E em `/portfolio-aaa` | Pode aparecer como pipeline/deploy estático compatível com subpath. |
+| Possui i18n em PT, EN e ES | Verified | `messages/pt.json`, `messages/en.json`, `messages/es.json`, rotas estáticas `/en`, `/pt`, `/es`, paridade validada no Vitest (12/12) e seletor testado por Playwright E2E (22/22) | Pode aparecer como portfolio multilíngue. |
+| Respeita `prefers-reduced-motion` em efeitos críticos | Verified | `styles/globals.css`, `shared/hooks/useReducedMotion.ts`, `PageTransition`, animações do English Tutor e auditoria Axe-core (`WCAG 2.2 AA`) | Pode aparecer como motion acessível. |
 | English Tutor teve carga inicial adiada nas seções abaixo da dobra | Verified | `ProjectExperience-english-tutor.tsx` e medição registrada no roadmap | Pode aparecer como otimização de performance percebida. |
-| Lighthouse Performance >= 95 na home (mobile e desktop) | Target (não atendido no mobile; débito menor aceito) | Lighthouse 13.5.0 pós-deploy em 2026-12-08: mobile 91 / LCP 3.5 s e 91 / 3.3 s em duas execuções; desktop 100 / LCP 0.6 s. O responsável classificou otimização futura de LCP mobile como débito menor. Detalhes e JSON em `docs/evidence/portfolio-nexus/lighthouse.md` | Não divulgar como resultado atual. O aceite do débito não converte o target mobile em resultado atingido; limitar claims à rota, data e perfil medidos. |
+| `output: "export"` sem dependências 3D não utilizadas | Verified | `three`, `@react-three/fiber` e `@react-three/drei` removidos em 2026-12-30; `public/` reduzido para 1,62 MiB (32 arquivos) após remoção de 4 vídeos não referenciados (~90,05 MiB) e SVGs starter | Pode aparecer como higiene de bundle/artefato estático. |
+| Lighthouse Performance >= 95 na home (mobile e desktop) | Target (não atendido no mobile; em investigação na Trilha 2) | Lighthouse 13.5.0 pós-deploy em 2026-12-08: mobile 91 / LCP 3.5 s (`elementRenderDelay 896 ms`, `TTFB 70 ms`) e 91 / 3.3 s em duas execuções; desktop 100 / LCP 0.6 s. Detalhes e JSON em `docs/evidence/portfolio-nexus/lighthouse.md` | Não divulgar como resultado atual no mobile. Limitar claims à rota, data e perfil medidos. |
 
 ## Music Player
 

@@ -1,190 +1,102 @@
+# Portfolio Nexus
 
-<div align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=900&size=35&duration=4000&pause=1000&color=gradient&center=true&width=800&lines=🚀+Bem+vindo+ao+meu+projeto;💻+Construído+com+Next.js+%2B+TypeScript;⚡+Performance+%2B+Design+Moderno" alt="Typing SVG" />
-</div>
+Portfólio técnico e estudos de caso de **Vanderlei Vidor** (Full Stack / Product Engineer), construído com **Next.js 16 (App Router)**, **React 19**, **TypeScript 5** e **exportação estática integral** (`output: "export"`).
 
-<br />
+[![CI - Quality, Build & Deploy](https://github.com/vanderlei-vidor/portfolio-aaa/actions/workflows/ci.yml/badge.svg)](https://github.com/vanderlei-vidor/portfolio-aaa/actions/workflows/ci.yml)
+![Next.js 16.2](https://img.shields.io/badge/Next.js-16.2-000000?logo=next.js&logoColor=white)
+![React 19](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
+![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Vitest 12 tests](https://img.shields.io/badge/Vitest-12_tests-6E9F18?logo=vitest&logoColor=white)
+![Playwright 22 E2E](https://img.shields.io/badge/Playwright-22_E2E-2EAD33?logo=playwright&logoColor=white)
+![Sprint 7](https://img.shields.io/badge/Status-Sprint_7_(Fechamento)-475569)
+[![MIT License](https://img.shields.io/badge/License-MIT-green)](./LICENSE)
 
-<div align="center">
-  <h1>🎬 <strong> Portfolio Nexus </strong></h1>
-  <p><em>Uma aplicação moderna e performática construída com as melhores tecnologias do mercado</em></p>
-</div>
+> **Nota de nomenclatura:** o produto chama-se **Portfolio Nexus**. O slug do repositório GitHub (`vanderlei-vidor/portfolio-aaa`) foi mantido para preservar URLs externas, histórico de CI e publicação no GitHub Pages (ver [ADR-0006](./docs/adr/0006-topologia-dual-deploy-vercel-e-github-pages.md)).
 
-<br />
+---
 
-<div align="center">
-  <a href="https://github.com/vanderlei-vidor/portfolio-aaa/actions/workflows/ci.yml">
-    <img src="https://github.com/vanderlei-vidor/portfolio-aaa/actions/workflows/ci.yml/badge.svg" alt="CI - Quality, Build & Deploy" />
-  </a>
-  <img src="https://img.shields.io/badge/Next.js-16.2-black?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js 16.2" />
-  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19" />
-  <img src="https://img.shields.io/badge/TypeScript-5-blue?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS 4" />
-  <img src="https://img.shields.io/badge/Vitest-12_Unit_Tests-6E9F18?style=for-the-badge&logo=vitest&logoColor=white" alt="Vitest 12 Unit Tests" />
-  <img src="https://img.shields.io/badge/Playwright-9_E2E_Flows-2EAD33?style=for-the-badge&logo=playwright&logoColor=white" alt="Playwright 9 E2E Flows" />
-  <img src="https://img.shields.io/badge/Fase-Sprint_6_(QA_%26_a11y)-7c3aed?style=for-the-badge" alt="Sprint 6 Active" />
-  <img src="https://img.shields.io/badge/Licença-MIT-green?style=for-the-badge" alt="Licença MIT" />
-</div>
+## Ambientes Publicados (Dual-Deploy)
 
-<br />
+- **Produção canônica (Vercel):** https://portfolio-nexus-six.vercel.app/ — origem usada em `canonical`, `robots.txt`, `sitemap.xml` e Open Graph, com `@vercel/analytics` e `@vercel/speed-insights`.
+- **Espelho CI/CD em subpath (GitHub Pages):** `/portfolio-aaa/` — publicado pelo workflow [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) com `GITHUB_PAGES=true` e `NEXT_PUBLIC_BASE_PATH=/portfolio-aaa`.
 
+## Arquitetura & Escopo
 
-## Sinopse
+- **35 entradas estáticas geradas (`output: "export"`):** 32 arquivos HTML em `out/` cobrindo rotas raiz (`/`), `/en`, `/pt`, `/es`, contato, processo, 4 estudos de caso (`music-player`, `saas-data-control`, `english-tutor`, `portfolio-nexus`), `robots.txt`, `sitemap.xml`, ícones e fallbacks.
+- **i18n estático em EN / PT / ES:** dicionários em `messages/`, `hreflang`, `canonical`, `sitemap.xml` multilíngue e teste de paridade automatizado.
+- **Acessibilidade:** referência formal **`WCAG 2.2 AA`** auditada via `@axe-core/playwright` em 6 rotas, navegação por teclado validada e respeito a `prefers-reduced-motion` em CSS, GSAP, Framer Motion e Lenis. *(O termo "AAA" é usado apenas internamente como régua de acabamento de produto, nunca como selo WCAG AAA.)*
+- **Contato zero backend:** formulário client-side baseado em `mailto:` (RFC 6068) com cópia formatada em 1 clique e feedback acessível ([ADR-0002](./docs/adr/0002-zero-runtime-direct-contact-mailto-vs-api.md)).
+- **Ativos enxutos:** `public/` com **1,62 MiB** (32 arquivos) após remoção de vídeos não referenciados (~90,05 MiB) e remoção de dependências 3D sem uso (`three`, `@react-three/fiber`, `@react-three/drei`).
 
-Portfolio Nexus é uma plataforma moderna de apresentação pessoal e profissional, concebida como um espaço digital vivo onde estética, performance e storytelling se unem. Em vez de uma simples vitrine, o projeto funciona como uma experiência guiada: cada seção é cuidadosamente encenada para comunicar visão, técnica, processo e presença.
+## Estrutura do Projeto
 
-Este projeto foi pensado para quem deseja não apenas mostrar trabalho, mas construir uma impressão memorável. A interface combina motion design, animações suaves, navegação fluida e uma linguagem visual sofisticada para levar o visitante por uma jornada envolvente.
+- `app/` — rotas App Router (`(default)` e `/[lang]`), `robots.ts`, `sitemap.ts` e páginas de erro/fallback.
+- `features/` — módulos por domínio (`home`, `process`, `projects` e os 4 cases).
+- `shared/` — i18n, layout raiz, SEO/JSON-LD, tokens (`shared/design-system/tokens.ts`), hooks e utilitários (`withBasePath`).
+- `messages/` — dicionários de tradução `en.json`, `pt.json` e `es.json`.
+- `public/` — imagens WebP otimizadas, texturas e currículos localizados (`resume-{en,pt,es}.pdf`).
+- `e2e/` — 5 specs Playwright (22 execuções entre Chromium, Firefox, WebKit e Mobile Safari).
+- `scripts/` — servidor estático para testes locais/CI (`serve-static.mjs`) e profiler de motion (`profile-case-motion.mjs`).
+- `docs/` — ADRs, registro de claims, evidências brutas e histórico de produção.
 
-## O que este projeto representa
+## Como Executar Localmente
 
-Portfolio Nexus é mais do que um site: é um ambiente de comunicação visual. Ele traduz conceitos de marca, criatividade e execução em uma experiência digital refinada, com foco em:
-
-- narrativa visual forte e identidade própria;
-- apresentação elegante de projetos e cases;
-- interface responsiva e performática;
-- animações e efeitos que elevam a percepção de valor;
-- experiência de navegação fluida e premium.
-
-## Características principais
-
-- Design de alta qualidade com foco em estética e clareza;
-- Estrutura modular e escalável para futuras expansões;
-- Seções dedicadas a apresentação pessoal, projetos, processo e contato;
-- Animações dinâmicas e transições suaves;
-- Renderização moderna com Next.js e React;
-- Experiência otimizada para performance e carga incremental;
-- Base sólida para evolução contínua do portfólio.
-
-## Filosofia de construção
-
-A arquitetura do projeto foi concebida com uma lógica de narrativa digital:
-
-1. A abertura cria impacto imediato.
-2. O conteúdo é apresentado com ritmo e profundidade.
-3. Cada projeto ganha espaço para ser compreendido como uma obra.
-4. A navegação funciona como uma direção contínua, nunca como interrupção.
-
-Essa abordagem garante que o projeto não seja apenas bonito, mas também estratégico.
-
-## Stack tecnológica
-
-O projeto utiliza uma stack moderna e performática para entregar uma experiência premium:
-
-- Next.js 16
-- React 19
-- TypeScript
-- Tailwind CSS
-- Framer Motion
-- GSAP
-- Three.js
-- React Three Fiber
-- Lenis
-- Lucide React
-
-## Estrutura do projeto
-
-A organização foi pensada para facilitar manutenção, evolução e expansão:
-
-- app/: páginas principais e roteamento da aplicação;
-- features/: módulos de interface organizados por domínio;
-- shared/: contextos, efeitos globais e componentes reutilizáveis;
-- public/: assets, modelos, texturas e vídeos;
-- styles/: estilos globais e tokens visuais;
-- docs/: documentação interna e referências de organização.
-
-## Destaques da experiência
-
-### Interface cinematográfica
-A experiência foi pensada como uma jornada visual, onde cada seção provoca uma sensação de continuidade, profundidade e presença.
-
-### Performance e fluidez
-A construção prioriza navegação leve, carregamento inteligente e animações que não comprometem a usabilidade.
-
-### Portfólio orientado a casos
-Os projetos são apresentados com estrutura própria, permitindo destacar contexto, solução, execução e impacto.
-
-### Identidade forte
-A estética foi desenvolvida para reforçar a percepção de maturidade, técnica e cuidado visual.
-
-## Como executar localmente
-
-### Pré-requisitos
-
-- Node.js 24.x (definido em `package.json` e `.github/workflows/ci.yml`)
-- npm (ou gerenciador compatível)
-
-### Instalação
+Pré-requisito: **Node.js 24.x** (definido em `package.json` e `.github/workflows/ci.yml`).
 
 ```bash
-npm install
-```
-
-### Desenvolvimento
-
-```bash
-npm install
+npm ci
 npm run dev
 ```
 
-O projeto ficará disponível em http://localhost:3000.
-
-### Build de produção
+### Validação completa (mesmos gates do CI)
 
 ```bash
+npm run lint
+npx tsc --noEmit
+npm run test
+
+# Build raiz (simula Vercel)
 npm run build
+
+# Build em subpath (simula GitHub Pages)
+GITHUB_PAGES=true NEXT_PUBLIC_BASE_PATH=/portfolio-aaa npm run build
+touch out/.nojekyll
+
+# E2E sobre o export estático em subpath
+E2E_STATIC_EXPORT=true NEXT_PUBLIC_BASE_PATH=/portfolio-aaa npm run test:e2e
 ```
 
-### Iniciar a versão produzida
+No Windows PowerShell 5.1:
 
-```bash
-npm run start
+```powershell
+$env:GITHUB_PAGES = "true"; $env:NEXT_PUBLIC_BASE_PATH = "/portfolio-aaa"; npm run build
+$env:E2E_STATIC_EXPORT = "true"; $env:NEXT_PUBLIC_BASE_PATH = "/portfolio-aaa"; npm run test:e2e
 ```
 
-## Scripts disponíveis
+## Scripts Disponíveis
 
-- npm run dev: inicia o ambiente de desenvolvimento;
-- npm run build: gera a versão otimizada para produção;
-- npm run start: executa a aplicação já buildada;
-- npm run lint: valida o código com ESLint;
-- npm run test: executa os testes unitários com Vitest;
-- npm run test:e2e: executa as jornadas críticas com Playwright;
-- npm run profile:motion: mede CLS, tarefas longas e movimento reduzido nos quatro cases usando o export estático em `out`.
+| Script | Finalidade |
+| :--- | :--- |
+| `npm run dev` | Ambiente de desenvolvimento local |
+| `npm run build` | Export estático de produção (`out/`) |
+| `npm run lint` | Validação com ESLint 9 |
+| `npm run test` | Testes unitários e de paridade i18n com Vitest (12 testes) |
+| `npm run test:e2e` | Suíte Playwright (22 testes: a11y, fluxos, teclado, SEO e cross-browser) |
+| `npm run profile:motion` | Medição de CLS, tarefas longas e movimento reduzido nos 4 cases |
 
-## Qualidade, Evidências & Roadmap
+## Governança Técnica & Evidências
 
-O projeto mantém governança técnica explícita para garantir que nenhuma afirmação pública ultrapasse o que é verificável:
+- **Roadmap ativo (Trilhas 1–4 / Sprint 7):** [`ROADMAP.md`](./ROADMAP.md)
+- **Histórico operacional Sprints 0–7:** [`docs/PORTFOLIO_NEXUS_ROADMAP_PRODUCTION.md`](./docs/PORTFOLIO_NEXUS_ROADMAP_PRODUCTION.md)
+- **Política e status de claims públicos:** [`docs/CLAIMS_REGISTER.md`](./docs/CLAIMS_REGISTER.md)
+- **Architecture Decision Records (ADR-0001 a ADR-0006):** [`docs/adr/`](./docs/adr/)
+- **Evidências e relatórios Lighthouse:** [`docs/evidence/portfolio-nexus/lighthouse.md`](./docs/evidence/portfolio-nexus/lighthouse.md)
 
-- **Roadmap de Produção (Fonte Principal):** [`docs/PORTFOLIO_NEXUS_ROADMAP_PRODUCTION.md`](./docs/PORTFOLIO_NEXUS_ROADMAP_PRODUCTION.md) — Sprints 0 a 6 concluídas; **Sprint 7 parcialmente concluída**, com validações de release aprovadas e débito menor de LCP mobile registrado para pós-release.
-- **Roadmap Estratégico (Visão Geral):** [`ROADMAP.md`](./ROADMAP.md) — consolidado com as fases já entregues e evolução pós-release (Fase 3).
-- **Registro de Claims & Evidências:** [`docs/CLAIMS_REGISTER.md`](./docs/CLAIMS_REGISTER.md), [`docs/adr/`](./docs/adr/) e [`docs/evidence/`](./docs/evidence/).
-- **Telemetria em Produção:** `@vercel/analytics` e `@vercel/speed-insights` integrados ao runtime estático.
+### Status atual de performance (home — Vercel pós-deploy, 2026-12-08)
 
-## Qualidade de código
+- **Desktop:** Performance `100` · LCP `0.6 s` · TBT `0 ms` · CLS `0`
+- **Mobile:** Performance `91` · LCP `3.5 s` (rerun `3.3 s`) · `TTFB 70 ms` · `elementRenderDelay 896 ms` · CLS `0` — **meta de LCP ≤ 2,5 s ainda em aberto** (alvo principal da Trilha 2 no [`ROADMAP.md`](./ROADMAP.md)).
 
-O projeto foi estruturado com boa separação de responsabilidades, componentes reutilizáveis e uma abordagem modular que facilita manutenção futura. A divisão entre camadas de UI, dados, efeitos e páginas torna a evolução do portfólio mais segura e organizada.
+## Licença
 
-## Cenário ideal de uso
-
-Este projeto é ideal para:
-
-- profissionais criativos;
-- designers e desenvolvedores;
-- especialistas que desejam apresentar trabalho com impacto;
-- equipes que buscam uma identidade digital premium;
-- portfolios que precisam ir além do convencional.
-
-## Próximos passos
-
-O projeto já possui uma base sólida e pode evoluir em direção a:
-
-- novas páginas temáticas e experiências interativas;
-- maior personalização de conteúdo e branding;
-- integração com CMS ou dados dinâmicos;
-- otimizações adicionais de performance e acessibilidade;
-- versões multilingues e expansão do ecossistema de projetos.
-
-## Observação final
-
-Portfolio Nexus representa uma abordagem contemporânea de portfólio: técnica, visual e estratégica. Ele não apenas exibe trabalho, mas cria uma atmosfera de presença digital, transformando a visita em uma experiência com identidade, ritmo e profundidade.
-
-Se o objetivo é causar impacto desde o primeiro segundo, este projeto entrega exatamente isso.
+Distribuído sob a licença **MIT**. Consulte [`LICENSE`](./LICENSE).

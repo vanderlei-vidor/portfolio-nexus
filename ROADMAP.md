@@ -1,132 +1,170 @@
-# 🗺️ Roadmap de Engenharia — Portfolio Nexus (Rumo ao Nível AAA)
+# Roadmap de Engenharia — Portfolio Nexus
 
-> Documento estratégico de evolução de produto e maturidade de engenharia de software para o **Portfolio Nexus**, projetado para consolidar o projeto em estética, performance, acessibilidade, observabilidade e código limpo.
+> **Documento único de execução ativa** (atualizado em **2026-12-26**).
 >
-> **Alinhamento oficial:** o acompanhamento operacional por sprint e a matriz de execução detalhada vivem em [`docs/PORTFOLIO_NEXUS_ROADMAP_PRODUCTION.md`](./docs/PORTFOLIO_NEXUS_ROADMAP_PRODUCTION.md). Toda afirmação pública deve seguir [`docs/CLAIMS_REGISTER.md`](./docs/CLAIMS_REGISTER.md) — o termo **Nível AAA** é usado apenas como meta interna de qualidade, nunca como autoavaliação pública sem evidência.
+> **Status:** Sprints 0–6 concluídas · **Sprint 7 em fechamento** (deploy ativo em **Vercel** e **GitHub Pages**, com LCP mobile acima da meta de 2,5 s e dívidas de higiene/documentação mapeadas para fechamento controlado).
+>
+> **Registro histórico e políticas:** o log operacional detalhado das Sprints 0–7 vive em [`docs/PORTFOLIO_NEXUS_ROADMAP_PRODUCTION.md`](./docs/PORTFOLIO_NEXUS_ROADMAP_PRODUCTION.md). Afirmações públicas seguem [`docs/CLAIMS_REGISTER.md`](./docs/CLAIMS_REGISTER.md), decisões arquiteturais vivem em [`docs/adr/`](./docs/adr/) e evidências brutas em [`docs/evidence/`](./docs/evidence/).
+>
+> **Posicionamento:** `WCAG 2.2 AA` é a referência formal auditada. O termo "AAA" é usado apenas internamente como régua de acabamento de produto, nunca como selo público de conformidade WCAG AAA.
 
 ---
 
-## 🎯 Definição Interna de "Nível AAA"
-1. **Performance Comprovada:** LCP mobile observado em `1.689 s` na URL pública em 2026-12-08 e `CLS 0.000` nessa medição; resultados e escopo em `docs/evidence/portfolio-nexus/lighthouse.md`.
-2. **Confiabilidade Técnica:** Automação de lint, tipagem estrita, testes unitários (Vitest), testes E2E (Playwright) e profiling de motion com CI bloqueando regressões.
-3. **Observabilidade em Produção:** Métricas reais de visitantes (Vercel Web Analytics + Speed Insights ativos) e evolução opcional para monitoramento de erros (Sentry) e analytics de funil (PostHog).
-4. **Documentação de Arquitetura & Evidências:** ADRs estruturadas em `docs/adr/`, registro de claims em `docs/CLAIMS_REGISTER.md` e dossiês em `docs/evidence/`.
-5. **Diferenciação Tecnológica (Pós-Release Gate):** Interatividade 3D sob demanda (Three.js/R3F) e inteligência artificial contextual no Terminal, sujeitas à Regra de Complexidade.
+## 1. Arquitetura de Publicação (Dual-Deploy Ativo)
+
+O site está **simultaneamente em produção em dois ambientes estáticos** (`output: "export"`). Nenhuma melhoria deste roadmap pode quebrar qualquer um dos dois:
+
+| Ambiente | Origem / Base Path | Mecanismo | Observações |
+| :--- | :--- | :--- | :--- |
+| **Vercel (canônico)** | `https://portfolio-nexus-six.vercel.app/` (`/`) | Deploy raiz Next.js | URL canônica (`robots.txt`, `sitemap.xml`, OG); `@vercel/analytics` e `@vercel/speed-insights` ativos. |
+| **GitHub Pages** | `/portfolio-aaa` (subpath) | [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) | Build com `GITHUB_PAGES=true`, `NEXT_PUBLIC_BASE_PATH=/portfolio-aaa` e `out/.nojekyll`. |
+
+> **Regra de ouro:** todo asset em `public/`, link interno, PDF de currículo, imagem de case e vídeo deve funcionar tanto na raiz (`/`) quanto sob subpath (`/portfolio-aaa`) usando `withBasePath(...)` e rotas localizadas preservadas.
 
 ---
 
-## ✅ Fase 1: Fundação, Higiene Técnica & UX (Concluída)
-- [x] **Arquitetura Server/Client Component estrita:** Next.js 16 App Router com separação limpa de responsabilidades e exportação estática integral (35 rotas estáticas entre `(default)` e `/en`, `/pt`, `/es`).
-- [x] **Tratamento de Erros e Resiliência:** Páginas de erro e fallback nativas (`app/not-found.tsx`, `app/error.tsx`, `app/global-error.tsx`).
-- [x] **Acessibilidade Base (a11y):** Suporte nativo à media query `prefers-reduced-motion` no CSS, GSAP, Framer Motion, Lenis Smooth Scroll e desacoplamento de cursor customizado.
-- [x] **Otimização de Assets e Mídia:** Padronização de imagens em WebP e desacoplamento de metadados leves (`features/projects/projects-meta.ts`) dos módulos pesados dos cases.
-- [x] **Hub de Contato Direto Zero Custo:** `DirectContactForm` baseado no padrão RFC 6068 (`mailto:`) com cópia formatada para webmail em 1 clique e feedback acessível.
-- [x] **Suíte de Testes Automatizados:** Vitest, React Testing Library e jsdom cobrindo hooks (`useReducedMotion`), i18n (`useTranslation`, paridade EN/PT/ES e `routing`) e `DirectContactForm` (3 arquivos / 12 testes).
-- [x] **Internacionalização Tríplice Estática (`/[lang]` + SSG):** Rotas estáticas geradas para `/en`, `/pt` e `/es` (mantendo `/` em EN sem redirect), dicionários JSON modulares em `messages/`, `hreflang` + `canonical` + `sitemap.xml` localizados e zero flash de hidratação.
-- [x] **Correção de Bugs Visuais:** Correção do loop da esteira de tecnologias (`Stack.tsx`) e padronização do nome do autor em `About.tsx` e `Hero.tsx`.
-- [x] **Architecture Decision Records (ADRs):** Estruturação de `docs/adr/` com 5 ADRs documentando decisões técnicas e trade-offs de engenharia.
+## 2. Baseline Verificado (Referência Anti-Regressão)
+
+Valores conferidos diretamente no repositório em **2026-12-26** (atualizado após PRs 1.1–1.3 em **2026-12-30**) para comparação antes/depois de cada trilha:
+
+| Dimensão | Baseline atual | Fonte verificada |
+| :--- | :--- | :--- |
+| **Stack principal** | Next.js `16.2.6`, React `19.2.4`, TypeScript `5`, Tailwind CSS `4.3` | `package.json` |
+| **Dependências mortas / sobrepostas** | `three`, `@react-three/fiber`, `@react-three/drei` **removidos** (2026-12-30, −54 pacotes); pendente avaliar `react-icons` (7 arquivos) e `framer-motion` (11 usos) junto a `gsap` (225) e `lenis` | Varredura estática |
+| **Assets em `public/`** | **1,62 MiB (32 arquivos)** após remoção dos 4 vídeos não referenciados (~90,05 MiB), `models/` vazio e 5 SVGs starter. `textures/noise-webp.webp` (807 KB) **usado em 7 componentes** — candidato a otimização futura, não órfão | `public/` |
+| **Export estático local** | 32 arquivos HTML em `out/` (inclui fallback `404` / `_not-found`), rotas `(default)` + `/en`, `/pt`, `/es` | `out/` e `app/` |
+| **Testes automatizados** | Vitest: 3 arquivos / 12 testes (`it`); Playwright: 5 specs (`a11y-audit` em 6 rotas, `cross-browser-smoke` em Chromium/Firefox/WebKit/iPhone 14, `core-journeys`, `keyboard-navigation`, `seo-release-gate`) | `shared/`, `features/`, `e2e/` |
+| **Lighthouse pós-deploy (Vercel — Home)** | Desktop: `100` · LCP `0.6 s` · TBT `0 ms` · CLS `0`<br>Mobile: `91` · LCP `3.5 s` (rerun `3.3 s`) · FCP `1.1 s` · TBT `110 ms` · CLS `0` · **`TTFB 70 ms` · `elementRenderDelay 896 ms`** | `docs/evidence/portfolio-nexus/lighthouse-release-production-postdeploy-*.report.json` |
+| **Documentação e segurança** | `README.md`, `LICENSE` (MIT), `CLAIMS_REGISTER.md` (35 rotas) e `ADR-0006` (dual-deploy) sincronizados; pendentes `vercel.json`, `.github/dependabot.yml` e `SECURITY.md` (Trilha 4) | Raiz e `docs/` |
+| **Design System** | `shared/design-system/tokens.ts` ativo; `shared/ui/` possui 2 arquivos (`index.ts`, `LanguageSwitcher.tsx`) | `shared/` |
 
 ---
 
-## 🚀 Fase 2: Robustez, Evidência, Performance, CI/CD & QA (Em Andamento — Sprint 6 Ativa)
-> **Foco:** Transformar o repositório em um padrão sênior de entrega contínua, prova técnica verificável e qualidade multi-dispositivo antes de qualquer expansão experimental.
+## 3. Protocolo Anti-Regressão (Obrigatório em Toda Mudança)
 
-### 1. Sprints 0 a 5 — Execução de Produção (Concluídas)
-- [x] **Sprint 0 — Baseline, Stack & Números:** Roadmap de produção unificado, stack pública dos 4 projetos e números publicados auditados e confirmados.
-- [x] **Sprint 1 — Performance P0 (LCP):** Otimizações iniciais entregues. A evidência bruta arquivada da Sprint 1 registra `LCP 8.452 s` no Lighthouse mobile local; o `1.20 s` citado anteriormente não é reproduzido por esse JSON. A medição atual da URL pública está em `docs/evidence/portfolio-nexus/lighthouse.md`.
-- [x] **Sprint 2 — Engineering Evidence:** Dossiês completos em `docs/evidence/` (`portfolio-nexus`, `music-player`, `saas-data-control`, `english-tutor`) e classificação rigorosa de claims.
-- [x] **Sprint 3 — Hiring / Conversion UX:** Hero com identidade, função, CTAs principais, Resume em PDF localizado (EN/PT/ES) com preview/download/toast e links diretos.
-- [x] **Sprint 4 — Case Study Proof:** Bloco TL;DR de 7 campos e seção de Prova Técnica (`Architecture flow`, `Trade-offs`, `Next steps`) localizados nos 4 cases.
-- [x] **Sprint 5 — Motion & Premium UI Polish:** Design tokens em `shared/design-system/tokens.ts` e `styles/globals.css`, auditoria de motion nos 4 cases e script `npm run profile:motion` validado (`docs/evidence/portfolio-nexus/motion-profile.json`).
+Como o portfólio está no ar na **Vercel** e no **GitHub Pages**, **nenhuma trilha é considerada concluída** sem passar por este gate:
 
-### 2. Automação de CI/CD (GitHub Actions)
-- [x] **Workflow de Pull Request & Push (`.github/workflows/ci.yml`):**
-  - Validação estrita de ESLint 9 (`npm run lint`).
-  - Verificação de tipos estritos do TypeScript (`npx tsc --noEmit`).
-  - Execução automatizada da suíte de testes unitários (`npm run test`).
-  - Validação de build estático para GitHub Pages (`npm run build`).
-  - Execução automatizada dos testes E2E sobre o export estático `out/` (`npm run test:e2e`) e deploy automático no push.
-- [x] **Badges de Status e Versão no Repositório:** Badges reais de CI/CD e stack adicionadas ao `README.md`.
+### Antes de mesclar (PR / local)
+- [ ] `npm run lint` sem erros.
+- [ ] `npx tsc --noEmit` sem erros.
+- [ ] `npm run test` (Vitest) passando.
+- [ ] **Build Raiz (simulando Vercel):** `npm run build` limpo (sem `NEXT_PUBLIC_BASE_PATH`).
+- [ ] **Build Subpath (simulando GitHub Pages):** `GITHUB_PAGES=true NEXT_PUBLIC_BASE_PATH=/portfolio-aaa npm run build` limpo + `out/.nojekyll`.
+- [ ] **E2E sobre export estático (`npm run test:e2e`)** verde no subpath (como no CI) — cobrindo rotas EN/PT/ES, `mailto:`, Resume PDF preview/download, header mobile sem overflow, Axe-core `WCAG 2.2 AA`, navegação por teclado, cross-browser smoke (Chromium, Firefox, WebKit, iPhone 14) e `seo-release-gate`.
+- [ ] **Assets e mídias:** ao mover/comprimir qualquer vídeo ou imagem, validar HTTP 200 e reprodução/exibição em preview antes de remover o arquivo original.
+- [ ] **Motion:** rodar `npm run profile:motion` quando alterar `Hero`, `AppRuntime`, `SmoothScroll`, `PageTransition` ou componentes de case.
 
-### 3. Testes End-to-End (E2E) com Playwright
-- [x] **Testes de Fluxos Críticos (`e2e/core-journeys.spec.ts` — 9 jornadas):**
-  - Alternância dos 3 idiomas (`EN -> PT -> ES`) via rotas localizadas (`/pt`, `/es`, `/en`), verificando URL, DOM e atributo `lang`.
-  - Preenchimento do formulário de contato e verificação dinâmica da URL `mailto:`.
-  - Navegação da Home até o case `/projects/music-player`.
-  - Presença dos 7 campos do bloco TL;DR nos 4 cases publicados.
-  - Conexão do TL;DR com Prova Técnica (arquitetura, trade-offs e próximos passos) nos 4 cases em EN/PT/ES.
-  - Preview em nova aba, download direto e toast feedback do Resume localizado.
-  - Prevenção de sobreposição no header mobile e overflow horizontal em `360px` e `390px` nas 7 rotas.
-  - Validação de `<main>` único, `<h1>` único por rota e valores `.sr-only` acessíveis em contadores animados.
-  - Carregamento direto de rotas estáticas (`/pt`, `/pt/projects/english-tutor`, `/es/contact`) com `canonical`, `hreflang` e navegação preservada no idioma.
-
-### 4. Observabilidade e Telemetria em Produção
-- [x] **Real User Monitoring (RUM) & Web Analytics:**
-  - `@vercel/speed-insights` integrado em `shared/effects/AppRuntime.tsx`.
-  - `@vercel/analytics` integrado em `app/layout.tsx`.
-- [ ] **Monitoramento de Exceções com Sentry (Opcional pós-release):**
-  - Captura silenciosa de falhas no cliente sem retenção de dados sensíveis (PII-free), respeitando o budget de bundle.
-- [ ] **Product Analytics com PostHog (Opcional pós-release):**
-  - Análise de funil de visualização de cases e interação com CTAs de contratação.
-
-### 5. Sprint 6 (Concluída) & Sprint 7 (Release Gate Parcial)
-- [x] **Sprint 6 — QA, Accessibility, Responsive & i18n (automação e validação física concluídas):**
-  - [x] Correção da camada `@layer components` no CSS global e remoção do CTA sobreposto no header mobile dos cases (`ProjectCaseChrome.tsx`), validado em `360px` e `390px`.
-  - [x] Correção de `<main>` único (remoção de `<main>` aninhado em `app/(site)/layout.tsx`), `<h1>` único por rota nos 4 cases, contadores acessíveis (`.sr-only` em `Numbers.tsx`) e barra final em `app/robots.ts`.
-  - [x] Auditoria de paridade `EN / PT / ES` automatizada no Vitest, migração para rotas estáticas `/[lang]` (`/en`, `/pt`, `/es`) com `hreflang` + `sitemap.xml` multilíngue e correção de strings/ortografia em `Hero.tsx` e `messages/es.json`.
-  - [x] Auditoria automatizada Axe-core WCAG 2.2 A/AA (incluindo contraste) nas rotas home, contato, processo e case Portfolio Nexus; sem violações.
-  - [x] Jornada de teclado no case longo: link de salto, ordem de Tab, foco visível, travessia sem armadilha e ativação por Enter.
-  - [x] Smoke tests em Chromium, Firefox, WebKit (motor do Safari) e emulação mobile Safari/iPhone 14 nas rotas localizadas.
-  - [x] Conferência manual final em dispositivos reais, incluindo Safari/iOS, teclado, contraste e estados interativos não cobertos pelo smoke test; PASS reportado pelo responsável.
-  - [x] Matriz física: iPhone 11 / iOS 27.2 / Safari Mobile e Samsung Galaxy M14 / Android 15 (One UI 7) / Chrome 158; status visual/touch e teclado/acessibilidade PASS nos dois.
-- [ ] **Sprint 7 — Production Release Gate & Post-release Validation:**
-  - [x] Pipeline local no worktree passou após as correções: lint, TypeScript, 12 Vitest, build (35 páginas) e 22 E2E.
-  - [x] GitHub Actions do commit `0c7283b`: quality/types/tests, static export, E2E e deploy do GitHub Pages passaram.
-  - [x] Revisão dos claims e SEO; corrigidos OG/Twitter image ausente, sitemap/robots com host errado e título duplicado do case Portfolio Nexus. E2E valida metadados, JSON-LD e imagens.
-  - [x] Lighthouse executado no build local e artefatos registrados; mobile `75 / LCP 8.339 s`, desktop `95 / LCP 1.491 s`. A discrepância do servidor está documentada e o gate mobile continua pendente.
-  - [x] Lighthouse da URL pública antes das correções SEO: mobile `99 / LCP 1.689 s`, sem erros de console; resultado histórico substituído pelas medições pós-deploy abaixo.
-  - [x] Deploy das correções no domínio confirmado; `robots.txt`, sitemap, canonical e imagem Open Graph conferidos ao vivo.
-  - [x] Previews sociais validados via WhatsApp, LinkedIn Post Inspector e X Card Validator; renderização do card 1200x630 e metadados traduzidos em `/pt`, `/en` e `/es` PASS, conforme responsável.
-  - [x] Contato testado em produção: e-mail recebido, confirmação visível e anunciada por `aria-live`, conforme responsável.
-  - [x] Analytics em produção: page views e conversão de contato conferidos no painel, conforme responsável.
-  - [x] Lighthouse pós-deploy: desktop `100 / LCP 0.6 s`; mobile `91 / LCP 3.5 s` e `91 / 3.3 s` em duas medições. A otimização futura de mídia/LCP mobile foi registrada como débito técnico menor, conforme decisão do responsável; o limite de LCP < 2.5 s e o claim de Performance >= 95 seguem não atendidos.
+### Depois do deploy (Vercel + GitHub Pages)
+- [ ] **Vercel (`https://portfolio-nexus-six.vercel.app/`):** HTTP 200 em `/`, `/en/`, `/pt/`, `/es/`, `/contact/`, `/process/` e nos 4 cases; `robots.txt`, `sitemap.xml`, OG image e PDFs de currículo respondendo; zero erros de console; `@vercel/analytics` e `@vercel/speed-insights` ativos.
+- [ ] **GitHub Pages (`/portfolio-aaa/`):** workflow `CI - Quality, Build & Deploy` verde; assets `_next/`, imagens, vídeos e PDFs carregando sem 404 sob o prefixo `/portfolio-aaa`.
+- [ ] **Rollback rápido:** mudanças de alto impacto (vídeos, remoção de deps, CSP/headers, `Hero`/`AppRuntime`) devem ser feitas em **PRs pequenos e isolados** — um PR por assunto, nunca misturando refactor + assets + headers.
 
 ---
 
-## 🔮 Fase 3: Engenharia Avançada & Diferenciação (Pós-Release Gate)
-> **Foco:** Diferenciação tecnológica após o fechamento das Sprints 6 e 7, obedecendo à Regra de Complexidade em `docs/PORTFOLIO_NEXUS_ROADMAP_PRODUCTION.md` para não degradar LCP, CLS ou TBT.
+## 4. Plano de Execução — 4 Trilhas para Fechar a Sprint 7
 
-### 1. Nexus AI Assistant (Evolução do Terminal)
-- [ ] **Assistente Contextual no Terminal (`Terminal.tsx`):**
-  - Evolução opcional do terminal interativo atual para consultas estruturadas ou RAG leve sobre trajetória profissional, decisões arquiteturais dos cases e competências técnicas.
-- [ ] **Modo de Acessibilidade por Voz (Experimental):**
-  - Navegação opcional por comando de voz com Web Speech API e fallback completo por teclado.
+Cada trilha é pequena, reversível e tem critério binário de conclusão (*Definition of Done*).
 
-### 2. 3D WebGL Shader Lab (Three.js & React Three Fiber)
-- [ ] **Módulo Interativo de Shaders Sob Demanda:**
-  - Shaders GLSL customizados e partículas com Three.js/R3F (`three`, `@react-three/fiber` e `@react-three/drei` já presentes nas dependências), montados apenas via importação dinâmica, com fallback para GPU fraca e `prefers-reduced-motion`.
-- [ ] **Sandbox Interativa nos Cases:**
-  - Experiências interativas leves nos cases (ex.: Music Player e SaaS Data Control) sem impacto no carregamento inicial da Home.
+### Trilha 1 — Higiene de Repositório, Coerência & Assets (Prioridade P0)
+> **Objetivo:** eliminar contradições entre o código real e a imagem pública do repositório, sem alterar UX ou quebrar nenhum dos dois deploys.
 
-### 3. Design System Vivo & Documentação Visual
-- [ ] **Storybook / Catálogo Isolado:**
-  - Catálogo de componentes atômicos (`LanguageSwitcher`, `DirectContactForm`, `ProjectCard`, `CaseStudySummary`, `CaseStudyTechnicalProof`) documentando tokens, estados e regressão visual.
+- [ ] **1.1 Limpeza de dependências (PR isolado):**
+  - [x] Remover `three`, `@react-three/fiber` e `@react-three/drei` (0 imports no código; −54 pacotes). Se um experimento 3D for retomado no futuro, entra numa branch dedicada.
+  - [ ] Auditar `react-icons` (7 arquivos) e avaliar migração para `lucide-react` para reduzir dependência duplicada.
+  - [ ] Avaliar se `framer-motion` (11 usos) pode ser consolidado ou justificado via ADR junto a `gsap` (225 usos) e `lenis`.
+- [x] **1.2 Limpeza de `public/` sem regressão (PR isolado):**
+  - [x] Remover `public/models/` (vazio) e os 5 SVGs starter não referenciados (`file.svg`, `globe.svg`, `next.svg`, `vercel.svg`, `window.svg`).
+  - [x] **Preservar** `public/textures/noise-webp.webp` (807 KB) — **confirmado uso em 7 arquivos** (`EcosystemHero.tsx` e 6 seções de `music-player`). Avaliar substituição futura por tile leve / CSS SVG data URI mantendo o mesmo visual.
+  - [x] Remover do Git/export os **4 vídeos não referenciados (~90,05 MiB)** em `public/projects/{english-tutor,music-player}/videos/` (`public/` caiu para **1,62 MiB / 32 arquivos**).
+- [x] **1.3 Coerência documental (PR isolado):**
+  - [x] Reescrever [`README.md`](./README.md) com tom sóbrio de engenharia (removido SVG animado externo, badges e métricas atualizados para Sprint 7 / 35 rotas / 12 Vitest / 22 E2E; nomenclatura `portfolio-aaa` × `Portfolio Nexus` documentada).
+  - [x] Adicionar arquivo [`LICENSE`](./LICENSE) (MIT).
+  - [x] Atualizar [`docs/CLAIMS_REGISTER.md`](./docs/CLAIMS_REGISTER.md) (contagem atualizada para 35 entradas estáticas / 32 HTMLs e status dual-deploy).
+  - [x] Criar [ADR-0006](./docs/adr/0006-topologia-dual-deploy-vercel-e-github-pages.md) documentando a arquitetura **dual-deploy** (Vercel canônico + GitHub Pages subpath) e trade-offs (incluindo limitação de HTTP headers no GitHub Pages).
+  - [x] Manter este `ROADMAP.md` como única fonte ativa de execução; [`docs/PORTFOLIO_NEXUS_ROADMAP_PRODUCTION.md`](./docs/PORTFOLIO_NEXUS_ROADMAP_PRODUCTION.md) permanece como registro histórico das Sprints 0–7.
+
+**Definition of Done (Trilha 1):** `package.json` sem deps mortas, `public/` sem lixo órfão nem vídeos crus pesados, `README.md` e `CLAIMS_REGISTER.md` 100% fiéis ao CI e ao build, e ambos os deploys verdes sem 404.
 
 ---
 
-## 📌 Matriz de Priorização Consolidada
+### Trilha 2 — Performance Mobile: Fechar o Gate da Sprint 7 (Prioridade P0)
+> **Objetivo:** resolver a causa real do LCP mobile (`3.3–3.5 s`) em vez de chutar otimizações de imagem.
 
-| Iniciativa / Entregável | Impacto | Esforço | Status Atual | Fase / Sprint |
-| :--- | :---: | :---: | :---: | :--- |
-| ADRs (`docs/adr/`) e Fundação SSG + i18n | 🔴 Alto | 🟢 Baixo | **Concluído** | Fase 1 |
-| Pipeline de CI/CD (`.github/workflows/ci.yml`) + Badges | 🔴 Alto | 🟢 Baixo | **Concluído** | Fase 2 / CI |
-| Testes E2E com Playwright (`22/22` testes no CI) | 🔴 Alto | 🟡 Médio | **Concluído** | Fase 2 / E2E |
-| Sprints 0–5 (LCP, Evidências, UX, Proof, Tokens & Motion) | 🔴 Alto | 🟡 Médio | **Concluído** | Fase 2 / Sprints 0–5 |
-| Telemetria RUM & Analytics (`@vercel/speed-insights` + `@vercel/analytics`) | 🟡 Médio | 🟢 Baixo | **Concluído** | Fase 2 / Observabilidade |
-| QA, Acessibilidade, Responsividade & i18n | 🔴 Alto | 🟡 Médio | **Concluído — inclui PASS físico reportado em iOS e Android** | Fase 2 / Sprint 6 |
-| Production Release Gate & Validação Pós-Release | 🔴 Alto | 🟢 Baixo | **Parcial — integrações PASS; débito menor de LCP mobile registrado** | Fase 2 / Sprint 7 |
-| Débito pós-release: otimização de mídia/renderização e LCP mobile (LCP medido 3.3–3.5 s; causa não confirmada) | 🟡 Médio | 🟡 Médio | **Backlog menor aceito; target continua não atingido** | Fase 2 / Pós-release |
-| Monitoramento de Erros / Funil (Sentry / PostHog) | 🟡 Médio | 🟢 Baixo | **Opcional** | Pós-Release |
-| Nexus AI Assistant no Terminal | 🟣 Extraordinário | 🔴 Alto | **Planejado** | Fase 3 |
-| WebGL 3D Shader Lab sob demanda (Three.js/R3F) | 🟣 Extraordinário | 🔴 Alto | **Planejado** | Fase 3 |
-| Design System Isolado (Storybook) | 🟡 Médio | 🟡 Médio | **Planejado** | Fase 3 |
+O JSON bruto pós-deploy mostra **`TTFB = 70 ms`**, **`unused JS ≈ 20 KiB`** e **`elementRenderDelay = 896 ms`**. O gargalo atual está no **atraso de renderização no cliente** (caminho crítico do `Hero`, fontes, hidratação e camada global em `shared/effects/AppRuntime.tsx`), não em rede ou mídia.
+
+- [ ] **2.1 Diagnóstico causal:** capturar Performance Trace da home mobile emulada (CPU 4x / Slow 4G) identificando exatamente o que bloqueia o paint do elemento LCP (`p.text-sm` do Hero) pelos `896 ms` de `elementRenderDelay`.
+- [ ] **2.2 Correção cirúrgica:** atacar apenas o gargalo comprovado pelo trace (ex.: atraso de animação/hidratação, fontes, provedores ou CSS crítico), mantendo `prefers-reduced-motion` e acessibilidade intactos.
+- [ ] **2.3 Budget de regressão no CI:** adicionar checagem automatizada de tamanho máximo de JS/CSS crítico por rota no export estático (evitando crescimento silencioso de bundle em PRs futuros).
+- [ ] **2.4 Revalidação com múltiplas execuções:** rodar **3 execuções consecutivas** de Lighthouse CLI mobile + 1 desktop pós-deploy na URL canônica (Vercel) e salvar os JSONs em `docs/evidence/portfolio-nexus/`.
+
+**Definition of Done (Trilha 2):**
+- **Mobile (mediana das 3 execuções pós-deploy):** `LCP ≤ 2.5 s`, `CLS ≤ 0.05`, `TBT ≤ 200 ms`, `Accessibility = 100`.
+- **Desktop:** `Performance ≥ 95`, `LCP ≤ 1.5 s`, `CLS ≤ 0.05`.
+- **Campo (Core Web Vitals / Vercel Speed Insights):** acompanhar `LCP ≤ 2.5 s`, `INP ≤ 200 ms`, `CLS ≤ 0.1` no p75 após coleta suficiente de tráfego real.
+- Nenhum regression visual ou funcional nos dois hosts.
+
+---
+
+### Trilha 3 — Prova Técnica nos Cases & Experiência de Contratação (Prioridade P1)
+> **Objetivo:** eliminar ambiguidade de maturidade ("validation in progress") e encurtar o caminho até evidências reais de engenharia.
+
+- [ ] **3.1 Modelo único de maturidade em 3 eixos** nos 4 cases (`Music Player`, `SaaS Data Control`, `English Tutor`, `Portfolio Nexus`), localizado em EN/PT/ES:
+  - **Implementação:** `Em produção` | `Implementado` | `Protótipo / PoC` | `Conceito`
+  - **Testes & CI:** `Automatizado (CI)` | `Testes locais` | `Parcial` | `Não aplicável`
+  - **Evidência pública:** `Verificada (linkável)` | `Documentada` | `Em coleta`
+- [ ] **3.2 Evidência linkável real:** anexar links verificáveis (commits, PRs, relatórios de teste, badges de CI ou demos) onde existirem nos repositórios de origem. Onde não houver prova pública ainda, declarar honestamente como `Designed` / `PoC` conforme `docs/CLAIMS_REGISTER.md`.
+- [ ] **3.3 Revisão de fluxo de recrutamento (teste dos 30 segundos):** validar na Home e nos cases que um Tech Lead encontra sem caçar: posicionamento/vaga alvo, stack principal, 3 decisões técnicas reais com trade-off e alternativa descartada, links de código, currículo (EN/PT/ES) e contato.
+- [ ] **3.4 Cobertura de paridade i18n:** garantir que qualquer alteração de texto/status dos cases atualize `messages/en.json`, `messages/pt.json` e `messages/es.json` com teste de paridade verde.
+
+**Definition of Done (Trilha 3):** os 4 cases exibem maturidade clara nos 3 eixos em EN/PT/ES, zero afirmação sem lastro em `docs/CLAIMS_REGISTER.md` e E2E (`core-journeys` + `a11y-audit` + `seo-release-gate`) passando.
+
+---
+
+### Trilha 4 — Segurança, Manutenção Contínua & Higiene de CI (Prioridade P1)
+> **Objetivo:** demonstrar cuidado operacional pós-deploy proporcional a um site estático.
+
+- [ ] **4.1 Security Headers na Vercel (`vercel.json`):** versionar `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `X-Frame-Options` / `frame-ancestors` e **CSP validada** em preview garantindo que `@vercel/analytics`, `@vercel/speed-insights`, fontes e PDFs continuem funcionando sem bloqueio. Documentar explicitamente na ADR que o **GitHub Pages não permite customização de headers HTTP de resposta** (limitação conhecida da plataforma).
+- [ ] **4.2 Manutenção de dependências:** adicionar `.github/dependabot.yml` cobrindo `npm` e `github-actions` (PRs agrupados/semanais) + checagem de auditoria (`npm audit --audit-level=high`) no CI (inicialmente informativa antes de virar bloqueante).
+- [ ] **4.3 `SECURITY.md` enxuto:** canal direto para reporte responsável de vulnerabilidades e escopo do site estático.
+- [ ] **4.4 Verificação de links externos e downloads:** estender o E2E (ou job separado no CI para não deixar PR flakey por rede) verificando PDFs de currículo (`resume-en/pt/es.pdf`) e links críticos (GitHub, LinkedIn, demos) — e manter verificação de links internos 100% bloqueante em todo PR.
+
+**Definition of Done (Trilha 4):** `vercel.json` testado em produção sem quebrar Analytics/Speed Insights/mídia, headers conferidos via `curl -I` na Vercel, Dependabot ativo e `SECURITY.md` publicado.
+
+---
+
+## 5. Fora de Escopo (Non-Goals Explícitos)
+
+Decisão consciente para manter foco, velocidade e qualidade de engenharia:
+
+| Iniciativa | Decisão | Motivo objetivo |
+| :--- | :---: | :--- |
+| **Assistente IA no Terminal** | Adiado | Não resolve nenhum problema real de avaliação técnica antes de fechar performance e prova dos cases. |
+| **Three.js / WebGL / 3D nos cases** | Adiado | Sem uso real hoje; aumenta bundle e risco de regressão em mobile. Deps atuais serão removidas na Trilha 1. |
+| **Storybook / catálogo isolado** | Adiado | `shared/ui/` tem apenas 2 arquivos hoje. Reavaliar só quando o Design System passar de ~10–15 primitivos reutilizáveis. |
+| **Sentry** | Adiado | Site estático com poucos fluxos de cliente; avaliar somente se erros reais aparecerem em produção e justificarem custo de bundle. |
+| **PostHog** | Adiado | `@vercel/analytics` + `@vercel/speed-insights` já cobrem page views, conversão e RUM para o volume atual. |
+| **Backend dinâmico / SSR** | Fora de escopo | `output: "export"` atende 100% dos requisitos com menor custo, maior resiliência e compatibilidade com GitHub Pages. |
+| **Conformidade WCAG AAA no site todo** | Fora de escopo | Alinhado à recomendação do W3C: padrão formal é `WCAG 2.2 AA`; "AAA" permanece apenas meta interna de acabamento. |
+
+---
+
+## 6. Matriz Consolidada
+
+| Trilha | Prioridade | Risco de Regressão | Gate Principal | Status |
+| :--- | :---: | :---: | :--- | :---: |
+| **Sprints 0–6 (Fundação, Evidências, UX, Tokens, QA/a11y)** | — | — | CI + E2E + validação física iOS/Android | **Concluído** |
+| **Trilha 1 — Higiene, Assets & Coerência Docs** | P0 | Médio (assets/deps) | PRs isolados + Dual-Deploy Gate (Vercel + GH Pages) | **Próxima** |
+| **Trilha 2 — LCP Mobile (`elementRenderDelay`)** | P0 | Baixo–Médio | 3× Lighthouse mobile pós-deploy (mediana ≤ 2.5 s) + bundle budget | **Pendente** |
+| **Trilha 3 — Prova nos Cases (3 eixos + links)** | P1 | Baixo | Paridade EN/PT/ES + E2E + `CLAIMS_REGISTER.md` | **Pendente** |
+| **Trilha 4 — Segurança & Manutenção (Headers/Dependabot)** | P1 | Médio (CSP) | Preview Vercel + `curl -I` + Analytics/Speed Insights OK | **Pendente** |
+
+---
+
+## 7. Critério de Encerramento da Sprint 7
+
+A Sprint 7 é encerrada oficialmente quando as **Trilhas 1 a 4** estiverem concluídas com:
+
+1. **Zero regressão** comprovada em **Vercel** e **GitHub Pages**.
+2. **Mediana LCP mobile ≤ 2.5 s** e **CLS ≤ 0.05** em evidência JSON arquivada pós-deploy.
+3. **Nenhum claim público** excedendo o que está verificado em [`docs/CLAIMS_REGISTER.md`](./docs/CLAIMS_REGISTER.md).
+4. **Repositório limpo** (sem deps mortas, sem vídeos/assets órfãos, `README.md` e `LICENSE` alinhados à realidade).
