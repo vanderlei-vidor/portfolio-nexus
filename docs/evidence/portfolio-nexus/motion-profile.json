@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-10-10T21:28:53.252Z",
+  "generatedAt": "2026-12-30T16:26:52.738Z",
   "environment": {
     "browser": "Chromium (Playwright)",
     "viewport": "390x844",
     "build": "Next.js static export",
-    "basePath": "/portfolio-nexus"
+    "basePath": "/portfolio-aaa"
   },
   "thresholds": {
     "cls": 0.1,
@@ -19,10 +19,10 @@
       "reducedMotion": "no-preference",
       "pageErrors": [],
       "cls": 0,
-      "longTaskCount": 0,
-      "maxLongTaskMs": 0,
-      "activeAnimations": 83,
-      "activeTransformAnimations": 74,
+      "longTaskCount": 1,
+      "maxLongTaskMs": 69,
+      "activeAnimations": 85,
+      "activeTransformAnimations": 76,
       "activeTransformTargets": [
         "article.performance-card.group.relative",
         "div.architecture-node.group.relative",
@@ -31,7 +31,7 @@
         "div.relative.w-65.animate-[float_6s_ease-in-out_infinite]"
       ],
       "largestLayoutShifts": [],
-      "scrollHeight": 15047
+      "scrollHeight": 15003
     },
     {
       "route": "/projects/saas-data-control",
@@ -55,7 +55,7 @@
         "svg.lucide.lucide-diamond.corp-badge-icon"
       ],
       "largestLayoutShifts": [],
-      "scrollHeight": 17018
+      "scrollHeight": 16974
     },
     {
       "route": "/projects/english-tutor",
@@ -89,7 +89,7 @@
         "div.DeviceMockup-module__eYcTOq__aiNebula"
       ],
       "largestLayoutShifts": [],
-      "scrollHeight": 15102
+      "scrollHeight": 15058
     },
     {
       "route": "/projects/portfolio-nexus",
@@ -97,11 +97,10 @@
       "pageErrors": [],
       "cls": 0,
       "longTaskCount": 1,
-      "maxLongTaskMs": 56,
-      "activeAnimations": 252,
-      "activeTransformAnimations": 197,
+      "maxLongTaskMs": 54,
+      "activeAnimations": 247,
+      "activeTransformAnimations": 193,
       "activeTransformTargets": [
-        "div.easter-egg-transition.reveal-step-100",
         "div.neural-node.neural-node--1",
         "div.neural-node.neural-node--2",
         "div.neural-node.neural-node--3",
@@ -109,8 +108,6 @@
         "div.neural-node.neural-node--5",
         "article.telemetry-card.featured-card",
         "article.telemetry-card",
-        "article.dna-layer.dna-layer--cyan",
-        "article.dna-layer.dna-layer--teal",
         "article.dna-layer.dna-layer--white",
         "article.philosophy-card",
         "article.numbers-card",
@@ -120,27 +117,26 @@
         "div.cw-bg-nebula.cw-bg-nebula-3",
         "div.orb-glow.orb-glow-outer",
         "div.orb-glow.orb-glow-inner",
-        "div.orb-ring.orb-ring-1"
+        "div.orb-ring.orb-ring-1",
+        "div.orb-radar",
+        "svg.orb-circular-text",
+        "div.orb-core-icon"
       ],
       "largestLayoutShifts": [
         {
           "value": 0,
           "sources": [
-            "div.eq-bar",
-            "div.eq-bar",
-            "div.eq-bar",
-            "div.eq-bar",
             "div.eq-bar"
           ]
         },
         {
           "value": 0,
           "sources": [
-            "span.label-version"
+            "div.eq-bar"
           ]
         }
       ],
-      "scrollHeight": 27525
+      "scrollHeight": 27481
     },
     {
       "route": "/projects/music-player",
@@ -153,7 +149,7 @@
       "activeTransformAnimations": 0,
       "activeTransformTargets": [],
       "largestLayoutShifts": [],
-      "scrollHeight": 15047
+      "scrollHeight": 15003
     },
     {
       "route": "/projects/saas-data-control",
@@ -166,7 +162,7 @@
       "activeTransformAnimations": 0,
       "activeTransformTargets": [],
       "largestLayoutShifts": [],
-      "scrollHeight": 17018
+      "scrollHeight": 16974
     },
     {
       "route": "/projects/english-tutor",
@@ -179,7 +175,7 @@
       "activeTransformAnimations": 0,
       "activeTransformTargets": [],
       "largestLayoutShifts": [],
-      "scrollHeight": 15102
+      "scrollHeight": 15058
     },
     {
       "route": "/projects/portfolio-nexus",
@@ -192,7 +188,7 @@
       "activeTransformAnimations": 0,
       "activeTransformTargets": [],
       "largestLayoutShifts": [],
-      "scrollHeight": 26175
+      "scrollHeight": 26131
     }
   ]
 }

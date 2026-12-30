@@ -21,14 +21,18 @@ const Hero = memo(function Hero() {
   const { locale, t, localizeHref } = useTranslation();
 
   useEffect(() => {
-    // Adia a ativação dos trackers pesados usando requestIdleCallback
+    // Skip interactive parallax/mouse layer on touch devices and reduced-motion preferences.
+    const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (isCoarsePointer || prefersReducedMotion) return;
+
     if ("requestIdleCallback" in window) {
       const idleId = requestIdleCallback(() => setShouldActivateEffects(true));
       return () => cancelIdleCallback(idleId);
-    } else {
-      const timeoutId = setTimeout(() => setShouldActivateEffects(true), 500);
-      return () => clearTimeout(timeoutId);
     }
+
+    const timeoutId = setTimeout(() => setShouldActivateEffects(true), 500);
+    return () => clearTimeout(timeoutId);
   }, []);
 
   useEffect(() => {
@@ -38,7 +42,17 @@ const Hero = memo(function Hero() {
   }, []);
 
   const scrollToProjects = useCallback(() => {
-    lenis?.scrollTo("#selected-projects", {
+    const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (isCoarsePointer || prefersReducedMotion || !lenis) {
+      document.querySelector("#selected-projects")?.scrollIntoView({
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
+      return;
+    }
+
+    lenis.scrollTo("#selected-projects", {
       duration: 1.8,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     });
@@ -127,8 +141,8 @@ const Hero = memo(function Hero() {
         </div>
       </div>
 
-      {/* 4. Positioning Subtitle */}
-      <div className="mt-fluid-gap-sm max-w-[56ch] animate-hero-text">
+      {/* 4. Positioning Subtitle (mobile LCP element — keep free of initial transform animation) */}
+      <div className="mt-fluid-gap-sm max-w-[56ch]">
         <p className="text-sm leading-relaxed text-zinc-400 sm:text-base md:text-lg font-light">
           {t("hero.subtitle")}
         </p>

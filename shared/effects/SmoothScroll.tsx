@@ -21,8 +21,10 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
         refreshFrameRef.current = requestAnimationFrame(() => {
             refreshFrameRef.current = null;
 
-            // Pins alteram a altura da pagina durante o refresh do ScrollTrigger.
-            ScrollTrigger.refresh();
+            // Avoid forced style/layout work when no ScrollTriggers are registered (e.g. initial Home paint).
+            if (ScrollTrigger.getAll().length > 0) {
+                ScrollTrigger.refresh();
+            }
             lenisRef.current?.lenis?.resize();
         });
     }, []);
@@ -55,36 +57,75 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     useEffect(() => {
         window.history.scrollRestoration = "manual";
 
+        const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+        const usesSmoothTicker = !shouldReduceMotion && !isCoarsePointer;
+        let idleId: number | null = null;
+        let fallbackTimer: ReturnType<typeof setTimeout> | null = null;
+
         function update(time: number) {
             lenisRef.current?.lenis?.raf(time * 1000);
-            ScrollTrigger.update();
+            if (ScrollTrigger.getAll().length > 0) {
+                ScrollTrigger.update();
+            }
         }
 
-        gsap.ticker.add(update);
-        gsap.ticker.lagSmoothing(0);
+        if (usesSmoothTicker) {
+            gsap.ticker.add(update);
+            gsap.ticker.lagSmoothing(0);
+        }
 
-        const handleLoad = () => refreshScrollMeasurements();
+        const handleLoad = () => {
+            if (ScrollTrigger.getAll().length > 0) {
+                refreshScrollMeasurements();
+            }
+        };
         window.addEventListener("load", handleLoad);
 
-        // O ResizeObserver interno do Lenis observa o documentElement, que pode
-        // manter a mesma caixa mesmo quando o scrollHeight do body muda.
-        const bodyResizeObserver = new ResizeObserver(refreshScrollMeasurements);
+        // Only observe body resize when ScrollTrigger instances need measurement updates.
+        const bodyResizeObserver = new ResizeObserver(() => {
+            if (ScrollTrigger.getAll().length > 0) {
+                refreshScrollMeasurements();
+            }
+        });
         bodyResizeObserver.observe(document.body);
 
-        void document.fonts?.ready.then(refreshScrollMeasurements);
-        refreshScrollMeasurements();
+        void document.fonts?.ready.then(() => {
+            if (ScrollTrigger.getAll().length > 0) {
+                refreshScrollMeasurements();
+            }
+        });
+
+        // Defer initial refresh off the critical paint path so LCP is never blocked.
+        const scheduleDeferredRefresh = () => {
+            if (ScrollTrigger.getAll().length > 0) {
+                refreshScrollMeasurements();
+            }
+        };
+        if ("requestIdleCallback" in window) {
+            idleId = window.requestIdleCallback(scheduleDeferredRefresh);
+        } else {
+            fallbackTimer = globalThis.setTimeout(scheduleDeferredRefresh, 300);
+        }
 
         return () => {
-            gsap.ticker.remove(update);
+            if (usesSmoothTicker) {
+                gsap.ticker.remove(update);
+            }
             window.removeEventListener("load", handleLoad);
             bodyResizeObserver.disconnect();
 
+            if (idleId !== null && "cancelIdleCallback" in window) {
+                window.cancelIdleCallback(idleId);
+            }
+            if (fallbackTimer !== null) {
+                globalThis.clearTimeout(fallbackTimer);
+            }
             if (refreshFrameRef.current !== null) {
                 cancelAnimationFrame(refreshFrameRef.current);
                 refreshFrameRef.current = null;
             }
         };
-    }, [refreshScrollMeasurements]);
+    }, [refreshScrollMeasurements, shouldReduceMotion]);
 
     useEffect(() => {
         const resetFrame = requestAnimationFrame(() => {
@@ -95,9 +136,10 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
                 window.scrollTo(0, 0);
             }
 
-            // Força o GSAP a esquecer os cálculos da página anterior e mapear a nova
-            ScrollTrigger.clearScrollMemory();
-            refreshScrollMeasurements();
+            if (ScrollTrigger.getAll().length > 0) {
+                ScrollTrigger.clearScrollMemory();
+                refreshScrollMeasurements();
+            }
         });
 
         return () => cancelAnimationFrame(resetFrame);
