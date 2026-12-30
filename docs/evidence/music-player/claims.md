@@ -1,35 +1,18 @@
-# Music Player Claims
+# Music Player Claims (OHÙN)
 
-Este arquivo detalha os claims públicos permitidos para o case Music Player enquanto as evidências técnicas completas ainda não foram anexadas.
+Este arquivo registra os claims públicos permitidos para o case **OHÙN · Music Player Premium**, atualizado em **2026-12-30** com base no README oficial fornecido pelo responsável.
+
+> **Nota de rigor:** afirmações vindas do README de outro repositório permanecem como **`Observed` (README-reported)** neste repositório até que links verificáveis (CI, commits ou artefatos de release) sejam anexados.
 
 | Claim | Estado | Evidência atual | Uso público |
 |---|---|---|---|
-| Player Flutter com direção local-first | Designed | Conteúdo do case e roadmap | Pode aparecer como direção arquitetural. |
-| Biblioteca, playlists, favoritos, recentes e fila como centro da experiência | Designed | Conteúdo visível do case | Pode aparecer como proposta de produto. |
-| Persistência local com SQLite | Designed | Conteúdo do case e roadmap | Pode aparecer como decisão técnica se confirmado pelo README/código do projeto original. |
-| Separação por responsabilidades: UI, fila, sessão de áudio, armazenamento, capas, widgets e importação | Designed | Conteúdo do case | Pode aparecer como arquitetura planejada/desenhada. |
-| Background audio e controles nativos | Designed | Conteúdo do case | Usar como prioridade de arquitetura, não garantia universal. |
-| Gapless/crossfade | Target | Dependente de plataforma/pipeline | Publicar apenas como capacidade condicionada ou plano de validação. |
-| Integração com DAC/dispositivos externos | Target | Verificação específica pendente | Não publicar como garantia. |
-| Bit-perfect | Target | Evidência pendente | Não publicar como resultado. |
-| Cold start, FPS, memória ou bateria | Target | Benchmark/profiling pendente | Não publicar números. |
-| Lifecycle resiliente | Designed / Target | Roadmap exige testes de dispose, listeners e callbacks | Usar linguagem moderada até anexar testes. |
-
-## Linguagem Recomendada
-
-Usar:
-
-- "player local-first orientado a biblioteca pessoal";
-- "arquitetura pensada para estado de reprodução, fila e persistência local";
-- "controles nativos e background audio tratados como superfícies críticas";
-- "gapless e DAC externo tratados como validações de plataforma";
-- "performance medida antes de virar claim público".
-
-Evitar:
-
-- "bit-perfect garantido";
-- "zero latência";
-- "gapless perfeito em qualquer dispositivo";
-- "compatibilidade garantida com DAC USB";
-- "performance AAA comprovada";
-- "lifecycle sem vazamentos".
+| Identidade cross-platform **OHÙN** (`Phase 3C.5`) em Flutter/Dart local-first | Observed | README fornecido em 2026-12-30 | Pode aparecer como identidade e arquitetura do produto. |
+| Stack: `just_audio`, `audio_service`, `audio_session`, `sqflite` (schema v32), `Provider`, `home_widget`, `shelf`/`mime` | Observed | README fornecido em 2026-12-30 | Pode aparecer como stack do projeto. |
+| Fronteira única `AppAudioHandler` para playback em produção e histórico certificado (`v30`) | Observed | README fornecido em 2026-12-30 | Pode aparecer como decisão central de arquitetura. |
+| Fases `2.5.0 RC`, `3B` (Playback Utilities), `3.1` (Listening History), `3.2` (recomendações determinísticas), `3.3` (letras offline `.lrc/.txt`, v31) e `3.4` (Enriched Metadata, v32) fechadas | Observed | README reporta 1.590 testes Flutter, `flutter analyze` limpo, gate de 1.000 faixas, builds release Android/Web/Windows e matrizes físicas Samsung/ASUS A–G | Publicar explicitamente como reportado via README; promover para `Verified` ao anexar links externos de CI/release. |
+| DSP Core (`True-Peak Limiter` e `Analyzer`) com limites `PASS_WITH_LIMITATION` | Observed | README fornecido em 2026-12-30 | Publicar preservando os limites documentados. |
+| 140 perfis AutoEQ OPRA empacotados (`3.5A–C`); integração runtime `3.5D` pendente | Observed / Designed | README fornecido em 2026-12-30 | Publicar como empacotado, ainda fora do runtime final. |
+| Letras remotas (`3.3D1` / BYOK) | Target / Desabilitado | README mantém provedores remotos desabilitados aguardando termos escritos | Explicitar que está desabilitado. |
+| Builds nativos iOS/macOS/Linux | Target / Host-gated | README indica gate de ambiente host | Explicitar como host-gated. |
+| Smart DJ (`3.6`), personal analytics (`3.7`) e lançamento comercial Android (`Phase 4`) | Target | README lista como próximas entregas | Publicar apenas como próximos passos. |
+| Bit-perfect garantido, DAC universal ou métricas de cold start/FPS | Target | Sem artefato de benchmark anexado | Não publicar garantias nem números. |

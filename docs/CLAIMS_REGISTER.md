@@ -22,16 +22,16 @@ Estados permitidos:
 | `output: "export"` sem dependências 3D não utilizadas | Verified | `three`, `@react-three/fiber` e `@react-three/drei` removidos em 2026-12-30; `public/` reduzido para 1,62 MiB (32 arquivos) após remoção de 4 vídeos não referenciados (~90,05 MiB) e SVGs starter | Pode aparecer como higiene de bundle/artefato estático. |
 | Lighthouse Performance >= 95 na home (mobile e desktop) | Observed (aguardando arquivo JSON 3× CLI pós-`8b8ea57` para `Verified`) | Desktop pós-deploy (2026-12-08, JSON): `100 / LCP 0.6 s`. Mobile pós-`8b8ea57` (2026-12-30, Lighthouse 13.6.0 DevTools compartilhado pelo responsável): `100 / LCP 1.1 s / FCP 1.1 s / TBT 80 ms / CLS 0 / SI 1.1 s`. Detalhes em `docs/evidence/portfolio-nexus/lighthouse.md` | Limitar claims à rota, data e perfil medidos; promover para `Verified` após arquivar os JSONs 3× CLI mobile + 1× desktop. |
 
-## Music Player
+## Music Player (OHÙN)
 
 | Claim | Estado | Evidência atual | Uso público recomendado |
 |---|---|---|---|
-| Projeto descrito como player local-first | Designed | Conteúdo do case e README fornecido como base | Pode aparecer como orientação arquitetural. |
-| Foco em alta fidelidade e controle do pipeline de áudio | Designed | Conteúdo do case e roadmap | Usar linguagem de arquitetura/foco, não garantia absoluta. |
-| Reprodução gapless | Designed | Roadmap indica dependência do pipeline/plataforma | Publicar como suporte preparado ou capacidade condicionada. |
-| Integração com DAC/dispositivos externos | Target | Roadmap e `docs/evidence/music-player/performance.md` pedem verificação específica | Não publicar como garantia sem evidência de teste. |
-| Bit-perfect garantido | Target | `docs/evidence/music-player/claims.md` mantém como evidência pendente | Não publicar como resultado. |
-| Cold start ou FPS específicos | Target | `docs/evidence/music-player/performance.md` define a evidência pendente | Não publicar números. |
+| Player Flutter/Dart local-first com identidade OHÙN (`Phase 3C.5`), `just_audio` / `audio_service` / `audio_session`, SQLite (`sqflite`), `Provider`, `home_widget`, `shelf`/`mime` | Observed (reportado via README do OHÙN em 2026-12-30) | README fornecido pelo responsável; artefato externo/CI ainda não linkado neste repositório | Pode aparecer como stack e arquitetura implementada (atribuindo ao checkpoint do README até anexar link de CI/repo). |
+| Fases `2.5.0 RC`, `3A/3B` (Playback Utilities), `3.1` (Listening History, v30), `3.2` (recomendações determinísticas), `3.3` (letras offline `.lrc/.txt`, v31) e `3.4` (Enriched Metadata, v32) fechadas | Observed (reportado via README do OHÙN em 2026-12-30) | README indica suíte de 1.590 testes Flutter, `flutter analyze` limpo, gate de 1.000 faixas, builds release Android/Web/Windows e matrizes físicas Samsung/ASUS A–G | Publicar com atribuição clara ao README/checkpoint; promover para `Verified` quando logs/links de CI forem anexados. |
+| Fronteira única `AppAudioHandler` para playback e sessões certificadas; limites `PASS_WITH_LIMITATION` em True-Peak Limiter e Analyzer | Observed (reportado via README do OHÙN) | README fornecido pelo responsável | Usar com linguagem precisa mantendo limites DSP explícitos. |
+| 140 perfis AutoEQ OPRA empacotados (`3.5A–C`) aguardando integração runtime (`3.5D`) | Observed / Designed | README fornecido pelo responsável | Publicar como subconjunto empacotado, ainda não ativo em runtime. |
+| Letras remotas (Musixmatch/LyricFind) e builds nativos iOS/macOS/Linux | Target / Desabilitado (licença pendente / host-gated) | README confirma provedores remotos desabilitados (`3.3D1`) e builds nativos Apple/Linux host-gated | Não publicar como ativo. |
+| Bit-perfect garantido, integração DAC universal ou números de cold start / FPS | Target | `docs/evidence/music-player/performance.md` e `claims.md` | Não publicar garantias nem números de benchmark sem artefato. |
 
 ## SaaS Data Control
 

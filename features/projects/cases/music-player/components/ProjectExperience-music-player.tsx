@@ -1,6 +1,4 @@
 import CinematicHero from "../section/CinematicHero/CinematicHero";
-import DeviceReveal from "../section/DeviceReveal/DeviceReveal";
-import StorytellingSection from "../section/StorytellingSection/StorytellingSection";
 import AudioImmersion from "../section/AudioImmersion/AudioImmersion";
 import PerformanceSection from "../section/PerformanceSection/PerformanceSection";
 import ArchitectureShowcase from "../section/ArchitectureShowcase/ArchitectureShowcase";
@@ -16,10 +14,6 @@ export default function ProjectExperience() {
       <CinematicHero />
 
       <CaseStudySummary slug="music-player" />
-
-      <DeviceReveal />
-
-      <StorytellingSection />
 
       <AudioImmersion />
 

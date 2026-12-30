@@ -58,8 +58,8 @@
     "goToSlide": "Ir al slide",
     "items": {
       "music-player": {
-        "cardDescription": "Player local-first para bibliotecas personales, playback resiliente y una experiencia de escucha pulida.",
-        "description": "Explora el caso Music Player: un player Flutter local-first enfocado en biblioteca propia, cola resiliente, controles nativos y disciplina de release."
+        "cardDescription": "OHÙN: reproductor Flutter local-first con SQLite v32, frontera AppAudioHandler y gates de release documentados.",
+        "description": "Explora el caso OHÙN (Music Player Premium): un reproductor Flutter local-first con SQLite v32, letras offline, metadatos enriquecidos, límites DSP y validación física Android."
       },
       "saas-data-control": {
         "cardDescription": "Plataforma de tareas Java/Spring con sesiones seguras, datos por usuario y reportes.",
@@ -86,6 +86,10 @@
     "evidence": "Evidencia",
     "result": "Resultado",
     "status": "Estado",
+    "maturityHeading": "Madurez de entrega por eje",
+    "maturityImplementation": "Implementación",
+    "maturityTesting": "Tests y CI",
+    "maturityEvidence": "Evidencia pública",
     "technicalProofCta": "Explorar prueba técnica"
   },
   "stack": {

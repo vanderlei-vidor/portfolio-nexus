@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDownRight, CheckCircle2, CircleDotDashed } from "lucide-react";
+import { ArrowDownRight, CheckCircle2, CircleDotDashed, ShieldCheck } from "lucide-react";
 import { caseStudySummaries } from "../case-study-summaries";
 import type { ProjectSlug } from "../registry";
 import { useTranslation } from "@/shared/i18n/useTranslation";
@@ -13,6 +13,13 @@ export default function CaseStudySummary({ slug }: CaseStudySummaryProps) {
   const { locale, t } = useTranslation();
   const summary = caseStudySummaries[locale][slug];
   const isVerified = summary.statusTone === "verified";
+  const isPartial = summary.statusTone === "partial";
+  const statusColorClass = isVerified
+    ? "text-emerald-300"
+    : isPartial
+      ? "text-cyan-300"
+      : "text-amber-200";
+  const maturity = "maturity" in summary ? summary.maturity : undefined;
 
   const details = [
     { label: t("caseSummary.keyDecision"), value: summary.keyDecision, span: "md:col-span-6" },
@@ -87,9 +94,11 @@ export default function CaseStudySummary({ slug }: CaseStudySummaryProps) {
             <dt className="font-mono text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-zinc-500">
               {t("caseSummary.status")}
             </dt>
-            <dd className={`mt-4 flex items-start gap-2.5 text-sm font-semibold leading-6 ${isVerified ? "text-emerald-300" : "text-amber-200"}`}>
+            <dd className={`mt-4 flex items-start gap-2.5 text-sm font-semibold leading-6 ${statusColorClass}`}>
               {isVerified ? (
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              ) : isPartial ? (
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               ) : (
                 <CircleDotDashed className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               )}
@@ -109,6 +118,26 @@ export default function CaseStudySummary({ slug }: CaseStudySummaryProps) {
             </div>
           ))}
         </dl>
+
+        {maturity && (
+          <div
+            className="mt-4 grid gap-3 md:grid-cols-3"
+            aria-label={t("caseSummary.maturityHeading")}
+          >
+            {[
+              { label: t("caseSummary.maturityImplementation"), value: maturity.implementation },
+              { label: t("caseSummary.maturityTesting"), value: maturity.testing },
+              { label: t("caseSummary.maturityEvidence"), value: maturity.publicEvidence },
+            ].map((axis) => (
+              <div key={axis.label} className="premium-surface rounded-2xl p-5 sm:p-6">
+                <p className="font-mono text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-cyan-300/80">
+                  {axis.label}
+                </p>
+                <p className="mt-2.5 text-sm leading-6 text-zinc-200">{axis.value}</p>
+              </div>
+            ))}
+          </div>
+        )}
 
         <a
           href={`#${slug}-technical-proof`}

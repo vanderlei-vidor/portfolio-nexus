@@ -1,6 +1,12 @@
 import type { Locale } from "@/shared/i18n/LanguageContext";
 import type { ProjectSlug } from "./registry";
 
+export interface CaseStudyMaturity {
+  implementation: string;
+  testing: string;
+  publicEvidence: string;
+}
+
 export interface CaseStudySummaryContent {
   role: string;
   stack: readonly string[];
@@ -9,20 +15,26 @@ export interface CaseStudySummaryContent {
   evidence: string;
   result: string;
   status: string;
-  statusTone: "verified" | "designed";
+  statusTone: "verified" | "partial" | "designed";
+  maturity?: CaseStudyMaturity;
 }
 
 export const caseStudySummaries = {
   en: {
     "music-player": {
-      role: "Product engineering · Flutter mobile",
-      stack: ["Flutter", "Dart", "SQLite", "Native media APIs"],
-      challenge: "Keep personal libraries, playback state and everyday controls reliable without hiding platform limits behind the interface.",
-      keyDecision: "Treat queue state, audio sessions, local persistence and native controls as separate responsibilities around a local-first core.",
-      evidence: "The case UI, architecture notes and lifecycle/performance plans document the direction; platform-specific audio claims remain validation targets.",
-      result: "A focused player concept organized around library ownership, recoverable state and a disciplined path to release evidence.",
-      status: "Designed · validation in progress",
-      statusTone: "designed",
+      role: "Product engineering · Flutter (OHÙN)",
+      stack: ["Flutter", "Dart", "just_audio / audio_service", "SQLite v32", "Provider", "home_widget"],
+      challenge: "Keep personal libraries, queue recovery, listening history, offline lyrics and enriched metadata reliable across mobile and desktop while staying honest about DSP and platform limits.",
+      keyDecision: "Route production playback and certified session tracking once through the authoritative AppAudioHandler boundary, backed by versioned SQLite migrations (v30–v32) and isolated local features.",
+      evidence: "Owner-reported README checkpoint: 1,590 Flutter tests passing, clean flutter analyze, Android/Web/Windows release builds, 1,000-track scale gate and Samsung/ASUS physical A–G matrices (external artifacts pending link attachment).",
+      result: "2.5.0 Audiophile UX is release-candidate eligible under the OHÙN identity. Phases 3A/3B/3C.5 and 3.1–3.4 closed; Phase 3.5A–C packaged 140 OPRA AutoEQ profiles ahead of 3.5D runtime integration.",
+      status: "Implemented · Phases 3.1–3.4 closed (README-reported)",
+      statusTone: "partial",
+      maturity: {
+        implementation: "2.5.0 RC + Phases 3.1–3.4 closed · 3.5D next · remote lyrics disabled",
+        testing: "1,590 Flutter tests · clean analyze · Samsung/ASUS A–G physical matrices",
+        publicEvidence: "Reported via OHÙN README · iOS/macOS/Linux native builds host-gated",
+      },
     },
     "saas-data-control": {
       role: "Backend & product engineering",
@@ -57,14 +69,19 @@ export const caseStudySummaries = {
   },
   pt: {
     "music-player": {
-      role: "Engenharia de produto · Mobile Flutter",
-      stack: ["Flutter", "Dart", "SQLite", "APIs nativas de mídia"],
-      challenge: "Manter bibliotecas pessoais, estado de reprodução e controles cotidianos confiáveis sem esconder limites da plataforma atrás da interface.",
-      keyDecision: "Tratar fila, sessão de áudio, persistência local e controles nativos como responsabilidades separadas ao redor de um núcleo local-first.",
-      evidence: "A interface do case, as notas de arquitetura e os planos de lifecycle/performance documentam a direção; claims específicos de áudio continuam como metas de validação.",
-      result: "Um conceito de player focado em propriedade da biblioteca, estado recuperável e um caminho disciplinado até evidências de release.",
-      status: "Designed · validação em andamento",
-      statusTone: "designed",
+      role: "Engenharia de produto · Flutter (OHÙN)",
+      stack: ["Flutter", "Dart", "just_audio / audio_service", "SQLite v32", "Provider", "home_widget"],
+      challenge: "Manter bibliotecas pessoais, recuperação de fila, histórico certificado, letras offline e metadados enriquecidos confiáveis entre mobile e desktop sem esconder limites de DSP e plataforma.",
+      keyDecision: "Integrar playback de produção e rastreamento certificado de sessão uma única vez na fronteira autoritativa AppAudioHandler, com migrações SQLite versionadas (v30–v32) e módulos locais isolados.",
+      evidence: "Checkpoint reportado no README do OHÙN: 1.590 testes Flutter passando, flutter analyze limpo, builds release Android/Web/Windows, gate de 1.000 faixas e matrizes físicas Samsung/ASUS A–G (artefatos externos pendentes de link).",
+      result: "Escopo 2.5.0 Audiophile UX elegível a release candidate sob a identidade OHÙN. Fases 3A/3B/3C.5 e 3.1–3.4 fechadas; 3.5A–C empacotaram 140 perfis AutoEQ OPRA antes da integração 3.5D.",
+      status: "Implementado · Fases 3.1–3.4 fechadas (reportado via README)",
+      statusTone: "partial",
+      maturity: {
+        implementation: "2.5.0 RC + Fases 3.1–3.4 fechadas · 3.5D na fila · letras remotas desabilitadas",
+        testing: "1.590 testes Flutter · analyze limpo · matrizes físicas Samsung/ASUS A–G",
+        publicEvidence: "Documentado via README do OHÙN · builds iOS/macOS/Linux host-gated",
+      },
     },
     "saas-data-control": {
       role: "Engenharia de backend e produto",
@@ -99,14 +116,19 @@ export const caseStudySummaries = {
   },
   es: {
     "music-player": {
-      role: "Ingeniería de producto · Mobile Flutter",
-      stack: ["Flutter", "Dart", "SQLite", "APIs nativas de medios"],
-      challenge: "Mantener bibliotecas personales, estado de reproducción y controles cotidianos confiables sin ocultar los límites de la plataforma detrás de la interfaz.",
-      keyDecision: "Tratar cola, sesión de audio, persistencia local y controles nativos como responsabilidades separadas alrededor de un núcleo local-first.",
-      evidence: "La interfaz del caso, las notas de arquitectura y los planes de lifecycle/performance documentan la dirección; los claims específicos de audio siguen como metas de validación.",
-      result: "Un concepto de player centrado en propiedad de biblioteca, estado recuperable y un camino disciplinado hacia evidencias de release.",
-      status: "Designed · validación en curso",
-      statusTone: "designed",
+      role: "Ingeniería de producto · Flutter (OHÙN)",
+      stack: ["Flutter", "Dart", "just_audio / audio_service", "SQLite v32", "Provider", "home_widget"],
+      challenge: "Mantener bibliotecas personales, recuperación de cola, historial certificado, letras offline y metadatos enriquecidos confiables entre móvil y escritorio sin ocultar límites de DSP ni plataforma.",
+      keyDecision: "Integrar reproducción en producción y registro certificado de sesión una sola vez en la frontera autoritativa AppAudioHandler, con migraciones SQLite versionadas (v30–v32) y módulos locales aislados.",
+      evidence: "Checkpoint reportado en el README de OHÙN: 1.590 tests Flutter aprobados, flutter analyze limpio, builds release Android/Web/Windows, gate de 1.000 pistas y matrices físicas Samsung/ASUS A–G (artefactos externos pendientes de enlace).",
+      result: "Alcance 2.5.0 Audiophile UX elegible a release candidate bajo la identidad OHÙN. Fases 3A/3B/3C.5 y 3.1–3.4 cerradas; 3.5A–C empaquetaron 140 perfiles AutoEQ OPRA antes de la integración 3.5D.",
+      status: "Implementado · Fases 3.1–3.4 cerradas (reportado vía README)",
+      statusTone: "partial",
+      maturity: {
+        implementation: "2.5.0 RC + Fases 3.1–3.4 cerradas · 3.5D siguiente · letras remotas deshabilitadas",
+        testing: "1.590 tests Flutter · analyze limpio · matrices físicas Samsung/ASUS A–G",
+        publicEvidence: "Documentado vía README de OHÙN · builds iOS/macOS/Linux host-gated",
+      },
     },
     "saas-data-control": {
       role: "Ingeniería de backend y producto",
