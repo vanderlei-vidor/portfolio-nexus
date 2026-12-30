@@ -1,8 +1,8 @@
 # Lighthouse Evidence — Portfolio Nexus
 
-> **Status:** Sprint 7 is in progress; post-deploy mobile LCP remains above target
+> **Status:** Sprint 7 in progress — post-`8b8ea57` mobile DevTools run reached 100/100/100/100 (LCP 1.1 s); 3× CLI JSON archive pending for formal gate closure
 > **Escopo:** Métricas de Lighthouse, diagnóstico LCP e auditoria de produção
-> **Última Execução:** 2026-12-08
+> **Última Execução:** 2026-12-30
 
 ---
 
@@ -100,3 +100,17 @@ Lighthouse CLI 13.5.0 executado duas vezes no perfil mobile e uma vez no desktop
 - O candidato a LCP em mobile é o subtítulo do Hero (`p.text-sm`). Ainda não há causa raiz confirmada para a diferença frente à medição pré-deploy de 1.689 s; não atribuir a regressão às mudanças de SEO sem evidência causal.
 - Após o deploy, `robots.txt` e sitemap respondem HTTP 200 e usam `https://portfolio-nexus-six.vercel.app`; canonical e imagem social respondem no domínio. Os previews reais nas plataformas sociais foram validados conforme `docs/evidence/portfolio-nexus/validation.md`.
 - A medição Lighthouse cobre apenas a home em ambiente controlado; os testes físicos, o recebimento do e-mail e a coleta de Analytics estão registrados separadamente em `docs/evidence/portfolio-nexus/validation.md`.
+
+## 8. Revalidação pós-cirurgias LCP (`8b8ea57`) — 2026-12-30
+
+Após o diagnóstico causal de `elementRenderDelay` (`gsap` / `ScrollTrigger.refresh()` executando no mount global via `SmoothScroll.tsx` e animação de `transform` no elemento LCP mobile em `Hero.tsx`), foram aplicadas as Cirurgias #1 e #2 no commit `8b8ea57`.
+
+Medição Lighthouse 13.6.0 (DevTools, perfil mobile) compartilhada pelo responsável para `https://portfolio-nexus-six.vercel.app/`:
+
+| Perfil | Performance | Accessibility | Best Practices | SEO | FCP | LCP | TBT | CLS | Speed Index | TTI |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Mobile (Lighthouse 13.6.0, DevTools) | **100** | **100** | **100** | **100** | 1.1 s (`1071 ms`) | **1.1 s (`1071 ms`)** | 80 ms (`84 ms`) | **0** | 1.1 s (`1082 ms`) | 2.6 s (`2620 ms`) |
+
+- O `LCP` caiu de `3.3–3.5 s` (2026-12-08) para **`1.1 s`** (igual ao `FCP`, eliminando o atraso de renderização no elemento LCP).
+- Esta seção foi transcrita do resultado DevTools compartilhado pelo responsável; para promover o gate a `Verified` com artefato reproduzível no repositório, resta arquivar 3 execuções consecutivas de Lighthouse CLI (JSON) mobile + 1 desktop.
+- Proteção contra regressão adicionada via `scripts/check-bundle-budget.mjs` (`npm run check:budget`) no CI (baseline Home gzip: JS `335.7 KiB` / limite `360 KiB`; CSS `16.8 KiB` / limite `24 KiB`).

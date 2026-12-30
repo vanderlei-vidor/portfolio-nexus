@@ -80,6 +80,9 @@ jobs:
       - name: Preserve Next.js assets on GitHub Pages
         run: touch out/.nojekyll
 
+      - name: Check Home Bundle Budget
+        run: npm run check:budget
+
       - name: Upload Static Export for E2E
         uses: actions/upload-artifact@v7
         with:

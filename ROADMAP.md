@@ -34,7 +34,7 @@ Valores conferidos diretamente no repositório em **2026-12-26** (atualizado ap�
 | **Assets em `public/`** | **1,62 MiB (32 arquivos)** após remoção dos 4 vídeos não referenciados (~90,05 MiB), `models/` vazio e 5 SVGs starter. `textures/noise-webp.webp` (807 KB) **usado em 7 componentes** — candidato a otimização futura, não órfão | `public/` |
 | **Export estático local** | 32 arquivos HTML em `out/` (inclui fallback `404` / `_not-found`), rotas `(default)` + `/en`, `/pt`, `/es` | `out/` e `app/` |
 | **Testes automatizados** | Vitest: 3 arquivos / 12 testes (`it`); Playwright: 5 specs (`a11y-audit` em 6 rotas, `cross-browser-smoke` em Chromium/Firefox/WebKit/iPhone 14, `core-journeys`, `keyboard-navigation`, `seo-release-gate`) | `shared/`, `features/`, `e2e/` |
-| **Lighthouse pós-deploy (Vercel — Home)** | Desktop: `100` · LCP `0.6 s` · TBT `0 ms` · CLS `0`<br>Mobile: `91` · LCP `3.5 s` (rerun `3.3 s`) · FCP `1.1 s` · TBT `110 ms` · CLS `0` · **`TTFB 70 ms` · `elementRenderDelay 896 ms`** | `docs/evidence/portfolio-nexus/lighthouse-release-production-postdeploy-*.report.json` |
+| **Lighthouse pós-deploy (Vercel — Home)** | Desktop (2026-12-08, JSON): `100` · LCP `0.6 s` · TBT `0 ms` · CLS `0`<br>Mobile pós-`8b8ea57` (2026-12-30, DevTools 13.6.0): **`100` · FCP `1.1 s` · LCP `1.1 s` · TBT `80 ms` · CLS `0` · SI `1.1 s`** *(baseline anterior: 91 / LCP 3.3–3.5 s)* | `docs/evidence/portfolio-nexus/lighthouse.md` |
 | **Documentação e segurança** | `README.md`, `LICENSE` (MIT), `CLAIMS_REGISTER.md` (35 rotas) e `ADR-0006` (dual-deploy) sincronizados; pendentes `vercel.json`, `.github/dependabot.yml` e `SECURITY.md` (Trilha 4) | Raiz e `docs/` |
 | **Design System** | `shared/design-system/tokens.ts` ativo; `shared/ui/` possui 2 arquivos (`index.ts`, `LanguageSwitcher.tsx`) | `shared/` |
 
@@ -92,10 +92,10 @@ Cada trilha é pequena, reversível e tem critério binário de conclusão (*Def
 
 O JSON bruto pós-deploy mostra **`TTFB = 70 ms`**, **`unused JS ≈ 20 KiB`** e **`elementRenderDelay = 896 ms`**. O gargalo atual está no **atraso de renderização no cliente** (caminho crítico do `Hero`, fontes, hidratação e camada global em `shared/effects/AppRuntime.tsx`), não em rede ou mídia.
 
-- [ ] **2.1 Diagnóstico causal:** capturar Performance Trace da home mobile emulada (CPU 4x / Slow 4G) identificando exatamente o que bloqueia o paint do elemento LCP (`p.text-sm` do Hero) pelos `896 ms` de `elementRenderDelay`.
-- [ ] **2.2 Correção cirúrgica:** atacar apenas o gargalo comprovado pelo trace (ex.: atraso de animação/hidratação, fontes, provedores ou CSS crítico), mantendo `prefers-reduced-motion` e acessibilidade intactos.
-- [ ] **2.3 Budget de regressão no CI:** adicionar checagem automatizada de tamanho máximo de JS/CSS crítico por rota no export estático (evitando crescimento silencioso de bundle em PRs futuros).
-- [ ] **2.4 Revalidação com múltiplas execuções:** rodar **3 execuções consecutivas** de Lighthouse CLI mobile + 1 desktop pós-deploy na URL canônica (Vercel) e salvar os JSONs em `docs/evidence/portfolio-nexus/`.
+- [x] **2.1 Diagnóstico causal:** causa raiz confirmada via JSONs brutos (`gsap` / `ScrollTrigger.refresh()` no mount global de `SmoothScroll.tsx` consumindo `1152–1185 ms` de main thread no mobile + `.animate-hero-text` no elemento LCP `<p>` do Hero).
+- [x] **2.2 Correção cirúrgica (`8b8ea57`):** ticker GSAP/Lenis restrito a `!touch && !reduced-motion`, `ScrollTrigger.refresh()` protegido por `getAll().length > 0` e adiado via `requestIdleCallback`, `HeroInteractiveLayer` desativado em touch/reduced-motion e `.animate-hero-text` removido do subtítulo LCP. Mobile DevTools pós-deploy subiu para **`100 / LCP 1.1 s / CLS 0`**.
+- [x] **2.3 Budget de regressão no CI:** [`scripts/check-bundle-budget.mjs`](./scripts/check-bundle-budget.mjs) (`npm run check:budget`) integrado ao `.github/workflows/ci.yml` (Home gzip: JS ≤ `360 KiB`, CSS ≤ `24 KiB`).
+- [ ] **2.4 Revalidação com artefatos JSON:** arquivar **3 execuções consecutivas** de Lighthouse CLI mobile + 1 desktop pós-deploy em `docs/evidence/portfolio-nexus/` para promover o claim a `Verified`.
 
 **Definition of Done (Trilha 2):**
 - **Mobile (mediana das 3 execuções pós-deploy):** `LCP ≤ 2.5 s`, `CLS ≤ 0.05`, `TBT ≤ 200 ms`, `Accessibility = 100`.
@@ -153,8 +153,8 @@ Decisão consciente para manter foco, velocidade e qualidade de engenharia:
 | Trilha | Prioridade | Risco de Regressão | Gate Principal | Status |
 | :--- | :---: | :---: | :--- | :---: |
 | **Sprints 0–6 (Fundação, Evidências, UX, Tokens, QA/a11y)** | — | — | CI + E2E + validação física iOS/Android | **Concluído** |
-| **Trilha 1 — Higiene, Assets & Coerência Docs** | P0 | Médio (assets/deps) | PRs isolados + Dual-Deploy Gate (Vercel + GH Pages) | **Próxima** |
-| **Trilha 2 — LCP Mobile (`elementRenderDelay`)** | P0 | Baixo–Médio | 3× Lighthouse mobile pós-deploy (mediana ≤ 2.5 s) + bundle budget | **Pendente** |
+| **Trilha 1 — Higiene, Assets & Coerência Docs** | P0 | Baixo | PRs isolados + Dual-Deploy Gate (Vercel + GH Pages) | **Concluída (`e55f040`)** *(itens opcionais: `react-icons` / `framer-motion`)* |
+| **Trilha 2 — LCP Mobile (`elementRenderDelay`)** | P0 | Baixo | 3× Lighthouse CLI mobile + bundle budget no CI | **Quase fechada (`8b8ea57`)** *(DevTools: 100 / LCP 1.1 s; resta arquivar 3× JSON CLI)* |
 | **Trilha 3 — Prova nos Cases (3 eixos + links)** | P1 | Baixo | Paridade EN/PT/ES + E2E + `CLAIMS_REGISTER.md` | **Pendente** |
 | **Trilha 4 — Segurança & Manutenção (Headers/Dependabot)** | P1 | Médio (CSP) | Preview Vercel + `curl -I` + Analytics/Speed Insights OK | **Pendente** |
 
