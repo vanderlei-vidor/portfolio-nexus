@@ -66,8 +66,8 @@
         "description": "Explora el caso SaaS Data Control: una plataforma de productividad construida alrededor de autenticación, acceso contextual a datos y claridad operacional."
       },
       "english-tutor": {
-        "cardDescription": "Tutor de idiomas con Teacher Brain, LLM local y progresión guiada por pedagogía.",
-        "description": "Explora el caso English Tutor: una experiencia Flutter/FastAPI donde la capa pedagógica decide antes de que el modelo escriba la respuesta."
+        "cardDescription": "AI Polyglot Tutor: pipeline Flutter/FastAPI con Grammar Engine, TeacherBrain y sanitización de salida.",
+        "description": "Explora el caso AI Polyglot Tutor: tutor en Flutter, FastAPI y PostgreSQL para 5 idiomas configurados, con TeacherBrain, política de salida y endpoint LM Studio configurable."
       },
       "portfolio-nexus": {
         "cardDescription": "Ecosistema de casos con Next.js, i18n, SSG y narrativa técnica modular.",

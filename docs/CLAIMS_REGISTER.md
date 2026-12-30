@@ -44,16 +44,16 @@ Estados permitidos:
 | 104 testes automatizados | Target | `docs/evidence/saas-data-control/ci-evidence.md` mantém relatório pendente | Não publicar número sem prova. |
 | 100% de cobertura dos serviços críticos | Target | `docs/evidence/saas-data-control/ci-evidence.md` exige relatório de cobertura | Não publicar. |
 
-## English Tutor
+## English Tutor (AI Polyglot Tutor)
 
 | Claim | Estado | Evidência atual | Uso público recomendado |
 |---|---|---|---|
-| Arquitetura separa decisão pedagógica da geração textual | Designed | Conteúdo do case e roadmap | Pode aparecer como decisão de engenharia. |
-| Teacher Brain determinístico guia regras/progressão antes do LLM | Designed / Target | `docs/evidence/english-tutor/teacher-brain-tests.md` define testes pendentes | Pode aparecer como arquitetura, não como prova validada. |
-| Uso local de LLM quando configurado dessa forma | Designed / Conditional | `docs/evidence/english-tutor/privacy-model.md` exige confirmação do runtime | Usar linguagem condicional. |
-| Reduz dependência do LLM para decisões pedagógicas | Designed | Arquitetura descrita no roadmap | Pode aparecer como mitigação arquitetural. |
-| Zero alucinações gramaticais | Target | `docs/evidence/english-tutor/teacher-brain-tests.md` mantém testes pedagógicos pendentes | Não publicar. |
-| Privacidade absoluta | Target | `docs/evidence/english-tutor/privacy-model.md` mantém matriz real de fluxo de dados pendente | Não publicar. |
+| Arquitetura Flutter + FastAPI + PostgreSQL/SQLAlchemy + `POST /chat` com `GrammarEngine`, `PedagogicalAnalysis`, `TeacherEngine`/`TeacherBrain`, `LM Studio` configurável, `TeacherOutputPolicy` e `Sanitizer` | Observed (arquitetura de backend de 2026-11-15) | README fornecido pelo responsável (`routes/chat.py`, `chat_schemas.py`); artefatos de CI/pytest pendentes | Pode aparecer como arquitetura observada e decisão de engenharia. |
+| Roteamento configurado para 5 idiomas (EN, ES, FR, DE, IT) com cobertura de regras variável | Observed | README fornecido pelo responsável | Publicar deixando claro que a cobertura varia por idioma. |
+| `TeacherBrain` como único decisor pedagógico (`TeacherEngine` apenas coordena) | Observed | README fornecido pelo responsável | Pode aparecer como fronteira de responsabilidade. |
+| Execução local do LLM (`LM_STUDIO_URL`) e STT | Conditional / Target | `docs/evidence/english-tutor/privacy-model.md` e README | Sempre condicionar à configuração de implantação; nunca afirmar que "dados nunca saem do dispositivo". |
+| `SpeechEngine` com diagnóstico acústico independente | Target (pendente no roadmap) | README explícito | Não publicar como medição acústica real; indicar como opcional/pendente. |
+| Zero alucinações gramaticais ou privacidade absoluta | Target | README e `docs/evidence/english-tutor/claims.md` | Não publicar. |
 
 ## Regras de Redação Pública
 

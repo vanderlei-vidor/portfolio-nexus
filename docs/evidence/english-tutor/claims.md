@@ -1,36 +1,14 @@
-# English Tutor Claims
+# English Tutor Claims (AI Polyglot Tutor)
 
-Este arquivo detalha os claims públicos permitidos para o case English Tutor / AI Polyglot Tutor.
+Este arquivo registra os claims públicos permitidos para o case **AI Polyglot Tutor** (rota `/projects/english-tutor`), atualizado em **2026-12-30** com base no README oficial fornecido pelo responsável (arquitetura observada no backend em **2026-11-15**).
 
 | Claim | Estado | Evidência atual | Uso público |
 |---|---|---|---|
-| Arquitetura separa decisão pedagógica da geração textual | Designed | Conteúdo do case e roadmap | Pode aparecer como decisão de engenharia. |
-| Teacher Brain determinístico guia regras/progressão antes do LLM | Designed / Target | `teacher-brain-tests.md` define testes pendentes | Pode aparecer como arquitetura desenhada, não como prova validada. |
-| Memória estruturada para vocabulário, erros, CEFR, cenários e progresso | Designed | Conteúdo do case e roadmap | Pode aparecer como modelo de contexto. |
-| CEFR como modelo de progresso | Designed / Target | Testes de progressão pendentes | Usar como direção pedagógica até haver validação. |
-| Uso local de LLM | Designed / Conditional | `privacy-model.md` exige configuração real do runtime | Usar apenas "quando configurado dessa forma". |
-| Reduz dependência do LLM para decisões pedagógicas | Designed | Arquitetura descrita no case | Pode aparecer como mitigação arquitetural. |
-| Zero alucinações gramaticais | Target | Testes pedagógicos pendentes | Não publicar. |
-| Privacidade absoluta | Target | Matriz real de fluxo de dados pendente | Não publicar. |
-| Performance percebida do case no portfolio | Observed | `performance.md` e roadmap | Pode aparecer como otimização do portfolio, não do app original. |
-
-## Linguagem Recomendada
-
-Usar:
-
-- "tutor guiado por regras pedagógicas antes da geração textual";
-- "Teacher Brain como camada determinística de decisão";
-- "LLM local quando configurado dessa forma";
-- "memória estruturada para progresso, vocabulário e erros recorrentes";
-- "reduz dependência do LLM para decisões pedagógicas";
-- "privacidade tratada como modelo de fluxo de dados a ser evidenciado".
-
-Evitar:
-
-- "zero alucinações";
-- "sem alucinações gramaticais";
-- "privacidade absoluta";
-- "nenhum dado sai do dispositivo";
-- "correção perfeita";
-- "CEFR validado formalmente";
-- "LLM sempre local".
+| Stack: Flutter/Dart, FastAPI/Python, PostgreSQL/SQLAlchemy, LM Studio (endpoint OpenAI-compatible configurável), Grammar Engine + providers e Flutter TTS / SpeechEngine opcional | Observed | README fornecido em 2026-12-30 | Pode aparecer como arquitetura e stack observada. |
+| Pipeline `POST /chat` (`routes/chat.py`, `chat_schemas.py`) com validação JSON, `TeacherOutputPolicy`, `TeacherResponseBuilder/Serializer` e `Sanitizer` | Observed | README fornecido em 2026-12-30 | Pode aparecer como decisão e fluxo técnico. |
+| Suporte configurado para 5 idiomas (EN, ES, FR, DE, IT) via `GrammarLanguageRouter` | Observed | README fornecido em 2026-12-30 | Deixar explícito que a cobertura das regras varia por idioma. |
+| `TeacherBrain` como único decisor pedagógico (`TeacherEngine` apenas coordena) | Observed | README fornecido em 2026-12-30 | Pode aparecer como fronteira de engenharia. |
+| `SpeechEngine` no caminho opcional de áudio | Observed / Target | README explícito | Não tratar como medição acústica independente — diagnóstico acústico real permanece pendente no roadmap. |
+| Execução local do LLM e STT | Conditional | Depende de `LM_STUDIO_URL`, provider STT e infra do banco | Nunca afirmar privacidade absoluta ou que "nenhum dado sai do dispositivo". |
+| Testes `pytest` / `compileall` em CI | Target (artefatos pendentes) | Comandos documentados no README, sem links de execução anexados aqui | Não publicar contagem de testes sem artefato. |
+| Zero alucinações gramaticais | Target | Validação/sanitização não eliminam erros por completo | Não publicar. |

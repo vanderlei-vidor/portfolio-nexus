@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T17:16:10.211Z",
+  "generatedAt": "2026-12-30T20:31:54.034Z",
   "environment": {
     "browser": "Chromium (Playwright)",
     "viewport": "390x844",
@@ -21,8 +21,8 @@
       "cls": 0,
       "longTaskCount": 0,
       "maxLongTaskMs": 0,
-      "activeAnimations": 80,
-      "activeTransformAnimations": 74,
+      "activeAnimations": 83,
+      "activeTransformAnimations": 76,
       "activeTransformTargets": [
         "article.performance-card.group.relative",
         "div.architecture-node.group.relative",
@@ -64,8 +64,8 @@
       "cls": 0,
       "longTaskCount": 0,
       "maxLongTaskMs": 0,
-      "activeAnimations": 132,
-      "activeTransformAnimations": 123,
+      "activeAnimations": 82,
+      "activeTransformAnimations": 75,
       "activeTransformTargets": [
         "div.HeroSection-module__Ia_KCq__backgroundGlow.hero-atmosphere",
         "div.EnergyOrb-module__UWcozG__wrapper",
@@ -83,13 +83,13 @@
         "span.EnergyOrb-module__UWcozG__ring.EnergyOrb-module__UWcozG__ring4",
         "span.EnergyOrb-module__UWcozG__ring.EnergyOrb-module__UWcozG__ring5",
         "div.HeroSection-module__Ia_KCq__scrollIndicator.hero-scroll",
-        "div.DeviceMockup-module__eYcTOq__reflection",
-        "div.DeviceMockup-module__eYcTOq__floatingXp",
-        "div.DeviceMockup-module__eYcTOq__aiHalo",
-        "div.DeviceMockup-module__eYcTOq__aiNebula"
+        "span",
+        "div.GamificationSection-module__KSXm8G__connectionTop",
+        "div.GamificationSection-module__KSXm8G__engineRing",
+        "div.GamificationSection-module__KSXm8G__leagueBadge"
       ],
       "largestLayoutShifts": [],
-      "scrollHeight": 15058
+      "scrollHeight": 15905
     },
     {
       "route": "/projects/portfolio-nexus",
@@ -98,9 +98,10 @@
       "cls": 0,
       "longTaskCount": 0,
       "maxLongTaskMs": 0,
-      "activeAnimations": 249,
-      "activeTransformAnimations": 196,
+      "activeAnimations": 252,
+      "activeTransformAnimations": 198,
       "activeTransformTargets": [
+        "div.easter-egg-transition.reveal-step-100",
         "div.neural-node.neural-node--1",
         "div.neural-node.neural-node--2",
         "div.neural-node.neural-node--3",
@@ -108,6 +109,7 @@
         "div.neural-node.neural-node--5",
         "article.telemetry-card.featured-card",
         "article.telemetry-card",
+        "article.dna-layer.dna-layer--blue",
         "article.dna-layer.dna-layer--purple",
         "article.dna-layer.dna-layer--cyan",
         "article.dna-layer.dna-layer--teal",
@@ -118,17 +120,12 @@
         "div.cw-bg-nebula.cw-bg-nebula-1",
         "div.cw-bg-nebula.cw-bg-nebula-2",
         "div.cw-bg-nebula.cw-bg-nebula-3",
-        "div.orb-glow.orb-glow-outer",
-        "div.orb-glow.orb-glow-inner",
-        "div.orb-ring.orb-ring-1"
+        "div.orb-glow.orb-glow-outer"
       ],
       "largestLayoutShifts": [
         {
           "value": 0,
           "sources": [
-            "div.eq-bar",
-            "div.eq-bar",
-            "div.eq-bar",
             "div.eq-bar"
           ]
         }
@@ -172,7 +169,7 @@
       "activeTransformAnimations": 0,
       "activeTransformTargets": [],
       "largestLayoutShifts": [],
-      "scrollHeight": 15058
+      "scrollHeight": 15905
     },
     {
       "route": "/projects/portfolio-nexus",

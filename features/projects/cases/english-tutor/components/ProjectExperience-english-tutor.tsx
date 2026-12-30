@@ -67,7 +67,7 @@ function DeferredCaseSections() {
 
 export default function ProjectExperience() {
   return (
-    <ProjectCaseChrome slug="english-tutor" title="English Tutor">
+    <ProjectCaseChrome slug="english-tutor" title="AI Polyglot Tutor">
       <div className="relative overflow-hidden bg-[#020308] text-white">
         <HeroSection />
         <CaseStudySummary slug="english-tutor" />
