@@ -62,8 +62,8 @@
         "description": "Explore the OHÙN (Music Player Premium) case study: a local-first Flutter player with SQLite v32, offline lyrics, enriched metadata, DSP limits and Android release validation."
       },
       "saas-data-control": {
-        "cardDescription": "Java/Spring task platform with secure sessions, user-scoped data and reports.",
-        "description": "Explore the SaaS Data Control case study: a productivity platform built around authentication, contextual data access and operational clarity."
+        "cardDescription": "Task Manager Pro: Java 17 / Spring Boot 3.4 platform with JWT rotation, scoped PostgreSQL queries and Testcontainers.",
+        "description": "Explore the SaaS Data Control (Task Manager Pro) case study: Spring Boot 3.4, JWT refresh rotation, findByIdAndUsuarioId() scoping, modular reporting and Testcontainers PostgreSQL 15."
       },
       "english-tutor": {
         "cardDescription": "AI Polyglot Tutor: Flutter/FastAPI pipeline with Grammar Engine, TeacherBrain and output sanitization.",

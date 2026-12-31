@@ -108,11 +108,8 @@ O JSON bruto pós-deploy mostra **`TTFB = 70 ms`**, **`unused JS ≈ 20 KiB`** e
 ### Trilha 3 — Prova Técnica nos Cases & Experiência de Contratação (Prioridade P1)
 > **Objetivo:** eliminar ambiguidade de maturidade ("validation in progress") e encurtar o caminho até evidências reais de engenharia.
 
-- [ ] **3.1 Modelo único de maturidade em 3 eixos** nos 4 cases (`Music Player`, `SaaS Data Control`, `English Tutor`, `Portfolio Nexus`), localizado em EN/PT/ES:
-  - **Implementação:** `Em produção` | `Implementado` | `Protótipo / PoC` | `Conceito`
-  - **Testes & CI:** `Automatizado (CI)` | `Testes locais` | `Parcial` | `Não aplicável`
-  - **Evidência pública:** `Verificada (linkável)` | `Documentada` | `Em coleta`
-  - *(Progresso 2026-12-30: **Music Player / OHÙN** e **AI Polyglot Tutor** (`/projects/english-tutor`) atualizados com os 3 eixos em EN/PT/ES, `CLAIMS_REGISTER.md` e dossiês de claims sincronizados; pipeline `POST /chat` interativo e `DeviceMockup` enxuto no Tutor; aguardando READMEs de `SaaS Data Control` e revisão final de `Portfolio Nexus`.)*
+- [x] **3.1 Modelo único de maturidade em 3 eixos** nos 4 cases (`Music Player / OHÙN`, `SaaS Data Control / Task Manager Pro`, `AI Polyglot Tutor / English Tutor`, `Portfolio Nexus`), localizado em EN/PT/ES:
+  - **Implementação** · **Testes & CI** · **Evidência pública** — todos sincronizados em `case-study-summaries.ts`, `case-study-technical-proofs.ts`, `CLAIMS_REGISTER.md` e `docs/evidence/*/claims.md` (2026-12-31).
 - [ ] **3.2 Evidência linkável real:** anexar links verificáveis (commits, PRs, relatórios de teste, badges de CI ou demos) onde existirem nos repositórios de origem. Onde não houver prova pública ainda, declarar honestamente como `Designed` / `PoC` conforme `docs/CLAIMS_REGISTER.md`.
 - [ ] **3.3 Revisão de fluxo de recrutamento (teste dos 30 segundos):** validar na Home e nos cases que um Tech Lead encontra sem caçar: posicionamento/vaga alvo, stack principal, 3 decisões técnicas reais com trade-off e alternativa descartada, links de código, currículo (EN/PT/ES) e contato.
 - [ ] **3.4 Cobertura de paridade i18n:** garantir que qualquer alteração de texto/status dos cases atualize `messages/en.json`, `messages/pt.json` e `messages/es.json` com teste de paridade verde.
@@ -156,7 +153,7 @@ Decisão consciente para manter foco, velocidade e qualidade de engenharia:
 | **Sprints 0–6 (Fundação, Evidências, UX, Tokens, QA/a11y)** | — | — | CI + E2E + validação física iOS/Android | **Concluído** |
 | **Trilha 1 — Higiene, Assets & Coerência Docs** | P0 | Baixo | PRs isolados + Dual-Deploy Gate (Vercel + GH Pages) | **Concluída (`e55f040`)** *(itens opcionais: `react-icons` / `framer-motion`)* |
 | **Trilha 2 — LCP Mobile (`elementRenderDelay`)** | P0 | Baixo | 3× Lighthouse CLI mobile + bundle budget no CI | **Quase fechada (`8b8ea57`)** *(DevTools: 100 / LCP 1.1 s; resta arquivar 3× JSON CLI)* |
-| **Trilha 3 — Prova nos Cases (3 eixos + links)** | P1 | Baixo | Paridade EN/PT/ES + E2E + `CLAIMS_REGISTER.md` | **Pendente** |
+| **Trilha 3 — Prova nos Cases (3 eixos + links)** | P1 | Baixo | Paridade EN/PT/ES + E2E + `CLAIMS_REGISTER.md` | **3.1 concluída (4/4 cases)** *(pendente: links externos de CI nos 3 repos)* |
 | **Trilha 4 — Segurança & Manutenção (Headers/Dependabot)** | P1 | Médio (CSP) | Preview Vercel + `curl -I` + Analytics/Speed Insights OK | **Pendente** |
 
 ---

@@ -1,35 +1,15 @@
-# SaaS Data Control Claims
+# SaaS Data Control Claims (Task Manager Pro)
 
-Este arquivo detalha os claims públicos permitidos para o case SaaS Data Control / Task Manager Pro.
+Este arquivo registra os claims públicos permitidos para o case **Task Manager Pro** (`github.com/vanderlei-vidor/task-manager-pro`), atualizado em **2026-12-31** a partir do README público fornecido pelo responsável.
+
+> **Nota de revisão:** o README original possui duas pequenas inconsistências internas que devem ser reconciliadas no repositório de origem antes de promover estes claims para `Verified`:
+> 1. Soma de testes: texto cita `88 unit + 17 integration = 105`, enquanto a tabela detalhada soma `19 + 37 + 32 + 16 = 104`.
+> 2. Cobertura / lockout: badge cita `100%`, enquanto o bloco JaCoCo mostra `98% lines / 96% branches` (`AuthController 95%`); lockout de brute-force aparece como `15min` e `30min`.
 
 | Claim | Estado | Evidência atual | Uso público |
 |---|---|---|---|
-| Stack Java, Spring Boot, PostgreSQL, Vite, SASS, Docker e Testcontainers | Designed | Roadmap e README fornecido como base | Pode aparecer como stack se confirmado no projeto original. |
-| Backend como fronteira de autorização | Designed | Conteúdo do case e roadmap | Pode aparecer como decisão de engenharia. |
-| Isolamento por usuário/tenant | Designed / Target | `data-isolation.md` define estratégia e testes pendentes | Usar como arquitetura planejada até anexar testes negativos. |
-| Mitigação de IDOR | Target | `security-tests.md` exige testes negativos | Não publicar como comprovado sem execução. |
-| JWT access tokens e refresh tokens | Designed | Conteúdo do case e roadmap | Pode aparecer como modelo de sessão. |
-| Refresh token rotation | Designed / Target | Teste de rotação ainda pendente | Usar linguagem moderada até confirmar código/teste. |
-| PostgreSQL real em integração | Target | `ci-evidence.md` define evidência esperada | Não publicar como executado sem logs. |
-| Testcontainers no CI | Target | CI/logs pendentes | Pode aparecer como plano de validação, não como prova. |
-| 104 testes automatizados | Target | Relatório de execução pendente | Não publicar número sem prova. |
-| 100% de cobertura dos serviços críticos | Target | Relatório de cobertura pendente | Não publicar. |
-
-## Linguagem Recomendada
-
-Usar:
-
-- "plataforma SaaS orientada a autorização contextual no backend";
-- "isolamento de dados por usuário/tenant como decisão arquitetural";
-- "sessões modeladas com JWT e refresh tokens";
-- "PostgreSQL como base relacional para tarefas, usuários, tokens e relatórios";
-- "testes negativos e CI como evidências necessárias antes de claims fortes".
-
-Evitar:
-
-- "segurança garantida";
-- "IDOR eliminado";
-- "isolamento multi-tenant comprovado";
-- "104 testes automatizados";
-- "100% de cobertura";
-- "CI com Testcontainers comprovado" sem log anexado.
+| Stack Java 17, Spring Boot 3.4, PostgreSQL 15, Spring Security (`jjwt` 0.12), MapStruct, Thymeleaf 3, Vite 5, SASS 7-1, OpenPDF, Apache POI, Docker e Testcontainers | Observed | README público fornecido em 2026-12-31 | Pode aparecer como stack e arquitetura. |
+| Repositórios com escopo de usuário (`findByIdAndUsuarioId()`), JWT HS256 (15m) + refresh rotation (7d) + limpeza agendada às 3h | Observed | README público | Publicar como arquitetura/implementação; evitar "IDOR eliminado" ou "zero data leaks". |
+| 4 suítes de teste (`19 + 37 + 32 + 16 = 104` reportados) usando JUnit 5, Mockito e Testcontainers PostgreSQL 15 | Observed | Tabela do README (artefatos CI/JaCoCo pendentes) | Atribuir explicitamente ao README. |
+| Cobertura de 100% global / segurança garantida | Target / Não usar | Diverge do bloco JaCoCo (`98% lines / 96% branches`) | Não publicar como claim global. |
+| Funcionalidades `v1.1` (WebSocket, comentários, anexos, ações em lote) | Target | README lista como *In Progress* | Publicar apenas como próximos passos. |

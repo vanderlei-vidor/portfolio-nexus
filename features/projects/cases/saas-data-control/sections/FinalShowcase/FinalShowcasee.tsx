@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Cpu, HardDrive, Terminal } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Cpu, HardDrive, Terminal } from "lucide-react";
 import { useLanguage } from "@/shared/i18n/LanguageContext";
 import { useTranslation } from "@/shared/i18n/useTranslation";
 import { saasDataControlContent } from "../../content";
@@ -61,13 +61,25 @@ export function FinalShowcase() {
                 <p className="text-[0.9375rem] text-[#64748b]">{t("contact.subtitle")}</p>
               </div>
 
-              <Link
-                href={localizeHref("/contact")}
-                className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-[0.9375rem] font-semibold text-[#060913] transition-all duration-300 ease-in-out hover:-translate-y-0.5 hover:bg-[#2563eb] hover:text-white hover:shadow-[0_12px_30px_rgba(37,99,235,0.3)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:w-auto"
-              >
-                {t("contact.startProject")}
-                <ArrowRight size={16} aria-hidden="true" />
-              </Link>
+              <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+                <a
+                  href="https://github.com/vanderlei-vidor/task-manager-pro"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3.5 text-[0.9375rem] font-semibold text-white transition-all duration-300 ease-in-out hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
+                >
+                  {t("projects.source")}
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+
+                <Link
+                  href={localizeHref("/contact")}
+                  className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-[0.9375rem] font-semibold text-[#060913] transition-all duration-300 ease-in-out hover:-translate-y-0.5 hover:bg-[#2563eb] hover:text-white hover:shadow-[0_12px_30px_rgba(37,99,235,0.3)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
+                >
+                  {t("contact.startProject")}
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>

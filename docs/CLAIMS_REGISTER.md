@@ -33,16 +33,14 @@ Estados permitidos:
 | Letras remotas (Musixmatch/LyricFind) e builds nativos iOS/macOS/Linux | Target / Desabilitado (licença pendente / host-gated) | README confirma provedores remotos desabilitados (`3.3D1`) e builds nativos Apple/Linux host-gated | Não publicar como ativo. |
 | Bit-perfect garantido, integração DAC universal ou números de cold start / FPS | Target | `docs/evidence/music-player/performance.md` e `claims.md` | Não publicar garantias nem números de benchmark sem artefato. |
 
-## SaaS Data Control
+## SaaS Data Control (Task Manager Pro)
 
 | Claim | Estado | Evidência atual | Uso público recomendado |
 |---|---|---|---|
-| Stack Java, Spring Boot, PostgreSQL, Vite, SASS, Docker e Testcontainers | Designed | README fornecido como base e roadmap | Pode aparecer como stack se refletir o repositório do projeto. |
-| Isolamento de dados por usuário/tenant no backend | Designed / Target | `docs/evidence/saas-data-control/data-isolation.md` define estratégia e testes pendentes | Pode aparecer como decisão arquitetural, não como prova completa. |
-| Mitigação de IDOR por autorização contextual | Target | `docs/evidence/saas-data-control/security-tests.md` exige testes negativos | Usar como mitigação projetada até haver teste negativo anexado. |
-| Refresh token rotation e expurgo de tokens expirados | Designed / Target | `docs/evidence/saas-data-control/security-tests.md` e `ci-evidence.md` pedem confirmação | Pode aparecer como mecanismo desenhado se confirmado no repositório do projeto. |
-| 104 testes automatizados | Target | `docs/evidence/saas-data-control/ci-evidence.md` mantém relatório pendente | Não publicar número sem prova. |
-| 100% de cobertura dos serviços críticos | Target | `docs/evidence/saas-data-control/ci-evidence.md` exige relatório de cobertura | Não publicar. |
+| Stack Java 17, Spring Boot 3.4, PostgreSQL 15, Spring Security (`jjwt` 0.12), MapStruct, Thymeleaf 3, Vite 5, SASS 7-1 (25 arquivos / 11 módulos ES6), OpenPDF, Apache POI, Docker e Testcontainers | Observed (repo público `vanderlei-vidor/task-manager-pro` / README em 2026-12-31) | README fornecido pelo responsável e link do repositório | Pode aparecer como stack e arquitetura documentada. |
+| Isolamento por usuário (`findByIdAndUsuarioId()`), JWT HS256 (15m) + refresh token rotation (7d) com limpeza diária às 3h | Observed (README-reported) | README fornecido; artefatos de CI/testes negativos ainda pendentes de link | Publicar como mecanismo implementado no README; evitar "IDOR eliminado" ou "zero data leaks". |
+| 104 testes automatizados (`19` RefreshToken + `37` JwtUtil + `32` Task + `16` AuthController com Testcontainers) e cobertura alta em serviços críticos | Observed / Conditional (README-reported; reconciliar soma `88+17` vs `104` e `100%` vs `98% lines / 96% branches` no README original) | Tabela do README; links JaCoCo/GitHub Actions pendentes | Usar linguagem moderada ("reportado no README") e não afirmar "100% de cobertura global". |
+| Proteção brute-force (README cita `15min` e `30min` em seções distintas) e rate limiting | Observed / Conditional | README fornecido | Não citar tempo fixo de lockout até reconciliar no repositório de origem. |
 
 ## English Tutor (AI Polyglot Tutor)
 
