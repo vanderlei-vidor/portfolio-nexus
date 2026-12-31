@@ -514,28 +514,28 @@
 
 @media (max-width: 768px) {
   .future-vision {
-    min-height: 250vh;
+    min-height: auto;
   }
 
   .future-container {
-    padding: 8rem 1rem;
+    padding: 4.5rem 1.25rem 3.5rem;
   }
 
   .future-system {
     width: 100%;
-    max-width: 400px;
-    height: 400px;
-    margin: 4rem auto;
+    max-width: 320px;
+    height: 320px;
+    margin: 3rem auto;
   }
 
   .future-core {
-    width: 160px;
-    height: 160px;
+    width: 148px;
+    height: 148px;
   }
 
   .future-orbit span {
-    font-size: 0.75rem;
-    padding: 0.6rem 1rem;
+    font-size: 0.72rem;
+    padding: 0.5rem 0.85rem;
   }
 
   .future-title {
@@ -552,5 +552,9 @@
 
   .future-manifesto strong {
     font-size: 1.25rem;
+  }
+
+  .future-status {
+    margin-top: 2.5rem;
   }
 }

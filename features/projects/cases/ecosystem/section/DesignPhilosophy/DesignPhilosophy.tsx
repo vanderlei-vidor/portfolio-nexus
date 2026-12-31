@@ -51,15 +51,45 @@ export default function DesignPhilosophy() {
   useEffect(() => {
     if (prefersReducedMotion()) return;
 
-    const ctx = gsap.context(() => {
-      gsap.from(".philosophy-card", { y: 80, opacity: 0, stagger: 0.15, duration: 1, ease: "power3.out", scrollTrigger: { trigger: gridRef.current, start: "top 80%", toggleActions: "play none none reverse" } });
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 769px)", () => {
+      gsap.from(".philosophy-card", { y: 80, opacity: 0, stagger: 0.15, duration: 1, ease: "power3.out", scrollTrigger: { trigger: gridRef.current, start: "top 80%", toggleActions: "play none none none" } });
       gsap.to(".connection-path", { strokeDashoffset: 0, duration: 2, ease: "power2.inOut", scrollTrigger: { trigger: gridRef.current, start: "top 70%", end: "bottom 70%", scrub: 1 } });
       gsap.utils.toArray<HTMLElement>(".giant-number").forEach((num, index) => gsap.to(num, { y: index % 2 === 0 ? -80 : 80, scrollTrigger: { trigger: sectionRef.current, start: "top bottom", end: "bottom top", scrub: 1 } }));
       gsap.to(".constellation-layer", { y: -100, scrollTrigger: { trigger: sectionRef.current, start: "top bottom", end: "bottom top", scrub: 1.5 } });
       const manifestoLines = manifestoRef.current?.querySelectorAll(".manifesto-line");
-      if (manifestoLines) gsap.from(manifestoLines, { y: 40, opacity: 0, stagger: 0.2, duration: 1, ease: "power3.out", scrollTrigger: { trigger: manifestoRef.current, start: "top 85%", toggleActions: "play none none reverse" } });
-    }, sectionRef);
-    return () => ctx.revert();
+      if (manifestoLines) gsap.from(manifestoLines, { y: 40, opacity: 0, stagger: 0.2, duration: 1, ease: "power3.out", scrollTrigger: { trigger: manifestoRef.current, start: "top 85%", toggleActions: "play none none none" } });
+    });
+
+    mm.add("(max-width: 768px)", () => {
+      // Reveal each card individually on mobile so the vertical stack never renders as an empty gap.
+      gsap.utils.toArray<HTMLElement>(".philosophy-card").forEach((card) => {
+        gsap.from(card, {
+          y: 20,
+          opacity: 0,
+          duration: 0.55,
+          ease: "power2.out",
+          clearProps: "opacity,transform",
+          scrollTrigger: { trigger: card, start: "top 95%", once: true },
+        });
+      });
+
+      const manifestoLines = manifestoRef.current?.querySelectorAll(".manifesto-line");
+      if (manifestoLines) {
+        gsap.from(manifestoLines, {
+          y: 18,
+          opacity: 0,
+          stagger: 0.12,
+          duration: 0.55,
+          ease: "power2.out",
+          clearProps: "opacity,transform",
+          scrollTrigger: { trigger: manifestoRef.current, start: "top 95%", once: true },
+        });
+      }
+    });
+
+    return () => mm.revert();
   }, []);
 
   return (

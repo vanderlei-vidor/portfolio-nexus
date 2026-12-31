@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T20:31:54.034Z",
+  "generatedAt": "2026-12-31T11:40:18.539Z",
   "environment": {
     "browser": "Chromium (Playwright)",
     "viewport": "390x844",
@@ -21,8 +21,8 @@
       "cls": 0,
       "longTaskCount": 0,
       "maxLongTaskMs": 0,
-      "activeAnimations": 83,
-      "activeTransformAnimations": 76,
+      "activeAnimations": 84,
+      "activeTransformAnimations": 77,
       "activeTransformTargets": [
         "article.performance-card.group.relative",
         "div.architecture-node.group.relative",
@@ -55,7 +55,7 @@
         "svg.lucide.lucide-diamond.corp-badge-icon"
       ],
       "largestLayoutShifts": [],
-      "scrollHeight": 16974
+      "scrollHeight": 18249
     },
     {
       "route": "/projects/english-tutor",
@@ -98,17 +98,16 @@
       "cls": 0,
       "longTaskCount": 0,
       "maxLongTaskMs": 0,
-      "activeAnimations": 252,
-      "activeTransformAnimations": 198,
+      "activeAnimations": 259,
+      "activeTransformAnimations": 199,
       "activeTransformTargets": [
-        "div.easter-egg-transition.reveal-step-100",
         "div.neural-node.neural-node--1",
         "div.neural-node.neural-node--2",
         "div.neural-node.neural-node--3",
         "div.neural-node.neural-node--4",
         "div.neural-node.neural-node--5",
-        "article.telemetry-card.featured-card",
         "article.telemetry-card",
+        "article.telemetry-card.featured-card",
         "article.dna-layer.dna-layer--blue",
         "article.dna-layer.dna-layer--purple",
         "article.dna-layer.dna-layer--cyan",
@@ -120,7 +119,8 @@
         "div.cw-bg-nebula.cw-bg-nebula-1",
         "div.cw-bg-nebula.cw-bg-nebula-2",
         "div.cw-bg-nebula.cw-bg-nebula-3",
-        "div.orb-glow.orb-glow-outer"
+        "div.orb-glow.orb-glow-outer",
+        "div.orb-glow.orb-glow-inner"
       ],
       "largestLayoutShifts": [
         {
@@ -130,7 +130,7 @@
           ]
         }
       ],
-      "scrollHeight": 27481
+      "scrollHeight": 26636
     },
     {
       "route": "/projects/music-player",
@@ -156,7 +156,7 @@
       "activeTransformAnimations": 0,
       "activeTransformTargets": [],
       "largestLayoutShifts": [],
-      "scrollHeight": 16974
+      "scrollHeight": 18249
     },
     {
       "route": "/projects/english-tutor",
@@ -182,7 +182,7 @@
       "activeTransformAnimations": 0,
       "activeTransformTargets": [],
       "largestLayoutShifts": [],
-      "scrollHeight": 26131
+      "scrollHeight": 25286
     }
   ]
 }

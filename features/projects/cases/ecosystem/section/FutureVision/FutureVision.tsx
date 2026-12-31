@@ -35,14 +35,16 @@ export default function FutureVision() {
     const section = sectionRef.current;
     if (!section) return;
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 769px)", () => {
       gsap.to(orbRef.current, { scale: 3, scrollTrigger: { trigger: section, start: "top top", end: "bottom bottom", scrub: 1 } });
       gsap.to(orbGlowRef.current, { scale: 5, opacity: 0.8, scrollTrigger: { trigger: section, start: "top top", end: "bottom bottom", scrub: 1 } });
       gsap.to(orbLightRef.current, { opacity: 0.6, scale: 2, scrollTrigger: { trigger: section, start: "top 20%", end: "center center", scrub: 1 } });
 
       const manifestoLines = manifestoRef.current?.querySelectorAll("p, strong");
       if (manifestoLines) {
-        gsap.from(manifestoLines, { y: 60, opacity: 0, stagger: 0.15, duration: 1, ease: "power3.out", scrollTrigger: { trigger: manifestoRef.current, start: "top 80%", end: "top 40%", toggleActions: "play none none reverse" } });
+        gsap.from(manifestoLines, { y: 60, opacity: 0, stagger: 0.15, duration: 1, ease: "power3.out", scrollTrigger: { trigger: manifestoRef.current, start: "top 80%", toggleActions: "play none none none" } });
       }
 
       gsap.to(".future-stars", { y: -200, scrollTrigger: { trigger: section, start: "top top", end: "bottom bottom", scrub: 1 } });
@@ -50,9 +52,25 @@ export default function FutureVision() {
       gsap.to(".future-orbit", { y: -150, scrollTrigger: { trigger: section, start: "top top", end: "bottom bottom", scrub: 1 } });
       gsap.to(".future-title", { y: -100, opacity: 0, scrollTrigger: { trigger: section, start: "top 20%", end: "top top", scrub: 1 } });
       gsap.to(".future-description", { y: -80, opacity: 0, scrollTrigger: { trigger: section, start: "top 15%", end: "top -5%", scrub: 1 } });
-    }, section);
+    });
 
-    return () => ctx.revert();
+    mm.add("(max-width: 768px)", () => {
+      // Keep the mobile section compact without empty vertical gaps or oversized orb scaling.
+      const manifestoLines = manifestoRef.current?.querySelectorAll("p, strong");
+      if (manifestoLines) {
+        gsap.from(manifestoLines, {
+          y: 18,
+          opacity: 0,
+          stagger: 0.1,
+          duration: 0.55,
+          ease: "power2.out",
+          clearProps: "opacity,transform",
+          scrollTrigger: { trigger: manifestoRef.current, start: "top 95%", once: true },
+        });
+      }
+    });
+
+    return () => mm.revert();
   }, []);
 
   useEffect(() => {
