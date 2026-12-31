@@ -101,6 +101,9 @@ export function getLocalizedRootMetadata(locale: Locale): Metadata {
 
   return {
     metadataBase: new URL(siteUrl),
+    verification: {
+      google: "googleb199e3d24f617130",
+    },
     title: {
       default: copy.siteTitle,
       template: "%s | Portfolio Nexus",
